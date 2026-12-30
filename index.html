@@ -477,10 +477,36 @@
 
     .yield-note {
       font-size: 10.5px;
-      line-height: 1.4;
+      line-height: 1.45;
       color: var(--ink-soft);
       margin: 0;
       text-align: left;
+    }
+
+    .kindness-pill {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 232, 238, 0.92), rgba(255, 243, 206, 0.95));
+      border: 1.3px solid #E5B272;
+      color: #875034;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      align-self: flex-start;
+    }
+
+    .kindness-pill.show {
+      display: inline-flex;
+    }
+
+    body.night .kindness-pill {
+      background: linear-gradient(90deg, rgba(138, 92, 118, 0.85), rgba(146, 114, 78, 0.88));
+      border-color: rgba(246, 206, 136, 0.72);
+      color: #FFF2D8;
     }
 
     .jar-actions {
@@ -1073,6 +1099,7 @@
               <span class="yield-pill" id="jar-yield-pill">0 / 1500</span>
             </div>
             <div class="yield-track"><div class="yield-fill" id="jar-yield-fill"></div></div>
+            <span class="kindness-pill" id="jar-kindness-pill"></span>
             <p class="yield-note" id="jar-sub"></p>
           </div>
           <div class="jar-actions">
@@ -2095,6 +2122,7 @@
       const jarYieldLabelEl = document.getElementById('jar-yield-label');
       const jarYieldPillEl = document.getElementById('jar-yield-pill');
       const jarYieldFillEl = document.getElementById('jar-yield-fill');
+      const jarKindnessPillEl = document.getElementById('jar-kindness-pill');
       const jarSubEl = document.getElementById('jar-sub');
       const btnJarAction = document.getElementById('btn-jar-action');
       const btnJarClose = document.getElementById('btn-jar-close');
@@ -2197,6 +2225,24 @@
       ) || 0;
       const initialEasterUnlocked = safeGet('pf_easter_1500_v7', '0') === '1' || initialFeathers >= EASTER_THRESHOLD;
       const initialStarCount = parseInt(safeGet('pf_star_count_v9', '0'), 10) || 0;
+      const initialBigStarCount = Math.min(
+        initialStarCount,
+        parseInt(safeGet('pf_big_star_count_v11', '0'), 10) || 0
+      );
+
+      // Option C: Gentle Universe Rounding — every 1500 feathers = 1 star; once >= 1500, any remainder >= 750 (halfway!)
+      // is lovingly rounded up +1 bonus star so tired humans never feel pressured to grind for a round number!
+      // Sealing >= 2 stars in one ritual also forges 1 luminous Golden Super-Star inside the jar.
+      function calcStarYield(feathers) {
+        if (feathers < EASTER_THRESHOLD) {
+          return { base: 0, bonus: 0, total: 0, rem: feathers, makesBigStar: false };
+        }
+        const base = Math.floor(feathers / EASTER_THRESHOLD);
+        const rem = feathers % EASTER_THRESHOLD;
+        const bonus = rem >= Math.floor(EASTER_THRESHOLD / 2) ? 1 : 0;
+        const total = base + bonus;
+        return { base, bonus, total, rem, makesBigStar: total >= 2 };
+      }
 
       const state = {
         w: 390,
@@ -2208,6 +2254,7 @@
         themeMode: 'day', // 'day' | 'night' | 'winter'
         easterUnlocked: initialEasterUnlocked,
         starCount: initialStarCount,
+        bigStarCount: initialBigStarCount,
         starJarOpen: false,
         easterPopoverOpen: false,
         hasEverBlown: safeGet('pf_has_blown_v10', '0') === '1',
@@ -2224,6 +2271,8 @@
           active: false,
           earnedStar: false,
           starsToEarn: 0,
+          bonusStar: 0,
+          makesBigStar: false,
           t: 0,
           dur: 3.7,
           starCredited: false,
@@ -2404,8 +2453,8 @@
       }
 
       function syncStarJarUI() {
-        const starsToEarn = Math.floor(state.feathersTotal / EASTER_THRESHOLD);
-        const rem = state.feathersTotal % EASTER_THRESHOLD;
+        const y = calcStarYield(state.feathersTotal);
+        const starsToEarn = y.total;
 
         if (state.starCount > 0) {
           starJarBadgeEl.textContent = '★' + state.starCount;
@@ -2415,35 +2464,50 @@
         }
         btnStarJar.classList.toggle('star-ready', starsToEarn >= 1);
 
-        jarEyebrowEl.textContent = state.starCount > 0
-          ? ('★ 已封存 ' + state.starCount + ' 颗星光')
-          : '✦ 收集宇宙微尘星光';
+        if (state.starCount > 0) {
+          jarEyebrowEl.textContent = state.bigStarCount > 0
+            ? ('★ 已封存 ' + state.starCount + ' 颗星（含 ' + state.bigStarCount + ' 颗大恒星）')
+            : ('★ 已封存 ' + state.starCount + ' 颗星光');
+        } else {
+          jarEyebrowEl.textContent = '✦ 收集宇宙微尘星光';
+        }
 
         if (starsToEarn >= 1) {
           jarYieldLabelEl.textContent = '当前 ' + state.feathersTotal + ' 根羽毛';
           jarYieldPillEl.textContent = '可封存 ★ ' + starsToEarn + ' 颗星';
           jarYieldFillEl.style.width = '100%';
-          if (rem > 0) {
-            jarSubEl.textContent = '按 1500 根倍率本次可凝成 ' + starsToEarn + ' 颗星（余 ' + rem + ' 根将随烦恼化作星尘；再集 ' + (EASTER_THRESHOLD - rem) + ' 根可封存 ' + (starsToEarn + 1) + ' 颗星）';
+          if (y.bonus > 0) {
+            jarKindnessPillEl.textContent = '✦ 宇宙偏心抹零 +1 颗 · 含璀璨大恒星';
+            jarKindnessPillEl.classList.add('show');
+            jarSubEl.textContent = '余 ' + y.rem + ' 根已过半，宇宙悄悄帮你向上抹零多送 1 颗！不用强撑凑整数，随时都能安心封存入睡～';
+          } else if (y.makesBigStar) {
+            jarKindnessPillEl.textContent = '✦ 丰收星光 · 含 1 颗璀璨大恒星';
+            jarKindnessPillEl.classList.add('show');
+            jarSubEl.textContent = '本次可封存 ' + starsToEarn + ' 颗星，其中 1 颗将凝成更亮的「璀璨大恒星」留在罐里发光～';
           } else {
-            jarSubEl.textContent = '正好凑满 ' + starsToEarn + ' 轮星光！把烦恼与羽毛化作流星装进罐里，重置彩蛋开启新一轮吧～';
+            jarKindnessPillEl.classList.remove('show');
+            jarSubEl.textContent = '已满 1500 根可封存 1 颗星（超过 2250 根时宇宙还会温柔抹零送第 2 颗，想停随时停～）';
           }
-          btnJarAction.textContent = '化作流星 · 封存 ' + starsToEarn + ' 颗星';
+          btnJarAction.textContent = y.makesBigStar
+            ? ('化作流星 · 封存 ' + starsToEarn + ' 颗星 ✨')
+            : ('化作流星 · 封存 ' + starsToEarn + ' 颗星');
           btnJarAction.classList.remove('soft-reset', 'hidden');
         } else if (state.feathersTotal > 0 || state.easterUnlocked) {
           const pct = Math.min(100, Math.round((state.feathersTotal / EASTER_THRESHOLD) * 100));
           jarYieldLabelEl.textContent = '距下一颗星光';
           jarYieldPillEl.textContent = state.feathersTotal + ' / 1500';
           jarYieldFillEl.style.width = pct + '%';
+          jarKindnessPillEl.classList.remove('show');
           jarSubEl.textContent = '再收集 ' + Math.max(0, EASTER_THRESHOLD - state.feathersTotal) + ' 根软羽毛，就能把烦恼化作流星装进星星罐发光哦～';
           btnJarAction.textContent = '整理床铺 · 开启新循环';
           btnJarAction.classList.add('soft-reset');
           btnJarAction.classList.remove('hidden');
         } else {
-          jarYieldLabelEl.textContent = '距第一颗星光';
+          jarYieldLabelEl.textContent = state.starCount > 0 ? '距下一颗星光' : '距第一颗星光';
           jarYieldPillEl.textContent = '0 / 1500';
           jarYieldFillEl.style.width = '0%';
-          jarSubEl.textContent = '每收集 1500 根软羽毛，都能把烦恼化作流星装进罐里发光～';
+          jarKindnessPillEl.classList.remove('show');
+          jarSubEl.textContent = '满 1500 根软羽毛即可封存星光；之后余数过半（≥750）宇宙还会悄悄抹零多送 1 颗～';
           btnJarAction.classList.add('hidden');
         }
       }
@@ -2476,28 +2540,33 @@
         };
       }
 
-      function spawnShootingStar() {
+      function spawnShootingStar(isHero) {
         const fromRight = Math.random() > 0.25;
         const startX = fromRight ? state.w * (0.62 + Math.random() * 0.42) : state.w * (0.04 + Math.random() * 0.32);
         const startY = state.h * (0.05 + Math.random() * 0.22);
         const ang = fromRight ? (Math.PI * (0.72 + Math.random() * 0.14)) : (Math.PI * (0.14 + Math.random() * 0.14));
-        const spd = 340 + Math.random() * 210;
+        const spd = (isHero ? 400 : 340) + Math.random() * 210;
         const colors = ['#FFF8DC', '#FFE5A8', '#FFD2DE', '#E4D4FF'];
         state.meteors.push({
           x: startX,
           y: startY,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd,
-          tailLen: 72 + Math.random() * 58,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          life: 0.95 + Math.random() * 0.45,
-          maxLife: 1.4
+          tailLen: (isHero ? 120 : 72) + Math.random() * 58,
+          headSize: isHero ? 13.5 : 8.5,
+          lineWidth: isHero ? 4.8 : 3.2,
+          color: isHero ? '#FFE394' : colors[Math.floor(Math.random() * colors.length)],
+          life: (isHero ? 1.15 : 0.95) + Math.random() * 0.45,
+          maxLife: isHero ? 1.6 : 1.4
         });
       }
 
-      function triggerStarJarResetRitual(starsToEarn) {
+      function triggerStarJarResetRitual(yieldInfo) {
         if (state.starRitual.active) return;
-        const count = Math.max(0, Math.floor(starsToEarn || 0));
+        const info = typeof yieldInfo === 'object' && yieldInfo !== null
+          ? yieldInfo
+          : { total: Math.max(0, Math.floor(yieldInfo || 0)), bonus: 0, makesBigStar: false };
+        const count = Math.max(0, Math.floor(info.total || 0));
         const earnedStar = count >= 1;
         setStarJarOpen(false);
         setEasterPopoverOpen(false);
@@ -2507,6 +2576,8 @@
         state.starRitual.active = true;
         state.starRitual.earnedStar = earnedStar;
         state.starRitual.starsToEarn = count;
+        state.starRitual.bonusStar = info.bonus || 0;
+        state.starRitual.makesBigStar = Boolean(info.makesBigStar);
         state.starRitual.t = 0;
         state.starRitual.dur = earnedStar ? 3.7 : 1.45;
         state.starRitual.starCredited = false;
@@ -2578,17 +2649,22 @@
         if (earnedStar) {
           audio.playStarJarSymphony();
           haptic([14, 24, 14, 28, 22]);
-          spawnShootingStar();
+          spawnShootingStar(state.starRitual.makesBigStar);
           state.companions.forEach((c, idx) => {
             setCompanionPose(c, 'cheer', 3.6);
             c.sy.vel -= 70;
             c.speech = idx === 0
-              ? '烦恼在宇宙里，不过一粒微尘呀~'
-              : (count > 1 ? ('哇！' + count + '颗流星一起飞进星星罐啦！') : '看！流星飞进星星罐发光啦！');
+              ? (state.starRitual.bonusStar > 0 ? '宇宙悄悄偏心多送了一颗星呀~' : '烦恼在宇宙里，不过一粒微尘呀~')
+              : (state.starRitual.makesBigStar ? ('哇！' + count + '颗星里有一颗璀璨大恒星！') : '看！流星飞进星星罐发光啦！');
             c.speechTimer = 3.5;
             spawnHeart(c.nx * state.w, c.ny * state.h - 72);
           });
-          spawnToast('烦恼化作 ' + count + ' 颗星尘 · 飞向星星罐', state.w * 0.5, state.h * 0.34);
+          const ritualToast = state.starRitual.bonusStar > 0
+            ? ('宇宙偏心 +1 · 封存 ' + count + ' 颗星（含大恒星）')
+            : (state.starRitual.makesBigStar
+              ? ('烦恼化作 ' + count + ' 颗星 · 凝聚璀璨大恒星')
+              : ('烦恼化作 ' + count + ' 颗星尘 · 飞向星星罐'));
+          spawnToast(ritualToast, state.w * 0.5, state.h * 0.34);
         } else {
           audio.playWarmWaveChord();
           haptic(12);
@@ -2601,7 +2677,7 @@
         }
       }
 
-      function completeCycleReset(starsToEarn) {
+      function completeCycleReset(starsToEarn, madeBigStar) {
         state.feathersTotal = 0;
         state.easterUnlocked = false;
         state.cozyProgress = 0;
@@ -2617,7 +2693,13 @@
         syncEasterUI(false);
         spawnWorryCloud('今日微尘', 0.50, 0.41);
         if (starsToEarn >= 1) {
-          spawnToast('宇宙里又多了 ' + starsToEarn + ' 颗温柔的星 ★', state.w * 0.5, state.h * 0.32);
+          spawnToast(
+            madeBigStar
+              ? ('罐里多了 ' + starsToEarn + ' 颗星（含璀璨大恒星 ✨）')
+              : ('宇宙里又多了 ' + starsToEarn + ' 颗温柔的星 ★'),
+            state.w * 0.5,
+            state.h * 0.32
+          );
         }
       }
 
@@ -2661,30 +2743,42 @@
         }
 
         // Render every collected star glowing & bobbing gently inside the glass belly!
+        // Radiant Golden Super-Stars (from >=2-star seals) glow larger with an 8-ray golden halo!
         const visibleStars = Math.min(36, state.starCount);
+        const visibleBig = Math.min(visibleStars, state.bigStarCount);
+        const visibleRegular = Math.max(0, visibleStars - visibleBig);
         const colors = ['#FFE799', '#FFD1DF', '#E1CEFF', '#FFF8D8', '#CDEEF7'];
-        for (let i = 0; i < visibleStars; i++) {
-          // Deterministic golden-angle phyllotaxis packing inside the jar belly
-          const row = Math.floor(i / 6);
-          const col = i % 6;
-          const seed = (i * 1.6180339) % 1;
-          const sx = w * (0.31 + ((col + (row % 2) * 0.45) / 6) * 0.38 + (seed - 0.5) * 0.04);
-          const sy = h * (0.76 - row * 0.072) + Math.sin(state.time * 2.1 + i * 1.3) * 3.5;
-          const sr = 8.5 + (i % 3) * 2.2;
-          const twinkle = 0.72 + Math.sin(state.time * 3.2 + i * 1.7) * 0.28;
 
+        function drawMiniStarGlyph(sx, sy, sr, rot, isBig, glowColor) {
           jarCtx.save();
-          jarCtx.globalAlpha = twinkle;
-          const sg = jarCtx.createRadialGradient(sx, sy, 1, sx, sy, sr * 1.9);
-          sg.addColorStop(0, colors[i % colors.length]);
+          const sg = jarCtx.createRadialGradient(sx, sy, 1, sx, sy, sr * (isBig ? 2.35 : 1.9));
+          sg.addColorStop(0, isBig ? 'rgba(255, 232, 134, 0.98)' : glowColor);
+          if (isBig) sg.addColorStop(0.5, 'rgba(255, 206, 114, 0.45)');
           sg.addColorStop(1, 'rgba(255, 232, 160, 0)');
           jarCtx.fillStyle = sg;
           jarCtx.beginPath();
-          jarCtx.arc(sx, sy, sr * 1.9, 0, Math.PI * 2);
+          jarCtx.arc(sx, sy, sr * (isBig ? 2.35 : 1.9), 0, Math.PI * 2);
           jarCtx.fill();
 
           jarCtx.translate(sx, sy);
-          jarCtx.rotate(Math.sin(state.time * 1.2 + i) * 0.25);
+          jarCtx.rotate(rot);
+          // Secondary diagonal 4-point gleam for Golden Super-Stars
+          if (isBig) {
+            jarCtx.save();
+            jarCtx.rotate(Math.PI / 4);
+            const dr = sr * 0.62;
+            jarCtx.beginPath();
+            jarCtx.moveTo(0, -dr);
+            jarCtx.quadraticCurveTo(0, 0, dr, 0);
+            jarCtx.quadraticCurveTo(0, 0, 0, dr);
+            jarCtx.quadraticCurveTo(0, 0, -dr, 0);
+            jarCtx.quadraticCurveTo(0, 0, 0, -dr);
+            jarCtx.closePath();
+            jarCtx.fillStyle = '#FFE496';
+            jarCtx.fill();
+            jarCtx.restore();
+          }
+
           jarCtx.beginPath();
           jarCtx.moveTo(0, -sr);
           jarCtx.quadraticCurveTo(0, 0, sr, 0);
@@ -2692,8 +2786,42 @@
           jarCtx.quadraticCurveTo(0, 0, -sr, 0);
           jarCtx.quadraticCurveTo(0, 0, 0, -sr);
           jarCtx.closePath();
-          jarCtx.fillStyle = '#FFFDF5';
+          jarCtx.fillStyle = isBig ? '#FFF8CE' : '#FFFDF5';
           jarCtx.fill();
+          if (isBig) {
+            jarCtx.strokeStyle = 'rgba(235, 174, 68, 0.85)';
+            jarCtx.lineWidth = 1.6;
+            jarCtx.stroke();
+          }
+          jarCtx.restore();
+        }
+
+        // Draw regular pastel stars first
+        for (let i = 0; i < visibleRegular; i++) {
+          const row = Math.floor(i / 6);
+          const col = i % 6;
+          const seed = (i * 1.6180339) % 1;
+          const sx = w * (0.31 + ((col + (row % 2) * 0.45) / 6) * 0.38 + (seed - 0.5) * 0.04);
+          const sy = h * (0.76 - row * 0.072) + Math.sin(state.time * 2.1 + i * 1.3) * 3.5;
+          const sr = 8.2 + (i % 3) * 2.0;
+          const twinkle = 0.72 + Math.sin(state.time * 3.2 + i * 1.7) * 0.28;
+          jarCtx.save();
+          jarCtx.globalAlpha = twinkle;
+          drawMiniStarGlyph(sx, sy, sr, Math.sin(state.time * 1.2 + i) * 0.25, false, colors[i % colors.length]);
+          jarCtx.restore();
+        }
+
+        // Draw radiant Golden Super-Stars floating gently in the heart of the glass belly!
+        for (let b = 0; b < visibleBig; b++) {
+          const idx = visibleRegular + b;
+          const spread = visibleBig === 1 ? 0 : ((b / (visibleBig - 1)) - 0.5) * 0.28;
+          const sx = w * (0.50 + spread + Math.sin(b * 2.3) * 0.04);
+          const sy = h * (0.64 - Math.floor(b / 3) * 0.09 + (b % 2) * 0.035) + Math.sin(state.time * 1.8 + idx) * 4.0;
+          const sr = 14.5 + (b % 2) * 2.2;
+          const twinkle = 0.84 + Math.sin(state.time * 2.6 + b * 2.1) * 0.16;
+          jarCtx.save();
+          jarCtx.globalAlpha = twinkle;
+          drawMiniStarGlyph(sx, sy, sr, Math.sin(state.time * 0.9 + b) * 0.18, true, '#FFE38A');
           jarCtx.restore();
         }
       }
@@ -2707,8 +2835,8 @@
         });
         state.readyPillowScale.vel += spec.heavy ? 3.8 : 6.4;
         state.readyPillowY.vel += spec.heavy ? 120 : -45;
-        showPillowTip(spec.tip);
         if (!silent) {
+          showPillowTip(spec.tip);
           const line = kind === 'buckwheat' ? '沉甸甸的荞麦枕，砸下去超稳！'
             : (kind === 'bolster' ? '长抱枕来啦，横扫一大片~'
               : (kind === 'starcloud' ? '星光云朵猫爪枕，暖乎乎超治愈！' : '最软绵绵的星星羽毛枕！'));
@@ -2851,8 +2979,8 @@
 
       btnJarAction.addEventListener('click', () => {
         audio.ensure();
-        const starsToEarn = Math.floor(state.feathersTotal / EASTER_THRESHOLD);
-        triggerStarJarResetRitual(starsToEarn);
+        const yieldInfo = calcStarYield(state.feathersTotal);
+        triggerStarJarResetRitual(yieldInfo);
       });
 
       btnEasterStay.addEventListener('click', () => {
@@ -3832,12 +3960,17 @@
           if (state.starRitual.earnedStar) {
             const sched = state.starRitual.meteorSchedule;
             while (state.starRitual.meteorIdx < sched.length && rt >= sched[state.starRitual.meteorIdx]) {
-              spawnShootingStar();
+              const isHeroMeteor = state.starRitual.makesBigStar && state.starRitual.meteorIdx === Math.floor(sched.length / 2);
+              spawnShootingStar(isHeroMeteor);
               state.starRitual.meteorIdx++;
             }
             if (!state.starRitual.starCredited && rt >= 1.85) {
               state.starRitual.starCredited = true;
               state.starCount += Math.max(1, state.starRitual.starsToEarn);
+              if (state.starRitual.makesBigStar) {
+                state.bigStarCount = Math.min(state.starCount, state.bigStarCount + 1);
+                safeSet('pf_big_star_count_v11', state.bigStarCount);
+              }
               safeSet('pf_star_count_v9', state.starCount);
               syncStarJarUI();
               btnStarJar.classList.add('jar-receiving');
@@ -3864,7 +3997,7 @@
           const resetAt = state.starRitual.earnedStar ? 2.65 : 1.05;
           if (!state.starRitual.resetDone && rt >= resetAt) {
             state.starRitual.resetDone = true;
-            completeCycleReset(state.starRitual.starsToEarn);
+            completeCycleReset(state.starRitual.starsToEarn, state.starRitual.makesBigStar);
           }
 
           if (rt >= state.starRitual.dur) {
@@ -4955,13 +5088,13 @@
           mg.addColorStop(0.35, mt.color);
           mg.addColorStop(1, 'rgba(255, 240, 200, 0)');
           ctx.strokeStyle = mg;
-          ctx.lineWidth = 3.2;
+          ctx.lineWidth = mt.lineWidth || 3.2;
           ctx.lineCap = 'round';
           ctx.beginPath();
           ctx.moveTo(mt.x, mt.y);
           ctx.lineTo(tx, ty);
           ctx.stroke();
-          drawSparkle4(mt.x, mt.y, 8.5, '#FFFDF8', state.time * 4);
+          drawSparkle4(mt.x, mt.y, mt.headSize || 8.5, '#FFFDF8', state.time * 4);
           ctx.restore();
         });
 

@@ -286,6 +286,7 @@
       width: min(322px, calc(100% - 24px));
       max-height: calc(100% - 74px);
       overflow-y: auto;
+      touch-action: manipulation;
       border-radius: 26px 25px 27px 24px / 24px 27px 25px 26px;
       background: rgba(255, 251, 242, 0.97);
       border: 2.2px solid var(--crayon-brown);
@@ -330,7 +331,12 @@
       border-bottom: 1.8px dashed rgba(226, 198, 168, 0.55);
       overflow: hidden;
       cursor: pointer;
+      touch-action: manipulation;
       transition: filter 0.2s ease, transform 0.16s ease;
+    }
+
+    .jar-hero * {
+      pointer-events: none;
     }
 
     .jar-hero:active {
@@ -353,25 +359,25 @@
       letter-spacing: 0.3px;
     }
 
-    /* Full-Screen Interactive Gravity Star Jar Sanctuary */
+    /* Full-Screen Interactive Gravity Star Jar Sanctuary (display:none/flex prevents iOS opacity-0 freeze!) */
     #jar-sanctuary {
       position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 60;
       background: radial-gradient(circle at 50% 42%, #473866 0%, #2E2448 56%, #1D1633 100%);
-      display: flex;
+      display: none;
       flex-direction: column;
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.97);
-      transition: opacity 0.30s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
     }
 
     #jar-sanctuary.open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: scale(1);
+      display: flex;
     }
 
     #sanctuary-canvas {
@@ -396,6 +402,7 @@
 
     .sanc-pill-btn {
       pointer-events: auto;
+      touch-action: manipulation;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -421,10 +428,23 @@
       transform: scale(0.93);
     }
 
+    @keyframes tiltPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 224, 138, 0.55), 0 4px 14px rgba(14, 8, 28, 0.34); }
+      50% { box-shadow: 0 0 0 7px rgba(255, 224, 138, 0), 0 4px 16px rgba(255, 214, 120, 0.42); }
+    }
+
+    .sanc-pill-btn.needs-grant {
+      border-color: #F4CA74;
+      background: rgba(112, 82, 56, 0.86);
+      color: #FFF6DC;
+      animation: tiltPulse 2.0s ease-in-out infinite;
+    }
+
     .sanc-pill-btn.active {
       border-color: #9ED9CA;
       background: rgba(58, 92, 92, 0.82);
       color: #E8FFF8;
+      animation: none;
     }
 
     .sanc-hud-right {
@@ -517,13 +537,23 @@
     }
 
     #sanctuary-whisper {
+      pointer-events: auto;
+      touch-action: manipulation;
       font-size: 11px;
       font-weight: 700;
-      color: rgba(248, 234, 216, 0.78);
-      padding: 4px 13px;
+      color: rgba(248, 234, 216, 0.82);
+      padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(54, 42, 82, 0.60);
-      border: 1px solid rgba(240, 214, 180, 0.24);
+      background: rgba(54, 42, 82, 0.68);
+      border: 1px solid rgba(240, 214, 180, 0.30);
+      cursor: default;
+    }
+
+    #sanctuary-whisper.actionable {
+      cursor: pointer;
+      border-color: rgba(246, 206, 124, 0.72);
+      background: rgba(112, 82, 56, 0.82);
+      color: #FFF4D6;
     }
 
     .easter-hero {
@@ -1402,7 +1432,7 @@
         </div>
         <div id="sanctuary-footer">
           <button type="button" class="primary-story-btn hidden" id="btn-sanctuary-seal"></button>
-          <span id="sanctuary-whisper">每颗星，都是被温柔接住的一段时光</span>
+          <button type="button" id="sanctuary-whisper">每颗星，都是被温柔接住的一段时光</button>
         </div>
       </section>
 
@@ -2453,6 +2483,7 @@
       const sancSmallCountEl = document.getElementById('sanctuary-small-count');
       const sancBigCountEl = document.getElementById('sanctuary-big-count');
       const btnSancSeal = document.getElementById('btn-sanctuary-seal');
+      const sancWhisperEl = document.getElementById('sanctuary-whisper');
       const easterPopoverEl = document.getElementById('easter-popover');
       const btnEasterStay = document.getElementById('btn-easter-stay');
       const btnEasterToJar = document.getElementById('btn-easter-to-jar');
@@ -3344,18 +3375,31 @@
           btnSancSeal.classList.add('hidden');
         }
 
+        const needsIOSPrompt = (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function')
+          || (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function');
+
         if (sanctuary.sensorState === 'live') {
           btnSancTilt.textContent = '重力已开 ✦';
           btnSancTilt.classList.add('active');
-        } else if (sanctuary.sensorState === 'denied') {
+          btnSancTilt.classList.remove('needs-grant');
+          sancWhisperEl.textContent = '每颗星，都是被温柔接住的一段时光';
+          sancWhisperEl.classList.remove('actionable');
+        } else if (sanctuary.sensorState === 'denied' || sanctuary.sensorState === 'unsupported') {
           btnSancTilt.textContent = '指尖拨动';
-          btnSancTilt.classList.remove('active');
-        } else if (sanctuary.sensorState === 'unsupported') {
-          btnSancTilt.textContent = '指尖拨动';
-          btnSancTilt.classList.remove('active');
+          btnSancTilt.classList.remove('active', 'needs-grant');
+          sancWhisperEl.textContent = '用手指在瓶中轻划，也可以拨动星星叮当响～';
+          sancWhisperEl.classList.remove('actionable');
         } else {
           btnSancTilt.textContent = '开启重力';
           btnSancTilt.classList.remove('active');
+          btnSancTilt.classList.toggle('needs-grant', needsIOSPrompt);
+          if (needsIOSPrompt) {
+            sancWhisperEl.textContent = '点此开启手机重力感应 · 倾斜晃动看星星滚落 ✦';
+            sancWhisperEl.classList.add('actionable');
+          } else {
+            sancWhisperEl.textContent = '每颗星，都是被温柔接住的一段时光';
+            sancWhisperEl.classList.remove('actionable');
+          }
         }
       }
 
@@ -3430,15 +3474,15 @@
       }
 
       function handleSanctuaryOrientation(e) {
-        if (e.beta === null && e.gamma === null) return;
+        if (!Number.isFinite(e.beta) && !Number.isFinite(e.gamma)) return;
         sanctuary.hasOrientationSignal = true;
         if (sanctuary.sensorState !== 'live') {
           sanctuary.sensorState = 'live';
           syncSanctuaryUI();
         }
         // Singularity-free W3C 3D gravity projection onto screen plane (works identically on iOS & Android, even lying in bed!)
-        const bRad = (e.beta || 0) * Math.PI / 180;
-        const gRad = (e.gamma || 0) * Math.PI / 180;
+        const bRad = (Number.isFinite(e.beta) ? e.beta : 0) * Math.PI / 180;
+        const gRad = (Number.isFinite(e.gamma) ? e.gamma : 0) * Math.PI / 180;
         const rawX = Math.cos(bRad) * Math.sin(gRad);
         const rawY = Math.sin(bRad);
 
@@ -3475,7 +3519,7 @@
         // Fallback gravity from accelerationIncludingGravity if deviceorientation isn't emitted by a WebView
         if (!sanctuary.hasOrientationSignal && e.accelerationIncludingGravity) {
           const ag = e.accelerationIncludingGravity;
-          if (ag.x !== null && ag.y !== null) {
+          if (Number.isFinite(ag.x) && Number.isFinite(ag.y)) {
             const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
             const sign = isIOS ? 1 : -1;
@@ -3530,18 +3574,19 @@
           return;
         }
         try {
-          const reqs = [];
+          // On iOS 13+, call ONLY ONE single requestPermission() (never two concurrently, which wedges WKWebView!)
+          // Granting DeviceOrientationEvent.requestPermission() unlocks BOTH deviceorientation & devicemotion on iOS.
           if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-            reqs.push(DeviceOrientationEvent.requestPermission());
-          }
-          if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-            reqs.push(DeviceMotionEvent.requestPermission());
-          }
-          if (reqs.length > 0) {
-            // Invoke synchronously before awaiting so iOS keeps user-gesture token for both!
-            const results = await Promise.allSettled(reqs);
-            const granted = results.some((r) => r.status === 'fulfilled' && r.value === 'granted');
-            if (granted) {
+            const res = await DeviceOrientationEvent.requestPermission();
+            if (res === 'granted') {
+              bindSanctuaryMotionListeners();
+              sanctuary.sensorState = 'live';
+            } else {
+              sanctuary.sensorState = 'denied';
+            }
+          } else if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+            const res = await DeviceMotionEvent.requestPermission();
+            if (res === 'granted') {
               bindSanctuaryMotionListeners();
               sanctuary.sensorState = 'live';
             } else {
@@ -3568,6 +3613,7 @@
           rebuildSanctuaryBodies(false);
           // Give stars a tiny gentle settling sparkle when opening the jar!
           sanctuary.bodies.forEach((b) => { b.vy -= 45 + Math.random() * 65; });
+          renderSanctuary();
         } else {
           jarSanctuaryEl.classList.remove('open');
           sanctuary.pointer.active = false;
@@ -4138,8 +4184,12 @@
         audio.ensure();
         haptic(10);
         setSanctuaryOpen(true);
-        // Trigger iOS 13+ DeviceOrientation permission seamlessly inside this direct user tap!
-        if (sanctuary.sensorState === 'idle') {
+        // CRITICAL iOS FIX: NEVER fire iOS requestPermission() modal during the open-page tap!
+        // On non-iOS browsers (no permission modal), bind gravity listeners immediately;
+        // on iOS, user taps the glowing '开启重力' button once inside the already-rendered Star Jar!
+        const needsIOSPrompt = (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function')
+          || (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function');
+        if (!needsIOSPrompt && sanctuary.sensorState === 'idle') {
           requestSanctuaryGravityPermission();
         }
       });
@@ -4150,6 +4200,13 @@
       });
 
       btnSancTilt.addEventListener('click', () => {
+        audio.ensure();
+        haptic(8);
+        requestSanctuaryGravityPermission();
+      });
+
+      sancWhisperEl.addEventListener('click', () => {
+        if (!sancWhisperEl.classList.contains('actionable')) return;
         audio.ensure();
         haptic(8);
         requestSanctuaryGravityPermission();
@@ -6437,14 +6494,16 @@
       function frame(ts) {
         const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
         lastTs = ts;
-        if (state.sanctuaryOpen) {
-          state.time += dt;
-          updateSanctuaryPhysics(dt);
-          renderSanctuary();
-        } else {
-          update(dt);
-          render();
-        }
+        try {
+          if (state.sanctuaryOpen) {
+            state.time += dt;
+            updateSanctuaryPhysics(dt);
+            renderSanctuary();
+          } else {
+            update(dt);
+            render();
+          }
+        } catch (_) {}
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);

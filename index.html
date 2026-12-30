@@ -1739,12 +1739,13 @@
         breathGust: {
           active: false,
           t: 0,
-          dur: 1.55,
+          dur: 1.85,
           waveY: 1.15
         },
         liveBreathPower: 0,
         breezeRibbons: [],
-        worryRespawnTimer: 0,
+        calmClearTime: 0,
+        emptyBedThrows: 0,
         pointer: {
           active: false,
           id: null,
@@ -1776,13 +1777,13 @@
       };
 
       function initScene() {
-        // Restore original beloved pair: White Nightcap Kitten (奶泡) + Plump Periwinkle-Blue Kitten (团子)
+        // Original beloved pair: White Nightcap Kitten (奶泡) + Plump Periwinkle-Blue Kitten (团子)
         state.companions = [
           {
             id: 'white',
             name: '奶泡',
-            nx: 0.175,
-            ny: 0.78,
+            nx: 0.165,
+            ny: 0.785,
             pose: 'idle',
             prevPose: 'idle',
             blend: 1,
@@ -1798,7 +1799,7 @@
           {
             id: 'blue',
             name: '团子',
-            nx: 0.825,
+            nx: 0.835,
             ny: 0.805,
             pose: 'idle',
             prevPose: 'idle',
@@ -1962,7 +1963,7 @@
       updateMeterUI();
 
       function updateBlowButton() {
-        const activeFeathers = state.feathers.length;
+        const activeFeathers = state.feathers.filter((f) => !f.blown).length;
         if (activeFeathers >= 12 && !state.breathGust.active) {
           btnBlow.classList.add('ready-glow');
         } else {
@@ -2175,13 +2176,41 @@
       }
 
       function sweepItemByBreath(f) {
+        if (f.blown) return;
         f.blown = true;
-        const dx = f.x - state.w * 0.5;
-        const spread = dx / (state.w * 0.5);
-        f.vx += spread * 290 + (Math.random() - 0.5) * 180;
-        f.vy = -380 - Math.random() * 320;
-        f.vrot = (Math.random() - 0.5) * 14;
-        f.life = Math.max(f.life, 1.8);
+        f.settled = false;
+        f.fadingOut = false;
+        // Organic staggered wake-up so settled bed piles lift in airy rippling waves!
+        f.blowDelay = Math.random() * 0.34;
+        f.blowT = 0;
+
+        // Real-world irregular multi-directional scatter (left, diagonal-left, up, diagonal-right, right!)
+        const bucket = Math.random();
+        let angle;
+        if (bucket < 0.26) {
+          // Sweeps playfully left / up-left
+          angle = -Math.PI * (0.66 + Math.random() * 0.32);
+        } else if (bucket < 0.52) {
+          // Sweeps playfully right / up-right
+          angle = -Math.PI * (0.02 + Math.random() * 0.32);
+        } else {
+          // Buoyant irregular upward-diagonal drift
+          angle = -Math.PI * (0.24 + Math.random() * 0.52);
+        }
+
+        const speed = 95 + Math.random() * 165;
+        f.blowAngle = angle;
+        f.vx = Math.cos(angle) * speed + (Math.random() - 0.5) * 75;
+        f.vy = Math.sin(angle) * speed - (28 + Math.random() * 58);
+        f.swirlSign = Math.random() > 0.5 ? 1 : -1;
+        f.swirlFreq = 2.0 + Math.random() * 3.4;
+        f.swirlAmp = 75 + Math.random() * 135;
+        f.swirlPhase = Math.random() * Math.PI * 2;
+        f.airiness = 0.65 + Math.random() * 0.75;
+        f.flutterPhase = Math.random() * Math.PI * 2;
+        f.vrot = (Math.random() - 0.5) * 5.8;
+        f.blowLife = 2.15 + Math.random() * 1.15;
+        f.blowMaxLife = f.blowLife;
       }
 
       function triggerHumanBreathBlow(fromMic) {
@@ -2194,55 +2223,57 @@
 
         state.companions.forEach((c, idx) => {
           setCompanionPose(c, 'blow', 1.85);
-          c.sy.vel -= 62;
+          c.sy.vel -= 55;
           c.speech = idx === 0
             ? (fromMic ? '呼——感受到你的风啦！' : '呼——烦恼全吹走啦！')
             : '呼——空气变轻盈啦！';
           c.speechTimer = 2.2;
-          spawnHeart(c.nx * state.w, c.ny * state.h - 90);
+          spawnHeart(c.nx * state.w, c.ny * state.h - 72);
         });
 
         state.breezeRibbons = [];
         for (let i = 0; i < 13; i++) {
-          const fan = (i / 12 - 0.5) * 1.25;
-          const speed = 460 + Math.random() * 220;
+          const fan = (i / 12 - 0.5) * 1.38;
+          const speed = 380 + Math.random() * 200;
           state.breezeRibbons.push({
-            x: state.w * 0.5 + fan * state.w * 0.28,
-            y: state.h * (0.85 + Math.random() * 0.05),
-            vx: Math.sin(fan) * speed * 0.78,
+            x: state.w * 0.5 + fan * state.w * 0.30,
+            y: state.h * (0.85 + Math.random() * 0.06),
+            vx: Math.sin(fan) * speed * 0.85,
             vy: -Math.cos(fan) * speed,
-            amp: 20 + Math.random() * 26,
-            freq: 0.019 + Math.random() * 0.01,
+            amp: 24 + Math.random() * 30,
+            freq: 0.017 + Math.random() * 0.011,
             phase: Math.random() * Math.PI * 2,
-            life: 1.4 + Math.random() * 0.25,
-            maxLife: 1.65
+            life: 1.55 + Math.random() * 0.30,
+            maxLife: 1.85
           });
         }
 
         const colors = ['#FFFDF8', '#FCE090', '#C9EFE5', '#FAD2E1', '#D8C2F8'];
         for (let i = 0; i < 28; i++) {
-          const fan = (Math.random() - 0.5) * 1.3;
+          const fan = (Math.random() - 0.5) * 1.5;
           state.sparkles.push({
-            x: state.w * (0.14 + Math.random() * 0.72),
-            y: state.h * (0.50 + Math.random() * 0.35),
-            vx: Math.sin(fan) * 210,
-            vy: -270 - Math.random() * 220,
+            x: state.w * (0.10 + Math.random() * 0.80),
+            y: state.h * (0.48 + Math.random() * 0.38),
+            vx: Math.sin(fan) * 195,
+            vy: -220 - Math.random() * 190,
             size: 6 + Math.random() * 7,
             color: colors[i % colors.length],
             rot: Math.random() * Math.PI,
-            life: 1.1 + Math.random() * 0.5,
-            maxLife: 1.6
+            life: 1.25 + Math.random() * 0.55,
+            maxLife: 1.8
           });
         }
 
         const bonus = Math.max(5, Math.round(state.feathers.length * 0.5) + state.worries.length * 8);
         addFeathers(bonus);
         spawnToast(
-          state.worries.length > 0 ? '呼——烦恼和羽毛全吹跑啦' : '呼——满屏羽毛吹散啦',
+          state.worries.length > 0 ? '呼——烦恼和羽毛全吹跑啦' : '呼——满屏羽毛轻飘飘散开啦',
           state.w * 0.5,
           state.h * 0.44
         );
-        state.worryRespawnTimer = 2.8;
+        // Zero-pressure calm space: never auto-respawn worries right after blowing!
+        state.calmClearTime = 0;
+        state.emptyBedThrows = 0;
         updateBlowButton();
       }
 
@@ -2300,29 +2331,61 @@
       function spawnFeathers(x, y, count, power, isPeach) {
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
-          const speed = (210 + Math.random() * 370) * (0.82 + power * 0.65);
+          const speed = (225 + Math.random() * 410) * (0.85 + power * 0.65);
           const isHeroFeather = Math.random() < 0.22;
+          // Huge full-bed & foreground floor piling zone (0.44 pillow fort -> 0.91 bottom foreground bed/floor!)
+          const towardFloor = Math.random() < 0.58;
+          const restYNorm = towardFloor
+            ? (0.64 + Math.random() * 0.27)
+            : (0.44 + Math.random() * 0.24);
+          // Mix high soaring sky feathers + foreground-arcing feathers so the lower bed/floor piles up naturally!
+          const initVy = towardFloor
+            ? (Math.sin(angle) * speed * 0.55 + 45 + Math.random() * 130)
+            : (Math.sin(angle) * speed * 0.80 - 95 - Math.random() * 130);
           state.feathers.push({
-            x: x + (Math.random() - 0.5) * 86,
-            y: y + (Math.random() - 0.5) * 44,
-            vx: Math.cos(angle) * speed * 1.25,
-            vy: Math.sin(angle) * speed * 0.85 - 115 - Math.random() * 140,
+            x: x + (Math.random() - 0.5) * 110,
+            y: y + (Math.random() - 0.5) * 56,
+            vx: Math.cos(angle) * speed * 1.38,
+            vy: initVy,
             rot: Math.random() * Math.PI * 2,
+            restTilt: (Math.random() - 0.5) * 0.85,
             vrot: (Math.random() - 0.5) * 4.6,
-            size: isHeroFeather ? (44 + Math.random() * 16) : (24 + Math.random() * 22),
+            size: isHeroFeather ? (42 + Math.random() * 16) : (23 + Math.random() * 21),
             scale: 1,
             flip: Math.random() > 0.5 ? 1 : -1,
+            flipScale: 1,
             spriteKey: (isPeach || (state.themeMode === 'winter' && Math.random() < 0.35)) ? 'featherPeach' : 'feather',
             swayPhase: Math.random() * Math.PI * 2,
-            swayFreq: 1.3 + Math.random() * 1.4,
-            swayAmp: 46 + Math.random() * 54,
-            life: 9.5 + Math.random() * 5.0,
-            maxLife: 14.5,
-            blown: false
+            swayFreq: 1.2 + Math.random() * 1.4,
+            swayAmp: 50 + Math.random() * 58,
+            fallSpeed: 54 + Math.random() * 34,
+            restYNorm,
+            settled: false,
+            fadingOut: false,
+            fadeAlpha: 1,
+            blown: false,
+            blowDelay: 0,
+            blowT: 0,
+            blowAngle: -Math.PI * 0.5,
+            swirlSign: 1,
+            swirlFreq: 3,
+            swirlAmp: 100,
+            swirlPhase: 0,
+            airiness: 1,
+            flutterPhase: 0,
+            blowLife: 2.5,
+            blowMaxLife: 2.5
           });
         }
-        if (state.feathers.length > 240) {
-          state.feathers.splice(0, state.feathers.length - 240);
+        // Keep generous sea of persistent bed-piled feathers; only gently fade oldest settled ones past 380 for 60fps!
+        let excess = state.feathers.length - 380;
+        if (excess > 0) {
+          for (let i = 0; i < state.feathers.length && excess > 0; i++) {
+            if (!state.feathers[i].fadingOut && !state.feathers[i].blown) {
+              state.feathers[i].fadingOut = true;
+              excess--;
+            }
+          }
         }
         updateBlowButton();
       }
@@ -2422,6 +2485,7 @@
         state.bedBounce.vel += (48 + power * 72) * spec.impulse;
         state.bedScale.vel += (0.40 + power * 0.58) * spec.impulse;
 
+        const hadActiveWorries = state.worries.some((w) => !w.blown);
         if (spec.heavy) {
           spawnBuckwheatGrains(ix, iy, power);
         }
@@ -2429,6 +2493,21 @@
           spawnPawStamp(ix, iy);
           spawnHeart(ix + (Math.random() - 0.5) * 32, iy - 16);
         }
+
+        // Tactile real-life fluff: slamming a pillow kicks nearby settled bed feathers back into the air!
+        const kickR = hitRadius + (spec.heavy ? 145 : 95);
+        state.feathers.forEach((f) => {
+          if (f.settled && !f.blown) {
+            const dist = Math.hypot(f.x - ix, f.y - iy);
+            if (dist < kickR) {
+              const factor = 1 - dist / kickR;
+              f.settled = false;
+              f.vx = ((f.x - ix) / Math.max(12, dist)) * (90 + factor * 190 * spec.impulse) + (Math.random() - 0.5) * 90;
+              f.vy = -(75 + factor * 145 * spec.impulse + Math.random() * 65);
+              f.vrot = (Math.random() - 0.5) * 6;
+            }
+          }
+        });
 
         let hitWorry = false;
         let poppedWorry = false;
@@ -2457,14 +2536,31 @@
               haptic(spec.heavy ? [34, 24, 22] : [16, 26, 22]);
               addFeathers(10);
               addCozyProgress(14);
-              cheerCompanions('太棒啦！「' + wc.label + '」打散咯！', true);
               state.worries.splice(i, 1);
+              const allClearNow = state.worries.filter((w) => !w.blown).length === 0;
+              cheerCompanions(
+                allClearNow ? '烦恼都清光啦，好好喘口气吧~' : '太棒啦！「' + wc.label + '」打散咯！',
+                true
+              );
             }
           }
         }
 
-        if (state.worries.filter((w) => !w.blown).length === 0 && state.worryRespawnTimer <= 0) {
-          state.worryRespawnTimer = 2.0;
+        const remainingWorries = state.worries.filter((w) => !w.blown).length;
+        if (remainingWorries === 0) {
+          if (hadActiveWorries) {
+            // Just cleared the last worry: zero auto-respawn pressure, let user breathe!
+            state.calmClearTime = 0;
+            state.emptyBedThrows = 0;
+          } else if (!p.fromCompanion) {
+            state.emptyBedThrows++;
+            // Only if user keeps actively throwing for a long stretch on an empty bed, gently drift one optional cloud in
+            if (state.emptyBedThrows >= 12 && state.calmClearTime >= 18.0) {
+              state.emptyBedThrows = 0;
+              state.calmClearTime = 0;
+              spawnWorryCloud(DEFAULT_WORRIES[Math.floor(Math.random() * DEFAULT_WORRIES.length)]);
+            }
+          }
         }
 
         const featherBurst = Math.round(spec.feathers * (0.72 + power * 1.25) + (hitWorry ? 6 : 0));
@@ -2521,7 +2617,7 @@
       function hitCompanionIndex(x, y) {
         for (let i = 0; i < state.companions.length; i++) {
           const c = state.companions[i];
-          if (Math.hypot(x - c.nx * state.w, y - c.ny * state.h) < 74) return i;
+          if (Math.hypot(x - c.nx * state.w, y - c.ny * state.h) < 62) return i;
         }
         return -1;
       }
@@ -2733,8 +2829,18 @@
             micLabelEl.textContent = '呼——';
             state.feathers.forEach((f) => {
               if (!f.blown) {
-                f.vy -= (160 + micSample.power * 360) * dt;
-                f.vx += ((f.x - state.w * 0.5) / (state.w * 0.5)) * 130 * micSample.power * dt;
+                if (f.settled) {
+                  // Gently ruffle settled pile feathers as you start blowing!
+                  f.rot += (Math.random() - 0.5) * 3.5 * micSample.power * dt;
+                  if (micSample.power > 0.25 && Math.random() < 0.35) {
+                    f.settled = false;
+                    f.vy = -(55 + micSample.power * 120);
+                    f.vx = (Math.random() - 0.5) * 90;
+                  }
+                } else {
+                  f.vy -= (120 + micSample.power * 240) * dt;
+                  f.vx += (Math.random() - 0.5) * 140 * micSample.power * dt;
+                }
               }
             });
           } else {
@@ -2752,6 +2858,7 @@
           const cy = state.h * 0.44;
           state.feathers.forEach((f) => {
             if (!f.blown) {
+              f.settled = false;
               const dx = cx - f.x;
               const dy = cy - f.y;
               f.vx += (dx * 1.4 - dy * 1.8) * dt;
@@ -2875,11 +2982,11 @@
           if (br.life <= 0) state.breezeRibbons.splice(i, 1);
         }
 
-        if (state.worryRespawnTimer > 0) {
-          state.worryRespawnTimer -= dt;
-          if (state.worryRespawnTimer <= 0 && state.worries.length === 0) {
-            spawnWorryCloud(DEFAULT_WORRIES[Math.floor(Math.random() * DEFAULT_WORRIES.length)]);
-          }
+        if (state.worries.length === 0) {
+          state.calmClearTime += dt;
+        } else {
+          state.calmClearTime = 0;
+          state.emptyBedThrows = 0;
         }
 
         // Smooth continuous spring & cross-fade transitions for both cats!
@@ -2971,36 +3078,74 @@
         const gravityMul = state.themeMode === 'night' ? 0.65 : (state.themeMode === 'winter' ? 0.72 : 1.0);
         for (let i = state.feathers.length - 1; i >= 0; i--) {
           const f = state.feathers[i];
-          f.life -= dt;
+          if (f.fadingOut) {
+            f.fadeAlpha -= dt * 0.9;
+            if (f.fadeAlpha <= 0) {
+              state.feathers.splice(i, 1);
+              continue;
+            }
+          }
+
           if (f.blown) {
-            f.vy -= 260 * dt;
-            f.vx += Math.sin(state.time * 7 + f.swayPhase) * 130 * dt;
-            f.scale = Math.min(1.30, f.scale + dt * 0.45);
-            f.x += f.vx * dt;
-            f.y += f.vy * dt;
-            f.rot += f.vrot * dt;
-            if (f.y < -80 || f.x < -80 || f.x > state.w + 80 || f.life <= 0) state.feathers.splice(i, 1);
+            if (f.blowDelay > 0) {
+              // Subtle pre-lift shiver right before catching the breeze!
+              f.blowDelay -= dt;
+              f.rot += (Math.random() - 0.5) * 5 * dt;
+              f.y -= 10 * dt;
+              continue;
+            }
+            f.blowT += dt;
+            f.blowLife -= dt;
+            f.vx *= Math.exp(-0.92 * dt);
+            f.vy *= Math.exp(-0.88 * dt);
+            const tPhase = f.blowT * f.swirlFreq + f.swirlPhase;
+            // Weightless irregular multi-directional floating eddies (never uniform straight-up rockets!)
+            const driftX = Math.cos(f.blowAngle) * 145 * f.airiness + Math.sin(tPhase) * f.swirlAmp * f.swirlSign;
+            const driftY = Math.sin(f.blowAngle) * 130 * f.airiness - 44 * f.airiness + Math.cos(tPhase * 1.25) * 64;
+            f.x += (f.vx + driftX) * dt;
+            f.y += (f.vy + driftY) * dt;
+            f.rot += (f.vrot * Math.exp(-0.7 * f.blowT) + Math.cos(tPhase) * 1.6 * f.swirlSign) * dt;
+            f.scale = Math.min(1.24, f.scale + dt * 0.22 * f.airiness);
+            // Delicate 3D tumbling flutter as real down feathers twist in air
+            const rawFlip = Math.cos(f.blowT * (2.5 + f.airiness * 2.2) + f.flutterPhase);
+            f.flipScale = rawFlip >= 0 ? Math.max(0.28, rawFlip) : Math.min(-0.28, rawFlip);
+            if (f.y < -90 || f.y > state.h + 90 || f.x < -90 || f.x > state.w + 90 || f.blowLife <= 0) {
+              state.feathers.splice(i, 1);
+            }
+          } else if (f.settled) {
+            // Resting persistently on the bed/ground! Gently ease into flat resting angle without vanishing.
+            const targetRot = Math.round(f.rot / Math.PI) * Math.PI + f.restTilt;
+            f.rot += (targetRot - f.rot) * Math.min(1, dt * 4);
+            f.flipScale += (1 - f.flipScale) * Math.min(1, dt * 5);
           } else {
-            f.vx *= Math.exp(-1.20 * dt);
-            f.vy *= Math.exp(-1.45 * dt);
-            f.vy += 22 * gravityMul * dt;
-            if (f.vy > 30 * gravityMul) f.vy = 30 * gravityMul;
+            // Wide gentle drift across the whole bed & foreground floor before landing softly on restY!
+            f.vx *= Math.exp(-1.05 * dt);
+            f.vy *= Math.exp(-1.30 * dt);
+            f.vy += 46 * gravityMul * dt;
+            const maxFall = (f.fallSpeed || 64) * gravityMul;
+            if (f.vy > maxFall) f.vy = maxFall;
             const sway = Math.sin(state.time * f.swayFreq + f.swayPhase) * f.swayAmp;
             f.x += (f.vx + sway) * dt;
             f.y += f.vy * dt;
-            if (f.x < -10) {
-              f.x = -10;
-              f.vx = Math.abs(f.vx) * 0.55 + 16;
-            } else if (f.x > state.w + 10) {
-              f.x = state.w + 10;
-              f.vx = -Math.abs(f.vx) * 0.55 - 16;
+            if (f.x < 8) {
+              f.x = 8;
+              f.vx = Math.abs(f.vx) * 0.50 + 14;
+            } else if (f.x > state.w - 8) {
+              f.x = state.w - 8;
+              f.vx = -Math.abs(f.vx) * 0.50 - 14;
             }
             if (f.y < 18) {
               f.y = 18;
               f.vy = Math.abs(f.vy) * 0.4 + 12;
             }
             f.rot += (f.vrot * Math.exp(-1.6 * dt) + Math.cos(state.time * f.swayFreq + f.swayPhase) * 0.9) * dt;
-            if (f.life <= 0 || f.y > state.h + 50) state.feathers.splice(i, 1);
+            const restY = f.restYNorm * state.h;
+            if (f.vy > 0 && f.y >= restY) {
+              f.y = Math.min(state.h * 0.92, f.y);
+              f.vx = 0;
+              f.vy = 0;
+              f.settled = true;
+            }
           }
         }
 
@@ -3275,8 +3420,8 @@
         const y = c.ny * state.h + c.sy.v + breatheWave * 2.0 + inhaleLift;
 
         const baseW = isLandscape
-          ? Math.min(state.w * 0.21, state.h * 0.34, 134)
-          : Math.min(state.w * 0.34, state.h * 0.19, 138);
+          ? Math.min(state.w * 0.165, state.h * 0.27, 104)
+          : Math.min(state.w * 0.265, state.h * 0.148, 106);
 
         // Warm bedside-lamp halo behind each companion in Night & Winter modes!
         if (state.themeMode === 'night' || state.themeMode === 'winter') {
@@ -3339,12 +3484,12 @@
           if (c.speechTimer > 0 && c.speech) {
             const x = c._drawX !== undefined ? c._drawX : c.nx * state.w;
             const y = c._drawY !== undefined ? c._drawY : c.ny * state.h;
-            const baseW = c._baseW || Math.min(state.w * 0.34, state.h * 0.19, 138);
+            const baseW = c._baseW || Math.min(state.w * 0.265, state.h * 0.148, 106);
             ctx.save();
             ctx.globalAlpha = Math.min(1, c.speechTimer / 0.35);
             drawSpeechBubble(
               x,
-              y - baseW * 0.56,
+              y - baseW * 0.59,
               c.speech,
               c.id === 'white' ? 'left' : 'right'
             );
@@ -3515,9 +3660,9 @@
         state.breezeRibbons.forEach((br) => {
           const a = Math.sin((br.life / br.maxLife) * Math.PI);
           ctx.save();
-          ctx.globalAlpha = a * 0.76;
+          ctx.globalAlpha = a * 0.46;
           ctx.strokeStyle = isNight ? '#F8E3C4' : '#9FD4C9';
-          ctx.lineWidth = 3.2;
+          ctx.lineWidth = 2.4;
           ctx.lineCap = 'round';
           ctx.beginPath();
           for (let seg = 0; seg <= 14; seg++) {
@@ -3545,6 +3690,21 @@
         state.pawStamps.forEach((ps) => {
           const a = Math.min(1, ps.life / 0.85) * 0.82;
           drawImgCentered(getLitSprite('pawStamp'), ps.x, ps.y, ps.size, ps.rot, 1, 1, a);
+        });
+
+        // Persistent settled feathers piled softly across the entire bed & floor (never vanish!)
+        state.feathers.forEach((f) => {
+          if (!f.settled) return;
+          drawImgCentered(
+            getLitSprite(f.spriteKey || 'feather'),
+            f.x,
+            f.y,
+            f.size * f.scale,
+            f.rot,
+            f.flip,
+            0.86,
+            0.94 * f.fadeAlpha
+          );
         });
 
         state.worries.forEach(drawWorryCloud);
@@ -3611,10 +3771,20 @@
           ctx.save(); ctx.globalAlpha = a; drawMusicNoteShape(n.x, n.y); ctx.restore();
         });
 
-        // Warm-lit feathers (using pre-baked warm bedside-lamp / hearth tint sprites at silky 60fps!)
+        // Floating & wispy blown feathers in the air (irregular fluttering & light fade!)
         state.feathers.forEach((f) => {
-          const a = Math.min(1, f.life / 1.2);
-          drawImgCentered(getLitSprite(f.spriteKey || 'feather'), f.x, f.y, f.size * f.scale, f.rot, f.flip, 1, a * 0.96);
+          if (f.settled) return;
+          const a = f.blown ? Math.min(1, f.blowLife / 0.78) : 1;
+          drawImgCentered(
+            getLitSprite(f.spriteKey || 'feather'),
+            f.x,
+            f.y,
+            f.size * f.scale,
+            f.rot,
+            f.flip * (f.flipScale !== undefined ? f.flipScale : 1),
+            1,
+            a * 0.96 * f.fadeAlpha
+          );
         });
 
         // Golden ritual halo during the 1500-feather Winter Cabin surprise!

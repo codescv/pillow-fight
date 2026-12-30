@@ -320,13 +320,210 @@
 
     .jar-hero {
       position: relative;
-      padding: 14px 16px 12px;
+      width: 100%;
+      padding: 12px 16px 12px;
+      border: none;
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: radial-gradient(circle at 50% 56%, rgba(255, 224, 152, 0.34), rgba(84, 68, 114, 0.86) 64%, rgba(62, 50, 92, 0.94));
+      background: radial-gradient(circle at 50% 54%, rgba(255, 224, 152, 0.34), rgba(84, 68, 114, 0.88) 64%, rgba(62, 50, 92, 0.96));
       border-bottom: 1.8px dashed rgba(226, 198, 168, 0.55);
       overflow: hidden;
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.16s ease;
+    }
+
+    .jar-hero:active {
+      filter: brightness(1.06);
+      transform: scale(0.99);
+    }
+
+    .jar-enter-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 250, 236, 0.18);
+      border: 1px solid rgba(255, 234, 194, 0.48);
+      color: #FFF4DC;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    /* Full-Screen Interactive Gravity Star Jar Sanctuary */
+    #jar-sanctuary {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: radial-gradient(circle at 50% 42%, #473866 0%, #2E2448 56%, #1D1633 100%);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.97);
+      transition: opacity 0.30s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    #jar-sanctuary.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    #sanctuary-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    #sanctuary-hud {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px 6px;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .sanc-pill-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1.6px solid rgba(242, 214, 178, 0.52);
+      background: rgba(58, 45, 86, 0.80);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFF4DF;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(14, 8, 28, 0.34);
+      transition: transform 0.16s ease, border-color 0.25s ease, background 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .sanc-pill-btn:active {
+      transform: scale(0.93);
+    }
+
+    .sanc-pill-btn.active {
+      border-color: #9ED9CA;
+      background: rgba(58, 92, 92, 0.82);
+      color: #E8FFF8;
+    }
+
+    .sanc-hud-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #sanctuary-stats {
+      position: relative;
+      z-index: 4;
+      margin: 2px auto 0;
+      width: min(334px, calc(100% - 24px));
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: rgba(54, 42, 82, 0.72);
+      border: 1.5px dashed rgba(240, 214, 180, 0.40);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFF6E6;
+      text-align: center;
+      pointer-events: none;
+      box-shadow: 0 6px 20px rgba(14, 8, 28, 0.28);
+    }
+
+    #sanctuary-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin: 0 0 7px;
+      color: #FFF5DC;
+    }
+
+    .sanc-legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sanc-legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(255, 250, 240, 0.11);
+      border: 1.3px solid rgba(255, 232, 198, 0.30);
+      color: #FFF6E4;
+    }
+
+    .sanc-legend-chip.big-chip {
+      background: rgba(255, 218, 130, 0.18);
+      border-color: rgba(255, 214, 120, 0.62);
+      color: #FFEAA8;
+    }
+
+    .sanc-legend-icon {
+      width: 15px;
+      height: 15px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    #sanctuary-hint {
+      margin: 6px 0 0;
+      font-size: 10.5px;
+      color: rgba(246, 230, 212, 0.80);
+      font-weight: 600;
+    }
+
+    #sanctuary-footer {
+      position: relative;
+      z-index: 4;
+      margin-top: auto;
+      padding: 8px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    #btn-sanctuary-seal {
+      pointer-events: auto;
+      width: min(290px, calc(100% - 20px));
+    }
+
+    #sanctuary-whisper {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(248, 234, 216, 0.78);
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(54, 42, 82, 0.60);
+      border: 1px solid rgba(240, 214, 180, 0.24);
     }
 
     .easter-hero {
@@ -840,6 +1037,17 @@
       transform: scale(0.90);
     }
 
+    #btn-mic.auto-standby {
+      border-color: var(--crayon-mint);
+      background: rgba(240, 251, 248, 0.94);
+      color: #4D7C72;
+    }
+
+    body.night #btn-mic.auto-standby {
+      background: rgba(76, 102, 102, 0.90);
+      color: #DFF7F1;
+    }
+
     #btn-mic.listening {
       border-color: var(--crayon-mint);
       background: rgba(235, 250, 246, 0.96);
@@ -1055,6 +1263,16 @@
       #hint-badge {
         bottom: 62px;
       }
+      #sanctuary-stats {
+        padding: 6px 12px;
+      }
+      #sanctuary-title {
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+      #sanctuary-hint {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -1087,10 +1305,11 @@
       </header>
 
       <section id="starjar-popover" class="story-popover" role="dialog" aria-label="星星罐与循环重置">
-        <div class="jar-hero">
+        <button type="button" class="jar-hero" id="btn-open-sanctuary" aria-label="点进我的星星罐查看所有星星并体验重力摇晃">
           <canvas id="jar-canvas" width="252" height="264" aria-hidden="true"></canvas>
           <span class="hero-eyebrow" id="jar-eyebrow">★ 已封存 0 颗星光</span>
-        </div>
+          <span class="jar-enter-cue">点进星星罐 · 重力摇晃看星光 ›</span>
+        </button>
         <div class="popover-body">
           <p class="quote-inset">「人类的烦恼，在苍茫宇宙中不过一粒微尘」</p>
           <div class="yield-strip">
@@ -1152,11 +1371,40 @@
           <img id="img-blow" alt="" />
           <span id="blow-badge">0</span>
         </button>
-        <button type="button" id="btn-mic" aria-label="开启或关闭单次吹气感应（吹完自动关）" title="授权后满屏羽毛时自动待命吹气，吹完立刻自动关闭麦克风">
+        <button type="button" id="btn-mic" aria-label="切换手动或自动吹气模式（本次会话只问一次权限）" title="切换手动吹 / 自动吹气（授权一次后本次页面不再重复询问）">
           <img id="img-mic" alt="" />
-          <span id="mic-label">吹气</span>
+          <span id="mic-label">手动吹</span>
         </button>
       </div>
+
+      <section id="jar-sanctuary" role="dialog" aria-label="我的星星罐互动页面">
+        <canvas id="sanctuary-canvas" aria-label="重力感应玻璃星星罐"></canvas>
+        <div id="sanctuary-hud">
+          <button type="button" class="sanc-pill-btn" id="btn-sanctuary-back">← 返回床铺</button>
+          <div class="sanc-hud-right">
+            <button type="button" class="sanc-pill-btn" id="btn-sanctuary-tilt">开启重力</button>
+            <button type="button" class="sanc-pill-btn" id="btn-sanctuary-shake">摇一摇</button>
+          </div>
+        </div>
+        <div id="sanctuary-stats">
+          <p id="sanctuary-title">我的星星罐 · 共 0 颗星光</p>
+          <div class="sanc-legend-row">
+            <span class="sanc-legend-chip">
+              <svg class="sanc-legend-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4 C13.5 2.4 14.3 6.8 15.6 7.7 C16.9 8.6 21.3 8.1 21.8 9.6 C22.3 11.1 18.4 13.4 17.9 14.9 C17.4 16.4 19.3 20.5 18 21.4 C16.7 22.3 13.5 19.3 12 19.3 C10.5 19.3 7.3 22.3 6 21.4 C4.7 20.5 6.6 16.4 6.1 14.9 C5.6 13.4 1.7 11.1 2.2 9.6 C2.7 8.1 7.1 8.6 8.4 7.7 C9.7 6.8 10.5 2.4 12 2.4 Z" fill="#FFE69A" stroke="#C89352" stroke-width="1.6"/></svg>
+              <span>折纸小星星 <strong id="sanctuary-small-count">0</strong> 颗</span>
+            </span>
+            <span class="sanc-legend-chip big-chip">
+              <svg class="sanc-legend-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2 Q13.3 10.2 22.8 12 Q13.3 13.8 12 22.8 Q10.7 13.8 1.2 12 Q10.7 10.2 12 1.2 Z" fill="#FFF2B2" stroke="#D48B2E" stroke-width="1.4"/><path d="M5 5 Q11.2 10.8 19 19 M19 5 Q12.8 10.8 5 19" stroke="#F6B84C" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>金芒大恒星 <strong id="sanctuary-big-count">0</strong> 颗</span>
+            </span>
+          </div>
+          <p id="sanctuary-hint">倾斜或摇晃手机，星星会跟着滚落（也支持手指拨动）</p>
+        </div>
+        <div id="sanctuary-footer">
+          <button type="button" class="primary-story-btn hidden" id="btn-sanctuary-seal"></button>
+          <span id="sanctuary-whisper">每颗星，都是被温柔接住的一段时光</span>
+        </div>
+      </section>
 
       <div id="pillow-shelf-wrap">
         <div id="pillow-tip" aria-live="polite"></div>
@@ -1305,6 +1553,7 @@
           this.chargeOsc = null;
           this.chargeGain = null;
           this.purrTimer = 0;
+          this.clinkTimer = 0;
           this.pentatonic = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
           this.noteIdx = 0;
           this.onLoudSound = null;
@@ -1866,18 +2115,43 @@
             src.start(now + 0.075, Math.random() * 1.1, 0.22);
           }
         }
+
+        playStarClink(isBig, intensity) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          if (now < this.clinkTimer) return;
+          this.clinkTimer = now + 0.068;
+          const scale = isBig
+            ? [523.25, 659.25, 783.99, 987.77]
+            : [1046.5, 1174.66, 1318.51, 1567.98, 1760.0];
+          const freq = scale[Math.floor(Math.random() * scale.length)];
+          const vol = Math.min(0.065, 0.016 + Math.min(1, intensity || 0.4) * 0.042);
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = isBig ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.0005, now);
+          g.gain.linearRampToValueAtTime(vol, now + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0005, now + (isBig ? 0.36 : 0.20));
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + (isBig ? 0.38 : 0.22));
+        }
       }
 
       const audio = new CozyAudio();
 
       // =========================================================================
-      // Single-Shot Auto-Arm & Auto-Close Real-Phone Microphone Breath Detector
+      // Session-Cached Real-Phone Microphone Breath Detector (Zero Repeat Prompts!)
       // =========================================================================
       class BreathMicSensor {
         constructor() {
           this.active = false;
           this.starting = false;
-          this.autoEnabled = safeGet('pf_mic_auto_v7', '0') === '1';
+          // Explicit user mode preference: false = manual cloud tap only; true = auto-arm when feathers pile up
+          this.autoEnabled = false;
           this.stream = null;
           this.source = null;
           this.analyser = null;
@@ -1894,17 +2168,54 @@
           this.gateUntil = 0;
         }
 
+        hasLiveStream() {
+          if (!this.stream || !this.analyser) return false;
+          const tracks = this.stream.getAudioTracks();
+          return tracks.length > 0 && tracks[0].readyState === 'live';
+        }
+
         gate(ms) {
           if (!audio.enabled) return;
           this.gateUntil = Math.max(this.gateUntil, performance.now() + ms);
         }
 
-        async startSingleShot(timeoutMs, silent) {
-          if (this.active) {
+        _armWarmStream(timeoutMs) {
+          if (this.stream) {
+            this.stream.getAudioTracks().forEach((t) => { t.enabled = true; });
+          }
+          const ctx = audio.ensure(true);
+          if (ctx && ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+          const now = performance.now();
+          this.startedAt = now;
+          this.expiresAt = now + (timeoutMs || 12000);
+          this.baseRms = 0.014;
+          this.baseLow = 0.05;
+          this.calibSamples = 0;
+          this.sustainMs = 0;
+          this.breathPower = 0;
+          this.active = true;
+        }
+
+        async startSingleShot(timeoutMs, allowPrompt) {
+          if (this.active && this.hasLiveStream()) {
             this.expiresAt = performance.now() + (timeoutMs || 12000);
             return { ok: true };
           }
           if (this.starting) return { ok: false, reason: 'busy' };
+
+          // Reuse cached session MediaStream by unmuting track.enabled -> ZERO repeat iOS permission dialogs!
+          if (this.hasLiveStream()) {
+            this._armWarmStream(timeoutMs);
+            return { ok: true };
+          }
+
+          // Never trigger a browser permission prompt silently from background auto-arm!
+          if (!allowPrompt) {
+            return { ok: false, reason: 'needs_gesture' };
+          }
+
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
             return { ok: false, reason: 'unsupported' };
           }
@@ -1927,12 +2238,10 @@
                 stream = await navigator.mediaDevices.getUserMedia({ audio: true });
               } catch (err2) {
                 this.starting = false;
-                if (silent) this.autoEnabled = false;
                 return { ok: false, reason: (err2 && err2.name) || 'denied' };
               }
             } else {
               this.starting = false;
-              if (silent) this.autoEnabled = false;
               return { ok: false, reason: (err && err.name) || 'denied' };
             }
           }
@@ -1941,7 +2250,8 @@
             ctx.resume().catch(() => {});
           }
 
-          this.stop(true);
+          // Replace any dead prior graph cleanly, then cache this stream for the entire page session!
+          this.releaseAll(true);
           this.stream = stream;
           this.source = ctx.createMediaStreamSource(stream);
           this.analyser = ctx.createAnalyser();
@@ -1950,23 +2260,29 @@
           this.source.connect(this.analyser);
           this.timeData = new Uint8Array(this.analyser.fftSize);
           this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
-
-          const now = performance.now();
-          this.startedAt = now;
-          this.expiresAt = now + (timeoutMs || 12000);
-          this.baseRms = 0.014;
-          this.baseLow = 0.05;
-          this.calibSamples = 0;
-          this.sustainMs = 0;
-          this.breathPower = 0;
-          this.active = true;
           this.starting = false;
-          this.autoEnabled = true;
-          safeSet('pf_mic_auto_v7', '1');
+
+          this._armWarmStream(timeoutMs);
           return { ok: true };
         }
 
-        stop(keepState) {
+        // Pause listening by muting tracks (keeps permission alive in this session so iOS never re-prompts!)
+        pause(keepState) {
+          this.active = false;
+          this.breathPower = 0;
+          this.sustainMs = 0;
+          try {
+            if (this.stream) {
+              this.stream.getAudioTracks().forEach((t) => { t.enabled = false; });
+            }
+          } catch (_) {}
+          if (!keepState) {
+            syncMicUI();
+          }
+        }
+
+        // Full hardware release only on page exit or before replacing a dead stream
+        releaseAll(keepState) {
           this.active = false;
           this.breathPower = 0;
           this.sustainMs = 0;
@@ -1991,9 +2307,9 @@
           }
 
           const now = performance.now();
-          // Auto-close cleanly when the single-shot wait window finishes!
+          // Pause cleanly when the single-shot wait window finishes (keeping stream warm!)
           if (now > this.expiresAt) {
-            this.stop();
+            this.pause();
             return { power: 0, trigger: false, expired: true };
           }
 
@@ -2004,8 +2320,8 @@
           }
 
           const track = this.stream && this.stream.getAudioTracks()[0];
-          if (track && track.readyState !== 'live') {
-            this.stop();
+          if (!track || track.readyState !== 'live') {
+            this.releaseAll();
             return { power: 0, trigger: false, expired: true };
           }
 
@@ -2067,11 +2383,11 @@
             this.sustainMs = Math.max(0, this.sustainMs - dt * 700);
           }
 
-          // Trigger on sustained puff (>=65ms) or strong close-up puff (>=35ms), then AUTO-CLOSE immediately!
+          // Trigger on sustained puff (>=65ms) or strong close-up puff (>=35ms), then PAUSE (mute track, never re-prompt!)
           const strongPuff = bestRatio > 1.1 || peak > 0.34;
           if ((this.sustainMs >= 65 && this.breathPower > 0.18) || (this.sustainMs >= 35 && strongPuff)) {
             this.lastBlowAt = now;
-            this.stop(); // Immediately close & release microphone after 1 blow!
+            this.pause(); // Immediately mute track after 1 blow while keeping session permission cached!
             return { power: 1, trigger: true, expired: false };
           }
 
@@ -2126,6 +2442,17 @@
       const jarSubEl = document.getElementById('jar-sub');
       const btnJarAction = document.getElementById('btn-jar-action');
       const btnJarClose = document.getElementById('btn-jar-close');
+      const btnOpenSanctuary = document.getElementById('btn-open-sanctuary');
+      const jarSanctuaryEl = document.getElementById('jar-sanctuary');
+      const sancCanvas = document.getElementById('sanctuary-canvas');
+      const sancCtx = sancCanvas.getContext('2d');
+      const btnSancBack = document.getElementById('btn-sanctuary-back');
+      const btnSancTilt = document.getElementById('btn-sanctuary-tilt');
+      const btnSancShake = document.getElementById('btn-sanctuary-shake');
+      const sancTitleEl = document.getElementById('sanctuary-title');
+      const sancSmallCountEl = document.getElementById('sanctuary-small-count');
+      const sancBigCountEl = document.getElementById('sanctuary-big-count');
+      const btnSancSeal = document.getElementById('btn-sanctuary-seal');
       const easterPopoverEl = document.getElementById('easter-popover');
       const btnEasterStay = document.getElementById('btn-easter-stay');
       const btnEasterToJar = document.getElementById('btn-easter-to-jar');
@@ -2256,6 +2583,7 @@
         starCount: initialStarCount,
         bigStarCount: initialBigStarCount,
         starJarOpen: false,
+        sanctuaryOpen: false,
         easterPopoverOpen: false,
         hasEverBlown: safeGet('pf_has_blown_v10', '0') === '1',
         sneezeCooldown: 0,
@@ -2570,7 +2898,7 @@
         const earnedStar = count >= 1;
         setStarJarOpen(false);
         setEasterPopoverOpen(false);
-        if (breathMic.active) breathMic.stop();
+        if (breathMic.active) breathMic.pause();
 
         const target = getStarJarCanvasPoint();
         state.starRitual.active = true;
@@ -2703,6 +3031,163 @@
         }
       }
 
+      // =========================================================================
+      // Distinct Storybook Star Renderers: Pastel Origami Small Stars vs Radiant 8-Point Golden Big Stars
+      // =========================================================================
+      const SMALL_STAR_PALETTES = [
+        { fill: '#FFE799', stroke: '#CC9650', glow: 'rgba(255, 231, 153, 0.55)' },
+        { fill: '#FFC9DA', stroke: '#C6829A', glow: 'rgba(255, 201, 218, 0.55)' },
+        { fill: '#DFC8FF', stroke: '#977DC2', glow: 'rgba(223, 200, 255, 0.55)' },
+        { fill: '#C5EFE4', stroke: '#71AB9C', glow: 'rgba(197, 239, 228, 0.55)' },
+        { fill: '#FFD7B8', stroke: '#C88D66', glow: 'rgba(255, 215, 184, 0.55)' }
+      ];
+
+      function drawOrigamiSmallStar(g, x, y, r, rot, paletteIdx, alpha) {
+        const pal = SMALL_STAR_PALETTES[paletteIdx % SMALL_STAR_PALETTES.length];
+        g.save();
+        if (alpha !== undefined) g.globalAlpha = alpha;
+        const glow = g.createRadialGradient(x, y, r * 0.2, x, y, r * 1.55);
+        glow.addColorStop(0, pal.glow);
+        glow.addColorStop(1, 'rgba(255, 236, 188, 0)');
+        g.fillStyle = glow;
+        g.beginPath();
+        g.arc(x, y, r * 1.55, 0, Math.PI * 2);
+        g.fill();
+
+        g.translate(x, y);
+        g.rotate(rot);
+
+        // Chubby 5-point puffy origami lucky star silhouette
+        const outerR = r * 1.04;
+        const innerR = r * 0.56;
+        g.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const a0 = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+          const aMid = a0 + Math.PI / 5;
+          const aNext = a0 + (Math.PI * 2) / 5;
+          const ox = Math.cos(a0) * outerR;
+          const oy = Math.sin(a0) * outerR;
+          const ix = Math.cos(aMid) * innerR;
+          const iy = Math.sin(aMid) * innerR;
+          const nx = Math.cos(aNext) * outerR;
+          const ny = Math.sin(aNext) * outerR;
+          const mx1 = (ox + ix) * 0.52;
+          const my1 = (oy + iy) * 0.52;
+          const mx2 = (ix + nx) * 0.52;
+          const my2 = (iy + ny) * 0.52;
+          if (i === 0) g.moveTo(mx1, my1);
+          g.quadraticCurveTo(ix, iy, mx2, my2);
+          g.quadraticCurveTo(nx, ny, (nx + Math.cos(aNext + Math.PI / 5) * innerR) * 0.52, (ny + Math.sin(aNext + Math.PI / 5) * innerR) * 0.52);
+        }
+        g.closePath();
+        g.fillStyle = pal.fill;
+        g.fill();
+        g.strokeStyle = pal.stroke;
+        g.lineWidth = Math.max(1.2, r * 0.11);
+        g.lineJoin = 'round';
+        g.stroke();
+
+        // Soft puffy 3D highlight sheen on upper-left cheek
+        g.fillStyle = 'rgba(255, 255, 252, 0.72)';
+        g.beginPath();
+        g.ellipse(-r * 0.24, -r * 0.22, r * 0.22, r * 0.13, -0.55, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = 'rgba(255, 255, 252, 0.50)';
+        g.beginPath();
+        g.arc(r * 0.18, r * 0.16, r * 0.09, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      }
+
+      function drawRadiantBigStar(g, x, y, r, rot, time, seed, alpha) {
+        g.save();
+        if (alpha !== undefined) g.globalAlpha = alpha;
+
+        // Warm royal golden aura halo (distinctly brighter & wider than small stars!)
+        const pulse = 0.92 + Math.sin(time * 2.5 + seed * 3) * 0.08;
+        const aura = g.createRadialGradient(x, y, r * 0.15, x, y, r * 2.25 * pulse);
+        aura.addColorStop(0, 'rgba(255, 236, 152, 0.88)');
+        aura.addColorStop(0.45, 'rgba(255, 198, 102, 0.38)');
+        aura.addColorStop(1, 'rgba(255, 198, 102, 0)');
+        g.fillStyle = aura;
+        g.beginPath();
+        g.arc(x, y, r * 2.25 * pulse, 0, Math.PI * 2);
+        g.fill();
+
+        g.translate(x, y);
+
+        // Delicate slowly rotating stardust halo ring + 3 tiny orbiting golden pearls
+        g.save();
+        g.rotate(time * 0.45 + seed);
+        g.strokeStyle = 'rgba(255, 230, 154, 0.42)';
+        g.lineWidth = Math.max(1.0, r * 0.055);
+        g.setLineDash([3, 4]);
+        g.beginPath();
+        g.arc(0, 0, r * 1.12, 0, Math.PI * 2);
+        g.stroke();
+        g.setLineDash([]);
+        for (let k = 0; k < 3; k++) {
+          const oa = (k * Math.PI * 2) / 3;
+          g.fillStyle = '#FFF7D6';
+          g.beginPath();
+          g.arc(Math.cos(oa) * r * 1.12, Math.sin(oa) * r * 1.12, Math.max(1.6, r * 0.095), 0, Math.PI * 2);
+          g.fill();
+        }
+        g.restore();
+
+        g.rotate(rot);
+
+        // Layer 1: 4 diagonal amber-gold secondary celestial rays
+        g.save();
+        g.rotate(Math.PI / 4);
+        const diagR = r * 0.78;
+        g.beginPath();
+        g.moveTo(0, -diagR);
+        g.quadraticCurveTo(diagR * 0.14, -diagR * 0.14, diagR, 0);
+        g.quadraticCurveTo(diagR * 0.14, diagR * 0.14, 0, diagR);
+        g.quadraticCurveTo(-diagR * 0.14, diagR * 0.14, -diagR, 0);
+        g.quadraticCurveTo(-diagR * 0.14, -diagR * 0.14, 0, -diagR);
+        g.closePath();
+        g.fillStyle = '#F7B952';
+        g.fill();
+        g.strokeStyle = '#BD7A25';
+        g.lineWidth = Math.max(1.2, r * 0.065);
+        g.stroke();
+        g.restore();
+
+        // Layer 2: 4 long luminous golden-cream primary compass star rays
+        const priR = r * 1.06;
+        const grad = g.createRadialGradient(0, 0, r * 0.08, 0, 0, priR);
+        grad.addColorStop(0, '#FFFDF5');
+        grad.addColorStop(0.45, '#FFE89B');
+        grad.addColorStop(1, '#F6B94E');
+        g.beginPath();
+        g.moveTo(0, -priR);
+        g.quadraticCurveTo(priR * 0.18, -priR * 0.18, priR, 0);
+        g.quadraticCurveTo(priR * 0.18, priR * 0.18, 0, priR);
+        g.quadraticCurveTo(-priR * 0.18, priR * 0.18, -priR, 0);
+        g.quadraticCurveTo(-priR * 0.18, -priR * 0.18, 0, -priR);
+        g.closePath();
+        g.fillStyle = grad;
+        g.fill();
+        g.strokeStyle = '#C47F28';
+        g.lineWidth = Math.max(1.4, r * 0.075);
+        g.lineJoin = 'round';
+        g.stroke();
+
+        // Layer 3: Radiant pearlescent diamond core
+        const coreR = r * 0.34;
+        g.beginPath();
+        g.moveTo(0, -coreR);
+        g.lineTo(coreR * 0.78, 0);
+        g.lineTo(0, coreR);
+        g.lineTo(-coreR * 0.78, 0);
+        g.closePath();
+        g.fillStyle = '#FFFDF8';
+        g.fill();
+        g.restore();
+      }
+
       function renderMiniJarCanvas() {
         if (!state.starJarOpen) return;
         const w = jarCanvas.width;
@@ -2742,88 +3227,747 @@
           jarCtx.drawImage(jarImg, (w - dw) * 0.5, (h - dh) * 0.52, dw, dh);
         }
 
-        // Render every collected star glowing & bobbing gently inside the glass belly!
-        // Radiant Golden Super-Stars (from >=2-star seals) glow larger with an 8-ray golden halo!
-        const visibleStars = Math.min(36, state.starCount);
+        // Render distinct Pastel Origami Small Stars & Radiant 8-Point Golden Big Stars inside the mini preview jar!
+        const visibleStars = Math.min(28, state.starCount);
         const visibleBig = Math.min(visibleStars, state.bigStarCount);
         const visibleRegular = Math.max(0, visibleStars - visibleBig);
-        const colors = ['#FFE799', '#FFD1DF', '#E1CEFF', '#FFF8D8', '#CDEEF7'];
 
-        function drawMiniStarGlyph(sx, sy, sr, rot, isBig, glowColor) {
-          jarCtx.save();
-          const sg = jarCtx.createRadialGradient(sx, sy, 1, sx, sy, sr * (isBig ? 2.35 : 1.9));
-          sg.addColorStop(0, isBig ? 'rgba(255, 232, 134, 0.98)' : glowColor);
-          if (isBig) sg.addColorStop(0.5, 'rgba(255, 206, 114, 0.45)');
-          sg.addColorStop(1, 'rgba(255, 232, 160, 0)');
-          jarCtx.fillStyle = sg;
-          jarCtx.beginPath();
-          jarCtx.arc(sx, sy, sr * (isBig ? 2.35 : 1.9), 0, Math.PI * 2);
-          jarCtx.fill();
-
-          jarCtx.translate(sx, sy);
-          jarCtx.rotate(rot);
-          // Secondary diagonal 4-point gleam for Golden Super-Stars
-          if (isBig) {
-            jarCtx.save();
-            jarCtx.rotate(Math.PI / 4);
-            const dr = sr * 0.62;
-            jarCtx.beginPath();
-            jarCtx.moveTo(0, -dr);
-            jarCtx.quadraticCurveTo(0, 0, dr, 0);
-            jarCtx.quadraticCurveTo(0, 0, 0, dr);
-            jarCtx.quadraticCurveTo(0, 0, -dr, 0);
-            jarCtx.quadraticCurveTo(0, 0, 0, -dr);
-            jarCtx.closePath();
-            jarCtx.fillStyle = '#FFE496';
-            jarCtx.fill();
-            jarCtx.restore();
-          }
-
-          jarCtx.beginPath();
-          jarCtx.moveTo(0, -sr);
-          jarCtx.quadraticCurveTo(0, 0, sr, 0);
-          jarCtx.quadraticCurveTo(0, 0, 0, sr);
-          jarCtx.quadraticCurveTo(0, 0, -sr, 0);
-          jarCtx.quadraticCurveTo(0, 0, 0, -sr);
-          jarCtx.closePath();
-          jarCtx.fillStyle = isBig ? '#FFF8CE' : '#FFFDF5';
-          jarCtx.fill();
-          if (isBig) {
-            jarCtx.strokeStyle = 'rgba(235, 174, 68, 0.85)';
-            jarCtx.lineWidth = 1.6;
-            jarCtx.stroke();
-          }
-          jarCtx.restore();
-        }
-
-        // Draw regular pastel stars first
         for (let i = 0; i < visibleRegular; i++) {
-          const row = Math.floor(i / 6);
-          const col = i % 6;
+          const row = Math.floor(i / 5);
+          const col = i % 5;
           const seed = (i * 1.6180339) % 1;
-          const sx = w * (0.31 + ((col + (row % 2) * 0.45) / 6) * 0.38 + (seed - 0.5) * 0.04);
-          const sy = h * (0.76 - row * 0.072) + Math.sin(state.time * 2.1 + i * 1.3) * 3.5;
-          const sr = 8.2 + (i % 3) * 2.0;
-          const twinkle = 0.72 + Math.sin(state.time * 3.2 + i * 1.7) * 0.28;
-          jarCtx.save();
-          jarCtx.globalAlpha = twinkle;
-          drawMiniStarGlyph(sx, sy, sr, Math.sin(state.time * 1.2 + i) * 0.25, false, colors[i % colors.length]);
-          jarCtx.restore();
+          const sx = w * (0.31 + ((col + (row % 2) * 0.42) / 5) * 0.38 + (seed - 0.5) * 0.03);
+          const sy = h * (0.76 - row * 0.072) + Math.sin(state.time * 2.1 + i * 1.3) * 2.8;
+          const sr = 8.4 + (i % 2) * 1.5;
+          drawOrigamiSmallStar(jarCtx, sx, sy, sr, Math.sin(state.time * 1.2 + i) * 0.35 + seed * 2, i, 0.94);
         }
 
-        // Draw radiant Golden Super-Stars floating gently in the heart of the glass belly!
         for (let b = 0; b < visibleBig; b++) {
           const idx = visibleRegular + b;
-          const spread = visibleBig === 1 ? 0 : ((b / (visibleBig - 1)) - 0.5) * 0.28;
-          const sx = w * (0.50 + spread + Math.sin(b * 2.3) * 0.04);
-          const sy = h * (0.64 - Math.floor(b / 3) * 0.09 + (b % 2) * 0.035) + Math.sin(state.time * 1.8 + idx) * 4.0;
-          const sr = 14.5 + (b % 2) * 2.2;
-          const twinkle = 0.84 + Math.sin(state.time * 2.6 + b * 2.1) * 0.16;
-          jarCtx.save();
-          jarCtx.globalAlpha = twinkle;
-          drawMiniStarGlyph(sx, sy, sr, Math.sin(state.time * 0.9 + b) * 0.18, true, '#FFE38A');
-          jarCtx.restore();
+          const spread = visibleBig === 1 ? 0 : ((b / (visibleBig - 1)) - 0.5) * 0.26;
+          const sx = w * (0.50 + spread + Math.sin(b * 2.3) * 0.03);
+          const sy = h * (0.61 - Math.floor(b / 3) * 0.10 + (b % 2) * 0.035) + Math.sin(state.time * 1.8 + idx) * 3.5;
+          const sr = 16.5;
+          drawRadiantBigStar(jarCtx, sx, sy, sr, Math.sin(state.time * 0.9 + b) * 0.20, state.time, b + 1, 0.98);
         }
+      }
+
+      // =========================================================================
+      // Full-Screen Interactive Gravity Star Jar Sanctuary (Phone Tilt + Shake + Touch)
+      // =========================================================================
+      const sanctuary = {
+        w: 390,
+        h: 844,
+        dpr: 1,
+        bodies: [],
+        sparkles: [],
+        bgStars: [],
+        syncedKey: '',
+        // Gravity vector in px/s^2 (default straight down)
+        gx: 0,
+        gy: 1020,
+        targetGx: 0,
+        targetGy: 1020,
+        sensorState: 'idle', // 'idle' | 'live' | 'denied' | 'unsupported'
+        sensorBound: false,
+        hasOrientationSignal: false,
+        lastShakeAt: 0,
+        pointer: { active: false, id: null, x: 0, y: 0, px: 0, py: 0 }
+      };
+
+      for (let i = 0; i < 46; i++) {
+        sanctuary.bgStars.push({
+          nx: 0.04 + ((i * 0.371) % 0.92),
+          ny: 0.04 + ((i * 0.293) % 0.90),
+          r: 1.4 + (i % 4) * 0.9,
+          phase: i * 1.37,
+          freq: 1.4 + (i % 5) * 0.45,
+          color: ['#FFFDF4', '#FFE7A3', '#FFD2E2', '#DED0FF'][i % 4]
+        });
+      }
+
+      function getSanctuaryJarGeom(w, h) {
+        const isLandscape = w > h;
+        const cx = w * 0.5;
+        const jarTopY = isLandscape ? h * 0.24 : h * 0.27;
+        const jarBotY = isLandscape ? h * 0.87 : h * 0.845;
+        const jarH = Math.max(160, jarBotY - jarTopY);
+        const neckTopY = jarTopY + jarH * 0.14;
+        const bellyHalfW = isLandscape
+          ? Math.min(w * 0.22, jarH * 0.54)
+          : Math.min(w * 0.385, jarH * 0.395);
+        return { cx, jarTopY, neckTopY, jarBotY, jarH, bellyHalfW };
+      }
+
+      function jarInnerHalfW(y, geom) {
+        const u = Math.max(0, Math.min(1, (y - geom.neckTopY) / Math.max(1, geom.jarBotY - geom.neckTopY)));
+        const hw = geom.bellyHalfW;
+        if (u < 0.12) {
+          return hw * 0.47;
+        }
+        if (u < 0.30) {
+          const t = (u - 0.12) / 0.18;
+          const ease = t * t * (3 - 2 * t);
+          return hw * (0.47 + 0.51 * ease);
+        }
+        if (u < 0.80) {
+          const t = (u - 0.30) / 0.50;
+          return hw * (0.98 + Math.sin(t * Math.PI) * 0.045);
+        }
+        const t = (u - 0.80) / 0.20;
+        const curve = 1 - Math.pow(t, 2.2) * 0.24;
+        return hw * 0.98 * curve;
+      }
+
+      function resizeSanctuaryCanvas() {
+        const rect = jarSanctuaryEl.getBoundingClientRect();
+        sanctuary.w = Math.max(240, rect.width || state.w);
+        sanctuary.h = Math.max(280, rect.height || state.h);
+        sanctuary.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        sancCanvas.width = Math.round(sanctuary.w * sanctuary.dpr);
+        sancCanvas.height = Math.round(sanctuary.h * sanctuary.dpr);
+      }
+
+      function syncSanctuaryUI() {
+        const total = state.starCount;
+        const big = Math.min(total, state.bigStarCount);
+        const small = Math.max(0, total - big);
+        sancTitleEl.textContent = '我的星星罐 · 共 ' + total + ' 颗星光';
+        sancSmallCountEl.textContent = String(small);
+        sancBigCountEl.textContent = String(big);
+
+        const y = calcStarYield(state.feathersTotal);
+        if (y.total >= 1) {
+          btnSancSeal.textContent = '此刻有 ' + state.feathersTotal + ' 羽毛 · 封存 ' + y.total + ' 颗星 ✨';
+          btnSancSeal.classList.remove('hidden');
+        } else {
+          btnSancSeal.classList.add('hidden');
+        }
+
+        if (sanctuary.sensorState === 'live') {
+          btnSancTilt.textContent = '重力已开 ✦';
+          btnSancTilt.classList.add('active');
+        } else if (sanctuary.sensorState === 'denied') {
+          btnSancTilt.textContent = '指尖拨动';
+          btnSancTilt.classList.remove('active');
+        } else if (sanctuary.sensorState === 'unsupported') {
+          btnSancTilt.textContent = '指尖拨动';
+          btnSancTilt.classList.remove('active');
+        } else {
+          btnSancTilt.textContent = '开启重力';
+          btnSancTilt.classList.remove('active');
+        }
+      }
+
+      function rebuildSanctuaryBodies(force) {
+        resizeSanctuaryCanvas();
+        const key = state.starCount + ':' + state.bigStarCount + ':' + Math.round(sanctuary.w) + 'x' + Math.round(sanctuary.h);
+        if (!force && sanctuary.syncedKey === key) return;
+        sanctuary.syncedKey = key;
+        sanctuary.bodies = [];
+
+        const total = Math.min(72, state.starCount);
+        if (total <= 0) return;
+        const bigCount = Math.min(total, state.bigStarCount);
+        const smallCount = Math.max(0, total - bigCount);
+        const geom = getSanctuaryJarGeom(sanctuary.w, sanctuary.h);
+        const densityScale = total > 18 ? Math.max(0.56, Math.sqrt(18 / total)) : 1.0;
+        const sizeUnit = Math.min(geom.bellyHalfW / 128, 1.12) * densityScale;
+        const smallR = Math.max(10.5, 16.0 * sizeUnit);
+        const bigR = Math.max(17.5, 27.5 * sizeUnit);
+
+        for (let i = 0; i < smallCount; i++) {
+          const row = Math.floor(i / 6);
+          const col = i % 6;
+          const y = Math.max(geom.neckTopY + smallR + 14, geom.jarBotY - smallR - 8 - row * (smallR * 1.9));
+          const maxHW = Math.max(12, jarInnerHalfW(y, geom) - smallR - 6);
+          const x = geom.cx + (((col + 0.5) / 6) - 0.5) * 1.65 * maxHW + (Math.random() - 0.5) * 10;
+          sanctuary.bodies.push({
+            x, y,
+            vx: (Math.random() - 0.5) * 40,
+            vy: -Math.random() * 55,
+            r: smallR * (0.94 + (i % 3) * 0.06),
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 2.5,
+            mass: 1.0,
+            isBig: false,
+            paletteIdx: i % SMALL_STAR_PALETTES.length,
+            seed: i + 1
+          });
+        }
+
+        for (let b = 0; b < bigCount; b++) {
+          const y = Math.max(geom.neckTopY + bigR + 18, geom.jarBotY - bigR - 26 - Math.floor(b / 3) * (bigR * 1.95));
+          const maxHW = Math.max(14, jarInnerHalfW(y, geom) - bigR - 8);
+          const spread = bigCount === 1 ? 0 : (((b % 3) / Math.min(2, bigCount - 1)) - 0.5) * 1.3;
+          const x = geom.cx + spread * maxHW + (Math.random() - 0.5) * 12;
+          sanctuary.bodies.push({
+            x, y,
+            vx: (Math.random() - 0.5) * 35,
+            vy: -40 - Math.random() * 60,
+            r: bigR,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 1.8,
+            mass: 2.8,
+            isBig: true,
+            paletteIdx: 0,
+            seed: b + 101
+          });
+        }
+      }
+
+      function shakeSanctuaryStars(strength) {
+        const s = strength || 1.0;
+        sanctuary.bodies.forEach((b) => {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = (240 + Math.random() * 300) * s / Math.sqrt(b.mass);
+          b.vx += Math.cos(ang) * spd;
+          b.vy += Math.sin(ang) * spd - 160 * s;
+          b.vrot += (Math.random() - 0.5) * 10 * s;
+        });
+        audio.playStarClink(state.bigStarCount > 0, 0.9);
+        haptic([10, 18, 12]);
+      }
+
+      function handleSanctuaryOrientation(e) {
+        if (e.beta === null && e.gamma === null) return;
+        sanctuary.hasOrientationSignal = true;
+        if (sanctuary.sensorState !== 'live') {
+          sanctuary.sensorState = 'live';
+          syncSanctuaryUI();
+        }
+        // Singularity-free W3C 3D gravity projection onto screen plane (works identically on iOS & Android, even lying in bed!)
+        const bRad = (e.beta || 0) * Math.PI / 180;
+        const gRad = (e.gamma || 0) * Math.PI / 180;
+        const rawX = Math.cos(bRad) * Math.sin(gRad);
+        const rawY = Math.sin(bRad);
+
+        const angle = (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number')
+          ? window.screen.orientation.angle
+          : (typeof window.orientation === 'number' ? window.orientation : 0);
+
+        let sx = rawX;
+        let sy = rawY;
+        if (angle === 90) {
+          sx = -rawY;
+          sy = rawX;
+        } else if (angle === -90 || angle === 270) {
+          sx = rawY;
+          sy = -rawX;
+        } else if (angle === 180) {
+          sx = -rawX;
+          sy = -rawY;
+        }
+
+        const mag = Math.hypot(sx, sy);
+        if (mag < 0.06) {
+          // Flat on table: gentle resting settle downward
+          sanctuary.targetGx = sx * 420;
+          sanctuary.targetGy = 220;
+        } else {
+          const boost = Math.min(1.15, Math.max(0.55, mag)) / mag;
+          sanctuary.targetGx = sx * boost * 1080;
+          sanctuary.targetGy = sy * boost * 1080;
+        }
+      }
+
+      function handleSanctuaryMotion(e) {
+        // Fallback gravity from accelerationIncludingGravity if deviceorientation isn't emitted by a WebView
+        if (!sanctuary.hasOrientationSignal && e.accelerationIncludingGravity) {
+          const ag = e.accelerationIncludingGravity;
+          if (ag.x !== null && ag.y !== null) {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const sign = isIOS ? 1 : -1;
+            const gxNorm = (ag.x || 0) / 9.81 * sign;
+            const gyNorm = -(ag.y || 0) / 9.81 * sign;
+            const angle = (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number')
+              ? window.screen.orientation.angle
+              : (typeof window.orientation === 'number' ? window.orientation : 0);
+            let sx = gxNorm, sy = gyNorm;
+            if (angle === 90) { sx = -gyNorm; sy = gxNorm; }
+            else if (angle === -90 || angle === 270) { sx = gyNorm; sy = -gxNorm; }
+            else if (angle === 180) { sx = -gxNorm; sy = -gyNorm; }
+            if (sanctuary.sensorState !== 'live') {
+              sanctuary.sensorState = 'live';
+              syncSanctuaryUI();
+            }
+            sanctuary.targetGx = Math.max(-1.2, Math.min(1.2, sx)) * 1080;
+            sanctuary.targetGy = Math.max(-1.2, Math.min(1.2, sy)) * 1080;
+          }
+        }
+        const acc = e.acceleration;
+        if (!acc || (acc.x === null && acc.y === null)) return;
+        const ax = acc.x || 0;
+        const ay = acc.y || 0;
+        const mag = Math.hypot(ax, ay);
+        if (mag > 2.2 && state.sanctuaryOpen) {
+          const now = performance.now();
+          const scale = Math.min(2.6, mag * 0.24);
+          sanctuary.bodies.forEach((b) => {
+            b.vx += ax * 36 * scale / Math.sqrt(b.mass);
+            b.vy -= ay * 36 * scale / Math.sqrt(b.mass);
+            b.vrot += (Math.random() - 0.5) * 4 * scale;
+          });
+          if (mag > 7.5 && now - sanctuary.lastShakeAt > 260) {
+            sanctuary.lastShakeAt = now;
+            audio.playStarClink(state.bigStarCount > 0, Math.min(1, mag / 14));
+          }
+        }
+      }
+
+      function bindSanctuaryMotionListeners() {
+        if (sanctuary.sensorBound) return;
+        sanctuary.sensorBound = true;
+        window.addEventListener('deviceorientation', handleSanctuaryOrientation);
+        window.addEventListener('devicemotion', handleSanctuaryMotion);
+      }
+
+      async function requestSanctuaryGravityPermission() {
+        if (typeof window.DeviceOrientationEvent === 'undefined' && typeof window.DeviceMotionEvent === 'undefined') {
+          sanctuary.sensorState = 'unsupported';
+          syncSanctuaryUI();
+          return;
+        }
+        try {
+          const reqs = [];
+          if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+            reqs.push(DeviceOrientationEvent.requestPermission());
+          }
+          if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+            reqs.push(DeviceMotionEvent.requestPermission());
+          }
+          if (reqs.length > 0) {
+            // Invoke synchronously before awaiting so iOS keeps user-gesture token for both!
+            const results = await Promise.allSettled(reqs);
+            const granted = results.some((r) => r.status === 'fulfilled' && r.value === 'granted');
+            if (granted) {
+              bindSanctuaryMotionListeners();
+              sanctuary.sensorState = 'live';
+            } else {
+              sanctuary.sensorState = 'denied';
+            }
+          } else {
+            bindSanctuaryMotionListeners();
+            sanctuary.sensorState = 'live';
+          }
+        } catch (_) {
+          sanctuary.sensorState = 'denied';
+        }
+        syncSanctuaryUI();
+      }
+
+      function setSanctuaryOpen(open) {
+        state.sanctuaryOpen = Boolean(open);
+        if (state.sanctuaryOpen) {
+          setStarJarOpen(false);
+          setEasterPopoverOpen(false);
+          if (breathMic.active) breathMic.pause();
+          jarSanctuaryEl.classList.add('open');
+          syncSanctuaryUI();
+          rebuildSanctuaryBodies(false);
+          // Give stars a tiny gentle settling sparkle when opening the jar!
+          sanctuary.bodies.forEach((b) => { b.vy -= 45 + Math.random() * 65; });
+        } else {
+          jarSanctuaryEl.classList.remove('open');
+          sanctuary.pointer.active = false;
+        }
+      }
+
+      function updateSanctuaryPhysics(dt) {
+        if (!state.sanctuaryOpen) return;
+        const geom = getSanctuaryJarGeom(sanctuary.w, sanctuary.h);
+
+        // Smoothly interpolate gravity vector toward live phone orientation
+        const smooth = Math.min(1, dt * 11);
+        sanctuary.gx += (sanctuary.targetGx - sanctuary.gx) * smooth;
+        sanctuary.gy += (sanctuary.targetGy - sanctuary.gy) * smooth;
+
+        const bodies = sanctuary.bodies;
+        const substeps = 4;
+        const hdt = dt / substeps;
+        const restitution = 0.36;
+
+        for (let step = 0; step < substeps; step++) {
+          // 1. Integrate forces & air damping
+          for (let i = 0; i < bodies.length; i++) {
+            const b = bodies[i];
+            b.vx += sanctuary.gx * hdt;
+            b.vy += sanctuary.gy * hdt;
+            b.vx *= Math.exp(-0.55 * hdt);
+            b.vy *= Math.exp(-0.55 * hdt);
+            b.vrot *= Math.exp(-1.2 * hdt);
+            b.x += b.vx * hdt;
+            b.y += b.vy * hdt;
+            b.rot += b.vrot * hdt;
+          }
+
+          // 2. Pairwise star-to-star circle collisions (heavier Big Stars plow through lighter Small Stars!)
+          for (let i = 0; i < bodies.length; i++) {
+            const a = bodies[i];
+            for (let j = i + 1; j < bodies.length; j++) {
+              const b = bodies[j];
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const minD = a.r + b.r;
+              const dSq = dx * dx + dy * dy;
+              if (dSq < minD * minD && dSq > 0.0001) {
+                const dist = Math.sqrt(dSq);
+                const nx = dx / dist;
+                const ny = dy / dist;
+                const overlap = minD - dist;
+                const invA = 1 / a.mass;
+                const invB = 1 / b.mass;
+                const invSum = invA + invB;
+
+                a.x -= nx * overlap * (invA / invSum);
+                a.y -= ny * overlap * (invA / invSum);
+                b.x += nx * overlap * (invB / invSum);
+                b.y += ny * overlap * (invB / invSum);
+
+                const rvx = b.vx - a.vx;
+                const rvy = b.vy - a.vy;
+                const velAlongN = rvx * nx + rvy * ny;
+                if (velAlongN < 0) {
+                  const jImp = -(1 + restitution) * velAlongN / invSum;
+                  a.vx -= jImp * nx * invA;
+                  a.vy -= jImp * ny * invA;
+                  b.vx += jImp * nx * invB;
+                  b.vy += jImp * ny * invB;
+
+                  // Gentle tangential rolling spin on contact
+                  const tx = -ny;
+                  const ty = nx;
+                  const velAlongT = rvx * tx + rvy * ty;
+                  a.vrot -= velAlongT * 0.012;
+                  b.vrot += velAlongT * 0.012;
+
+                  if (-velAlongN > 135 && step === 0) {
+                    audio.playStarClink(a.isBig || b.isBig, (-velAlongN - 120) / 380);
+                    sanctuary.sparkles.push({
+                      x: a.x + nx * a.r,
+                      y: a.y + ny * a.r,
+                      vx: (Math.random() - 0.5) * 45,
+                      vy: (Math.random() - 0.5) * 45,
+                      r: 3 + Math.random() * 3.5,
+                      color: (a.isBig || b.isBig) ? '#FFE592' : '#FFFDF5',
+                      life: 0.42,
+                      maxLife: 0.42
+                    });
+                  }
+                }
+              }
+            }
+          }
+
+          // 3. Exact glass jar inner contour collision (floor, cork ceiling, curved belly & shoulders!)
+          for (let i = 0; i < bodies.length; i++) {
+            const b = bodies[i];
+            const minY = geom.neckTopY + b.r;
+            const maxY = geom.jarBotY - b.r;
+            if (b.y > maxY) {
+              const spd = Math.abs(b.vy);
+              b.y = maxY;
+              if (b.vy > 0) b.vy = -b.vy * restitution;
+              b.vx *= 0.94;
+              b.vrot += b.vx * 0.008;
+              if (spd > 140 && step === 0) audio.playStarClink(b.isBig, spd / 420);
+            } else if (b.y < minY) {
+              const spd = Math.abs(b.vy);
+              b.y = minY;
+              if (b.vy < 0) b.vy = -b.vy * restitution;
+              b.vx *= 0.94;
+              if (spd > 140 && step === 0) audio.playStarClink(b.isBig, spd / 420);
+            }
+
+            const halfW = jarInnerHalfW(b.y, geom);
+            const maxHW = Math.max(4, halfW - b.r);
+            const dxC = b.x - geom.cx;
+            if (Math.abs(dxC) > maxHW) {
+              const side = dxC >= 0 ? 1 : -1;
+              b.x = geom.cx + side * maxHW;
+              // Compute wall normal including curved shoulder slope so stars glide smoothly along curved glass!
+              const hwAbove = jarInnerHalfW(b.y - 4, geom);
+              const hwBelow = jarInnerHalfW(b.y + 4, geom);
+              const slope = (hwBelow - hwAbove) / 8;
+              let nx = -side;
+              let ny = slope;
+              const nLen = Math.hypot(nx, ny) || 1;
+              nx /= nLen;
+              ny /= nLen;
+              const vn = b.vx * nx + b.vy * ny;
+              if (vn < 0) {
+                const spd = -vn;
+                b.vx -= (1 + restitution) * vn * nx;
+                b.vy -= (1 + restitution) * vn * ny;
+                b.vrot += (b.vy * side) * 0.006;
+                if (spd > 140 && step === 0) audio.playStarClink(b.isBig, spd / 420);
+              }
+            }
+          }
+        }
+
+        // Update contact sparkles
+        for (let i = sanctuary.sparkles.length - 1; i >= 0; i--) {
+          const sp = sanctuary.sparkles[i];
+          sp.life -= dt;
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          if (sp.life <= 0) sanctuary.sparkles.splice(i, 1);
+        }
+      }
+
+      function traceRoundedRect(g, x, y, w, h, r) {
+        const rad = Math.min(r, w * 0.5, h * 0.5);
+        g.beginPath();
+        g.moveTo(x + rad, y);
+        g.lineTo(x + w - rad, y);
+        g.quadraticCurveTo(x + w, y, x + w, y + rad);
+        g.lineTo(x + w, y + h - rad);
+        g.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        g.lineTo(x + rad, y + h);
+        g.quadraticCurveTo(x, y + h, x, y + h - rad);
+        g.lineTo(x, y + rad);
+        g.quadraticCurveTo(x, y, x + rad, y);
+        g.closePath();
+      }
+
+      function traceJarOutlinePath(g, geom, pad) {
+        const steps = 40;
+        const leftPts = [];
+        const rightPts = [];
+        for (let i = 0; i <= steps; i++) {
+          const y = geom.neckTopY + ((geom.jarBotY - geom.neckTopY) * i) / steps;
+          const hw = jarInnerHalfW(y, geom) + (pad || 0);
+          leftPts.push([geom.cx - hw, y]);
+          rightPts.push([geom.cx + hw, y]);
+        }
+        g.beginPath();
+        g.moveTo(leftPts[0][0], leftPts[0][1]);
+        for (let i = 1; i < leftPts.length; i++) g.lineTo(leftPts[i][0], leftPts[i][1]);
+        g.quadraticCurveTo(geom.cx, geom.jarBotY + (pad || 0) + 6, rightPts[rightPts.length - 1][0], rightPts[rightPts.length - 1][1]);
+        for (let i = rightPts.length - 2; i >= 0; i--) g.lineTo(rightPts[i][0], rightPts[i][1]);
+        g.closePath();
+      }
+
+      function renderSanctuary() {
+        if (!state.sanctuaryOpen) return;
+        const w = sanctuary.w;
+        const h = sanctuary.h;
+        const g = sancCtx;
+        g.save();
+        g.scale(sanctuary.dpr, sanctuary.dpr);
+        g.clearRect(0, 0, w, h);
+
+        // 1. Twinkling deep twilight starry backdrop
+        sanctuary.bgStars.forEach((bs) => {
+          const tw = 0.25 + Math.sin(state.time * bs.freq + bs.phase) * 0.45;
+          g.save();
+          g.globalAlpha = Math.max(0.08, Math.min(0.85, tw));
+          g.fillStyle = bs.color;
+          g.beginPath();
+          g.arc(bs.nx * w, bs.ny * h, bs.r, 0, Math.PI * 2);
+          g.fill();
+          g.restore();
+        });
+
+        const geom = getSanctuaryJarGeom(w, h);
+
+        // 2. Soft golden moonbeam aura behind the glass jar
+        const auraR = geom.bellyHalfW * 1.75;
+        const aura = g.createRadialGradient(geom.cx, geom.jarBotY - geom.jarH * 0.36, 16, geom.cx, geom.jarBotY - geom.jarH * 0.36, auraR);
+        const glowBoost = state.starCount > 0 ? Math.min(0.42, 0.16 + state.starCount * 0.025 + state.bigStarCount * 0.04) : 0.12;
+        aura.addColorStop(0, 'rgba(255, 224, 146, ' + glowBoost + ')');
+        aura.addColorStop(0.55, 'rgba(202, 178, 245, ' + (glowBoost * 0.42) + ')');
+        aura.addColorStop(1, 'rgba(60, 48, 92, 0)');
+        g.fillStyle = aura;
+        g.fillRect(0, 0, w, h);
+
+        // 3. Back Glass Fill & Inner Depth
+        g.save();
+        traceJarOutlinePath(g, geom, 4);
+        const glassFill = g.createLinearGradient(geom.cx - geom.bellyHalfW, geom.neckTopY, geom.cx + geom.bellyHalfW, geom.jarBotY);
+        glassFill.addColorStop(0, 'rgba(232, 222, 255, 0.18)');
+        glassFill.addColorStop(0.5, 'rgba(255, 246, 232, 0.10)');
+        glassFill.addColorStop(1, 'rgba(255, 226, 198, 0.18)');
+        g.fillStyle = glassFill;
+        g.fill();
+        g.restore();
+
+        // Soft bottom glass base rim
+        g.save();
+        g.fillStyle = 'rgba(255, 242, 226, 0.14)';
+        g.beginPath();
+        g.ellipse(geom.cx, geom.jarBotY - 6, geom.bellyHalfW * 0.66, 11, 0, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+
+        // 4. Physical Stars clipped neatly inside the glass jar!
+        g.save();
+        traceJarOutlinePath(g, geom, 1);
+        g.clip();
+
+        if (sanctuary.bodies.length === 0) {
+          // Serene empty-jar invitation with 3 gentle ghost firefly motes
+          for (let k = 0; k < 3; k++) {
+            const fx = geom.cx + Math.sin(state.time * 0.9 + k * 2.1) * geom.bellyHalfW * 0.38;
+            const fy = geom.jarBotY - geom.jarH * (0.32 + k * 0.14) + Math.cos(state.time * 1.3 + k) * 12;
+            const fg = g.createRadialGradient(fx, fy, 1, fx, fy, 16);
+            fg.addColorStop(0, 'rgba(255, 238, 178, 0.72)');
+            fg.addColorStop(1, 'rgba(255, 238, 178, 0)');
+            g.fillStyle = fg;
+            g.beginPath();
+            g.arc(fx, fy, 16, 0, Math.PI * 2);
+            g.fill();
+          }
+          g.font = 'bold 12.5px "PingFang SC", "Hiragino Maru Gothic ProN", sans-serif';
+          g.fillStyle = 'rgba(255, 244, 224, 0.74)';
+          g.textAlign = 'center';
+          g.fillText('集满 1500 羽毛就能封存', geom.cx, geom.jarBotY - geom.jarH * 0.42);
+          g.fillText('你的第一颗发光小星星哦～', geom.cx, geom.jarBotY - geom.jarH * 0.42 + 22);
+        } else {
+          // Draw Small Pastel Origami Stars first, then Radiant Golden Big Stars on top for jewel-like depth!
+          for (let i = 0; i < sanctuary.bodies.length; i++) {
+            const b = sanctuary.bodies[i];
+            if (!b.isBig) {
+              drawOrigamiSmallStar(g, b.x, b.y, b.r, b.rot, b.paletteIdx, 0.98);
+            }
+          }
+          for (let i = 0; i < sanctuary.bodies.length; i++) {
+            const b = sanctuary.bodies[i];
+            if (b.isBig) {
+              drawRadiantBigStar(g, b.x, b.y, b.r, b.rot, state.time, b.seed, 1.0);
+            }
+          }
+        }
+
+        // Contact glint sparkles
+        sanctuary.sparkles.forEach((sp) => {
+          const a = Math.max(0, sp.life / sp.maxLife);
+          g.save();
+          g.globalAlpha = a;
+          g.fillStyle = sp.color;
+          g.beginPath();
+          g.arc(sp.x, sp.y, sp.r * a, 0, Math.PI * 2);
+          g.fill();
+          g.restore();
+        });
+        g.restore();
+
+        // 5. Front Glass Specular Reflections + Hand-Drawn Crayon Outline
+        g.save();
+        // Left curved specular streak
+        g.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+        g.lineWidth = 6;
+        g.lineCap = 'round';
+        g.beginPath();
+        for (let i = 8; i <= 30; i++) {
+          const y = geom.neckTopY + ((geom.jarBotY - geom.neckTopY) * i) / 40;
+          const x = geom.cx - jarInnerHalfW(y, geom) + 14;
+          if (i === 8) g.moveTo(x, y);
+          else g.lineTo(x, y);
+        }
+        g.stroke();
+
+        // Right subtle warm specular reflection
+        g.strokeStyle = 'rgba(255, 240, 224, 0.22)';
+        g.lineWidth = 3.5;
+        g.beginPath();
+        for (let i = 14; i <= 26; i++) {
+          const y = geom.neckTopY + ((geom.jarBotY - geom.neckTopY) * i) / 40;
+          const x = geom.cx + jarInnerHalfW(y, geom) - 12;
+          if (i === 14) g.moveTo(x, y);
+          else g.lineTo(x, y);
+        }
+        g.stroke();
+
+        // Hand-drawn storybook glass bottle contour
+        traceJarOutlinePath(g, geom, 4);
+        g.strokeStyle = '#E5C6B8';
+        g.lineWidth = 3.4;
+        g.lineJoin = 'round';
+        g.stroke();
+
+        // Wooden Cork Stopper
+        const neckW = geom.bellyHalfW * 0.48;
+        const corkTopY = geom.jarTopY + 2;
+        const corkBotY = geom.neckTopY + 12;
+        const corkGrad = g.createLinearGradient(geom.cx - neckW, corkTopY, geom.cx + neckW, corkBotY);
+        corkGrad.addColorStop(0, '#E0AD7C');
+        corkGrad.addColorStop(0.6, '#C98E5B');
+        corkGrad.addColorStop(1, '#AE7345');
+        g.beginPath();
+        g.moveTo(geom.cx - neckW * 0.88, corkTopY);
+        g.lineTo(geom.cx + neckW * 0.88, corkTopY);
+        g.lineTo(geom.cx + neckW * 0.78, corkBotY);
+        g.lineTo(geom.cx - neckW * 0.78, corkBotY);
+        g.closePath();
+        g.fillStyle = corkGrad;
+        g.fill();
+        g.strokeStyle = '#9A6948';
+        g.lineWidth = 2.4;
+        g.lineJoin = 'round';
+        g.stroke();
+
+        // Cork rim top oval
+        g.beginPath();
+        g.ellipse(geom.cx, corkTopY, neckW * 0.88, 6.5, 0, 0, Math.PI * 2);
+        g.fillStyle = '#E8BA8C';
+        g.fill();
+        g.strokeStyle = '#9A6948';
+        g.lineWidth = 2.2;
+        g.stroke();
+
+        // Glass jar lip collar
+        traceRoundedRect(g, geom.cx - neckW - 8, geom.neckTopY - 4, (neckW + 8) * 2, 13, 6.5);
+        g.fillStyle = 'rgba(244, 234, 255, 0.36)';
+        g.fill();
+        g.strokeStyle = '#E5C6B8';
+        g.lineWidth = 2.8;
+        g.stroke();
+
+        // Cute Storybook Blush-Pink Ribbon & Bow around Jar Neck
+        const ribY = geom.neckTopY + 18;
+        const ribW = neckW + 5;
+        g.fillStyle = '#F7BAC8';
+        g.strokeStyle = '#B87C78';
+        g.lineWidth = 2.0;
+        traceRoundedRect(g, geom.cx - ribW, ribY - 5, ribW * 2, 10, 5);
+        g.fill();
+        g.stroke();
+
+        // Bow knot + twin loops on right side of neck
+        const bx = geom.cx + ribW * 0.62;
+        const by = ribY;
+        g.beginPath();
+        g.ellipse(bx - 11, by - 5, 11, 6.5, -0.42, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+        g.beginPath();
+        g.ellipse(bx + 11, by - 5, 11, 6.5, 0.42, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+        // Flowing ribbon tails
+        g.beginPath();
+        g.moveTo(bx - 2, by + 2);
+        g.quadraticCurveTo(bx - 10, by + 16, bx - 16, by + 24);
+        g.moveTo(bx + 2, by + 2);
+        g.quadraticCurveTo(bx + 12, by + 16, bx + 16, by + 24);
+        g.lineWidth = 4.2;
+        g.strokeStyle = '#F7BAC8';
+        g.lineCap = 'round';
+        g.stroke();
+        // Center bow knot
+        g.beginPath();
+        g.arc(bx, by, 5.2, 0, Math.PI * 2);
+        g.fillStyle = '#FAD0DA';
+        g.fill();
+        g.lineWidth = 1.8;
+        g.strokeStyle = '#B87C78';
+        g.stroke();
+        g.restore();
+
+        g.restore();
       }
 
       function selectPillowKind(kind, silent) {
@@ -2926,12 +4070,19 @@
       function syncMicUI() {
         if (breathMic.active) {
           btnMic.classList.add('listening');
+          btnMic.classList.remove('auto-standby');
           micLabelEl.textContent = '请吹气';
-        } else {
+        } else if (breathMic.autoEnabled && breathMic.hasLiveStream()) {
           btnMic.classList.remove('listening', 'blowing');
+          btnMic.classList.add('auto-standby');
           breathRingEl.style.opacity = '0';
           breathRingEl.style.transform = 'scale(0.85)';
-          micLabelEl.textContent = breathMic.autoEnabled ? '自动吹' : '吹气';
+          micLabelEl.textContent = '自动吹';
+        } else {
+          btnMic.classList.remove('listening', 'blowing', 'auto-standby');
+          breathRingEl.style.opacity = '0';
+          breathRingEl.style.transform = 'scale(0.85)';
+          micLabelEl.textContent = '手动吹';
         }
       }
       syncMicUI();
@@ -2981,6 +4132,112 @@
         audio.ensure();
         const yieldInfo = calcStarYield(state.feathersTotal);
         triggerStarJarResetRitual(yieldInfo);
+      });
+
+      btnOpenSanctuary.addEventListener('click', () => {
+        audio.ensure();
+        haptic(10);
+        setSanctuaryOpen(true);
+        // Trigger iOS 13+ DeviceOrientation permission seamlessly inside this direct user tap!
+        if (sanctuary.sensorState === 'idle') {
+          requestSanctuaryGravityPermission();
+        }
+      });
+
+      btnSancBack.addEventListener('click', () => {
+        setSanctuaryOpen(false);
+        haptic(6);
+      });
+
+      btnSancTilt.addEventListener('click', () => {
+        audio.ensure();
+        haptic(8);
+        requestSanctuaryGravityPermission();
+      });
+
+      btnSancShake.addEventListener('click', () => {
+        audio.ensure();
+        shakeSanctuaryStars(1.1);
+      });
+
+      btnSancSeal.addEventListener('click', () => {
+        audio.ensure();
+        const yieldInfo = calcStarYield(state.feathersTotal);
+        setSanctuaryOpen(false);
+        triggerStarJarResetRitual(yieldInfo);
+      });
+
+      // Finger stir & tap-bounce interaction inside the Giant Glass Star Jar
+      sancCanvas.addEventListener('pointerdown', (e) => {
+        audio.ensure();
+        const r = sancCanvas.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        sanctuary.pointer.active = true;
+        sanctuary.pointer.id = e.pointerId;
+        sanctuary.pointer.x = x;
+        sanctuary.pointer.y = y;
+        sanctuary.pointer.px = x;
+        sanctuary.pointer.py = y;
+        let hitAny = false;
+        sanctuary.bodies.forEach((b) => {
+          const d = Math.hypot(b.x - x, b.y - y);
+          if (d < b.r + 28) {
+            hitAny = true;
+            const factor = 1 - d / (b.r + 28);
+            b.vx += ((b.x - x) / Math.max(8, d)) * 180 * factor;
+            b.vy -= (210 + 160 * factor) / Math.sqrt(b.mass);
+            b.vrot += (Math.random() - 0.5) * 8;
+          }
+        });
+        if (hitAny) {
+          audio.playStarClink(state.bigStarCount > 0, 0.7);
+          haptic(8);
+        }
+      });
+
+      sancCanvas.addEventListener('pointermove', (e) => {
+        if (!sanctuary.pointer.active || e.pointerId !== sanctuary.pointer.id) return;
+        const r = sancCanvas.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const vx = Math.max(-55, Math.min(55, x - sanctuary.pointer.x));
+        const vy = Math.max(-55, Math.min(55, y - sanctuary.pointer.y));
+        sanctuary.pointer.px = sanctuary.pointer.x;
+        sanctuary.pointer.py = sanctuary.pointer.y;
+        sanctuary.pointer.x = x;
+        sanctuary.pointer.y = y;
+        sanctuary.bodies.forEach((b) => {
+          const d = Math.hypot(b.x - x, b.y - y);
+          if (d < b.r + 44) {
+            const wgt = (1 - d / (b.r + 44)) / Math.sqrt(b.mass);
+            b.vx += vx * 16 * wgt;
+            b.vy += vy * 16 * wgt;
+            b.vrot += vx * 0.08;
+          }
+        });
+        if (Math.hypot(vx, vy) > 5 && Math.random() < 0.45) {
+          sanctuary.sparkles.push({
+            x, y,
+            vx: vx * 1.2 + (Math.random() - 0.5) * 20,
+            vy: vy * 1.2 + (Math.random() - 0.5) * 20,
+            r: 2.5 + Math.random() * 2.5,
+            color: '#FFE9A8',
+            life: 0.38,
+            maxLife: 0.38
+          });
+        }
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (sanctuary.pointer.active && e.pointerId === sanctuary.pointer.id) {
+          sanctuary.pointer.active = false;
+        }
+      });
+      window.addEventListener('pointercancel', (e) => {
+        if (sanctuary.pointer.active && e.pointerId === sanctuary.pointer.id) {
+          sanctuary.pointer.active = false;
+        }
       });
 
       btnEasterStay.addEventListener('click', () => {
@@ -3043,30 +4300,33 @@
 
       btnBlow.addEventListener('click', () => {
         audio.ensure();
-        if (breathMic.active) breathMic.stop();
+        if (breathMic.active) breathMic.pause();
         triggerHumanBreathBlow(false);
         markActive();
       });
 
       btnMic.addEventListener('click', async () => {
         audio.ensure(true);
-        if (breathMic.active) {
-          breathMic.stop();
+        // Clean 2-state manual <-> auto toggle: tapping while autoEnabled is ON (whether active OR standby!) ALWAYS turns OFF to manual!
+        if (breathMic.autoEnabled || breathMic.active) {
           breathMic.autoEnabled = false;
-          safeSet('pf_mic_auto_v7', '0');
+          breathMic.pause();
           syncMicUI();
-          showPillowTip('已关闭吹气感应');
+          showPillowTip('已切回手动模式 · 点小云就能吹走羽毛');
           haptic(8);
+          markActive();
           return;
         }
         micLabelEl.textContent = '开启中';
-        const res = await breathMic.startSingleShot(12000, false);
+        const res = await breathMic.startSingleShot(12000, true);
         if (res.ok) {
+          breathMic.autoEnabled = true;
           syncMicUI();
-          showPillowTip('对着手机呼一口气，吹完会自动关麦哦~');
-          cheerCompanions('对着屏幕吹口气吧！吹完就自动收麦~', true, 1);
+          showPillowTip('已开自动吹气 · 对着手机呼口气，本次会话不再重复问权限~');
+          cheerCompanions('对着屏幕吹口气吧！吹完自动待命~', true, 1);
           haptic([10, 18, 12]);
         } else {
+          breathMic.autoEnabled = false;
           syncMicUI();
           const msg = res.reason === 'unsupported'
             ? '当前环境不支持麦克风，直接点小云吹走吧~'
@@ -3078,11 +4338,12 @@
       });
 
       function maybeAutoArmMic() {
-        // Once authorized once, automatically arm single-shot mic when feathers pile up so user doesn't have to click every time!
+        // ONLY silently unmutes the already-authorized session stream (ZERO repeat permission prompts, NEVER flips manual -> auto!)
         if (!breathMic.autoEnabled || breathMic.active || breathMic.starting) return;
+        if (!breathMic.hasLiveStream()) return;
         if (state.feathers.length < 18) return;
         if (performance.now() - breathMic.lastBlowAt < 2200) return;
-        breathMic.startSingleShot(12000, true).then((res) => {
+        breathMic.startSingleShot(12000, false).then((res) => {
           if (res && res.ok) syncMicUI();
         });
       }
@@ -3101,6 +4362,9 @@
         state.dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(state.w * state.dpr);
         canvas.height = Math.round(state.h * state.dpr);
+        if (state.sanctuaryOpen) {
+          rebuildSanctuaryBodies(true);
+        }
       }
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
@@ -3870,13 +5134,16 @@
       window.addEventListener('pointercancel', endPointer);
       window.addEventListener('blur', () => {
         cancelPointerQuietly();
-        if (breathMic.active) breathMic.stop();
+        if (breathMic.active) breathMic.pause();
       });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           cancelPointerQuietly();
-          if (breathMic.active) breathMic.stop();
+          if (breathMic.active) breathMic.pause();
         }
+      });
+      window.addEventListener('pagehide', () => {
+        breathMic.releaseAll(true);
       });
       canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
@@ -5170,8 +6437,14 @@
       function frame(ts) {
         const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
         lastTs = ts;
-        update(dt);
-        render();
+        if (state.sanctuaryOpen) {
+          state.time += dt;
+          updateSanctuaryPhysics(dt);
+          renderSanctuary();
+        } else {
+          update(dt);
+          render();
+        }
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);

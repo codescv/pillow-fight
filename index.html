@@ -1204,7 +1204,7 @@
       align-items: center;
     }
 
-    /* Strict 2-column symmetric grid: ALL 4 jars share 0.00px identical ground baseline on the flat honey-wood ledge! */
+    /* Strict 2-column symmetric grid: ALL 4 jars sit firmly in the center of the creamy-yellow top surface! */
     .shelf-jar-grid {
       position: relative;
       z-index: 4;
@@ -1214,7 +1214,7 @@
       align-items: end;
       justify-items: center;
       gap: 10px;
-      margin-bottom: -75px;
+      margin-bottom: -77px;
       pointer-events: none;
     }
 
@@ -1260,16 +1260,16 @@
       opacity: 0.76;
     }
 
-    /* Storybook Hand-Painted Watercolor Wood & Asymmetric Cloud Shelf (slimmer, softer corners, paper tooth!) */
+    /* Soft Storybook Plump-Capsule ("胖胶囊") Cloud Wooden Shelf (zero hard straight borders!) */
     .cloud-shelf-plank {
       position: relative;
       z-index: 2;
       width: 100%;
-      height: 108px;
+      height: 114px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      filter: drop-shadow(0 8px 15px rgba(108, 70, 74, 0.17));
+      filter: drop-shadow(0 9px 16px rgba(114, 76, 74, 0.16));
     }
 
     .cloud-shelf-svg {
@@ -2049,10 +2049,10 @@
       #pillow-shelf.four-pillows .pillow-pick img { width: 48px; height: 38px; }
       .cloud-story-btn { width: 166px; height: 74px; padding-top: 15px; font-size: 14px; }
       #star-memory-card { top: 18.5%; padding: 18px 20px 22px; }
-      .shelf-jar-grid { margin-bottom: -66px; }
+      .shelf-jar-grid { margin-bottom: -68px; }
       .shelf-jar-slot { width: 108px; height: 119px; }
       .shelf-jar-svg-wrap { width: 108px; height: 119px; }
-      .cloud-shelf-plank { height: 96px; }
+      .cloud-shelf-plank { height: 102px; }
       .jar-paper-tag { width: 124px; min-height: 42px; padding: 5px 8px 5px 9px; }
     }
 
@@ -2077,10 +2077,10 @@
       #sanctuary-hint { font-size: 10.2px; }
       .cloud-story-btn { width: 156px; height: 68px; padding-top: 14px; font-size: 13.6px; }
       #shelf-stage { gap: 14px; padding: 0 10px 2px; }
-      .shelf-jar-grid { margin-bottom: -58px; }
+      .shelf-jar-grid { margin-bottom: -60px; }
       .shelf-jar-slot { width: 94px; height: 104px; }
       .shelf-jar-svg-wrap { width: 94px; height: 104px; }
-      .cloud-shelf-plank { height: 84px; }
+      .cloud-shelf-plank { height: 90px; }
       .shelf-tag-grid { margin-top: 4px; }
       .jar-paper-tag { width: 122px; min-height: 38px; padding: 4px 8px; }
       .jar-tag-num { font-size: 20px; }
@@ -2403,66 +2403,59 @@
               </button>
             </div>
             <div class="cloud-shelf-plank" id="cloud-shelf-plank-1" role="heading" aria-level="2" aria-label="我的回忆架">
-              <svg class="cloud-shelf-svg" viewBox="0 0 360 112" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <svg class="cloud-shelf-svg" viewBox="0 0 360 118" preserveAspectRatio="none" fill="none" aria-hidden="true">
                 <defs>
-                  <!-- 1. Sunlit Cream-Ivory to Pale Peach-Butter Cloud Backboard -->
+                  <!-- Soft Cream Cloud Backboard Wash -->
                   <linearGradient id="cs1-cloud" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FFFDF7"/>
-                    <stop offset="48%" stop-color="#FEF1D6"/>
-                    <stop offset="100%" stop-color="#F6D8AB"/>
+                    <stop offset="0%" stop-color="#FFFDF8"/>
+                    <stop offset="52%" stop-color="#FEF3DC"/>
+                    <stop offset="100%" stop-color="#F7DCBA"/>
                   </linearGradient>
-                  <radialGradient id="cs1-cloudblush" cx="50%" cy="76%" r="54%">
-                    <stop offset="0%" stop-color="#F8C89B" stop-opacity="0.28"/>
-                    <stop offset="100%" stop-color="#F8C89B" stop-opacity="0"/>
+                  <radialGradient id="cs1-cloudblush" cx="50%" cy="78%" r="54%">
+                    <stop offset="0%" stop-color="#F9CFA6" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#F9CFA6" stop-opacity="0"/>
                   </radialGradient>
-                  <!-- 2. Bright Creamy-White to Light Peach-Yellow Top Shelf Ledge -->
-                  <linearGradient id="cs1-top" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FFFBF0"/>
-                    <stop offset="56%" stop-color="#FCE9C7"/>
-                    <stop offset="100%" stop-color="#F7DCAC"/>
-                  </linearGradient>
-                  <!-- 3. Richer Shaded Warm Peach-Brown / Honey Wood Vertical Front Face (#FBE7C6 -> #DFB482) -->
+                  <!-- Silky Warm Honey Plump-Capsule Front Face (#FBE9CF -> #E7C398, zero flat stripes!) -->
                   <linearGradient id="cs1-front" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FBE7C6"/>
-                    <stop offset="28%" stop-color="#EFCFA1"/>
-                    <stop offset="72%" stop-color="#E4BA88"/>
-                    <stop offset="100%" stop-color="#D7A773"/>
+                    <stop offset="0%" stop-color="#FBE9CF"/>
+                    <stop offset="42%" stop-color="#F3D8B4"/>
+                    <stop offset="82%" stop-color="#E7C398"/>
+                    <stop offset="100%" stop-color="#DDB384"/>
                   </linearGradient>
-                  <linearGradient id="cs1-sidevignette" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#B97D52" stop-opacity="0.20"/>
-                    <stop offset="14%" stop-color="#B97D52" stop-opacity="0"/>
-                    <stop offset="86%" stop-color="#B97D52" stop-opacity="0"/>
-                    <stop offset="100%" stop-color="#B97D52" stop-opacity="0.20"/>
+                  <!-- Bright Creamy-Yellow Perspective Top Surface (~16px deep, clearly lighter than front face!) -->
+                  <linearGradient id="cs1-top" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFFDF4"/>
+                    <stop offset="58%" stop-color="#FFF3D4"/>
+                    <stop offset="100%" stop-color="#FCE5BC"/>
                   </linearGradient>
-                  <!-- 4. Hand-Drawn Crayon / Colored-Pencil Gentle Organic Edge Wobble -->
+                  <!-- Gentle rounded-end horizontal softness on the plump capsule tips -->
+                  <linearGradient id="cs1-capshade" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#C68E5E" stop-opacity="0.16"/>
+                    <stop offset="11%" stop-color="#C68E5E" stop-opacity="0"/>
+                    <stop offset="89%" stop-color="#C68E5E" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#C68E5E" stop-opacity="0.16"/>
+                  </linearGradient>
+                  <!-- Subtle organic hand-drawn softness (no rigid ruler edges!) -->
                   <filter id="cs1-crayon" x="-6%" y="-14%" width="112%" height="128%" color-interpolation-filters="sRGB">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.048 0.056" numOctaves="2" seed="11" result="wob"/>
-                    <feDisplacementMap in="SourceGraphic" in2="wob" scale="1.95" xChannelSelector="R" yChannelSelector="G"/>
+                    <feTurbulence type="fractalNoise" baseFrequency="0.042 0.048" numOctaves="2" seed="11" result="wob"/>
+                    <feDisplacementMap in="SourceGraphic" in2="wob" scale="1.75" xChannelSelector="R" yChannelSelector="G"/>
                   </filter>
-                  <!-- 5. Cold-Pressed Watercolor Paper Tooth Grain (~10% warm organic texture) -->
+                  <!-- Whisper-soft uniform cotton watercolor paper grain (~7%, zero horizontal streaking!) -->
                   <filter id="cs1-paper" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.62 0.58" numOctaves="3" seed="28" result="n"/>
-                    <feColorMatrix in="n" type="matrix" values="0.24 0.16 0.10 0 0.34  0.18 0.12 0.07 0 0.24  0.11 0.07 0.04 0 0.14  0 0 0 0.115 0"/>
+                    <feTurbulence type="fractalNoise" baseFrequency="0.65 0.65" numOctaves="3" seed="30" result="n"/>
+                    <feColorMatrix in="n" type="matrix" values="0.22 0.14 0.08 0 0.36  0.16 0.10 0.06 0 0.26  0.10 0.06 0.03 0 0.16  0 0 0 0.075 0"/>
                   </filter>
-                  <!-- 6. Subtle Fine Horizontal Wood-Fiber Grain Texture -->
-                  <filter id="cs1-woodfiber" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.032 0.44" numOctaves="2" seed="42" result="wf"/>
-                    <feColorMatrix in="wf" type="matrix" values="0.26 0.14 0.06 0 0.36  0.16 0.10 0.04 0 0.22  0.08 0.05 0.02 0 0.10  0 0 0 0.085 0"/>
-                  </filter>
-                  <!-- True SVG Carved Inset-Shadow Filter: genuine upper inner shadow inside letterforms + creamy lower bevel highlight! -->
+                  <!-- True SVG Carved Inset-Shadow Filter: genuine upper inner shadow inside rounded letterforms + creamy lower bevel! -->
                   <filter id="cs1-inset-carve" x="-12%" y="-28%" width="124%" height="156%" color-interpolation-filters="sRGB">
-                    <!-- 1. Soft creamy lower bevel catch-light beneath carved groove -->
                     <feOffset in="SourceAlpha" dx="0" dy="1.35" result="hlOff"/>
                     <feGaussianBlur in="hlOff" stdDeviation="0.55" result="hlBlur"/>
-                    <feFlood flood-color="#FFF7E4" flood-opacity="0.86" result="hlCol"/>
+                    <feFlood flood-color="#FFF8E8" flood-opacity="0.88" result="hlCol"/>
                     <feComposite in="hlCol" in2="hlBlur" operator="in" result="lowerBevel"/>
-                    <!-- 2. True top INSET shadow cast downward inside the recessed carved groove -->
                     <feOffset in="SourceAlpha" dx="0" dy="1.65" result="inOff"/>
                     <feGaussianBlur in="inOff" stdDeviation="1.05" result="inBlur"/>
                     <feComposite in="SourceAlpha" in2="inBlur" operator="out" result="inMask"/>
-                    <feFlood flood-color="#4B220B" flood-opacity="0.68" result="inCol"/>
+                    <feFlood flood-color="#4B220B" flood-opacity="0.64" result="inCol"/>
                     <feComposite in="inCol" in2="inMask" operator="in" result="innerTopShadow"/>
-                    <!-- 3. Merge lower catch-light -> recessed wood glyph -> true top inset shadow -->
                     <feMerge>
                       <feMergeNode in="lowerBevel"/>
                       <feMergeNode in="SourceGraphic"/>
@@ -2470,80 +2463,64 @@
                     </feMerge>
                   </filter>
                   <clipPath id="cs1-fullclip">
-                    <path d="M 18 75 C 11 65, 16 45, 35 42 C 40 24, 65 15, 89 24 C 103 9, 134 7, 154 20 C 170 4, 203 3, 219 19 C 237 10, 267 13, 281 29 C 301 21, 325 28, 330 46 C 346 49, 350 65, 343 75 Z"/>
-                    <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z"/>
-                    <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z"/>
+                    <path d="M 22 76 C 14 65, 19 46, 37 43 C 42 25, 67 16, 90 25 C 104 10, 135 8, 155 21 C 171 5, 203 4, 219 20 C 237 11, 267 14, 281 30 C 300 22, 323 29, 328 47 C 343 50, 347 66, 338 76 Z"/>
+                    <rect x="16" y="55" width="328" height="54" rx="27" ry="27"/>
                   </clipPath>
-                  <clipPath id="cs1-plankclip">
-                    <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z"/>
-                    <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z"/>
+                  <clipPath id="cs1-capsuleclip">
+                    <rect x="16" y="55" width="328" height="54" rx="27" ry="27"/>
                   </clipPath>
                 </defs>
 
-                <!-- Layer A: Relaxed Asymmetric Storybook Cloud Backboard -->
+                <!-- Layer A: Soft Asymmetric Picture-Book Cloud Backboard (no dark border!) -->
                 <g filter="url(#cs1-crayon)">
-                  <path d="M 18 75 C 11 65, 16 45, 35 42 C 40 24, 65 15, 89 24 C 103 9, 134 7, 154 20 C 170 4, 203 3, 219 19 C 237 10, 267 13, 281 29 C 301 21, 325 28, 330 46 C 346 49, 350 65, 343 75 Z" fill="url(#cs1-cloud)"/>
-                  <path d="M 18 75 C 11 65, 16 45, 35 42 C 40 24, 65 15, 89 24 C 103 9, 134 7, 154 20 C 170 4, 203 3, 219 19 C 237 10, 267 13, 281 29 C 301 21, 325 28, 330 46 C 346 49, 350 65, 343 75 Z" fill="url(#cs1-cloudblush)"/>
-                  <path d="M 27 54 C 35 33, 62 22, 87 28 C 103 14, 134 12, 154 24 C 172 9, 201 9, 218 23 C 236 15, 265 18, 280 33 C 299 26, 322 33, 329 52" stroke="rgba(255, 254, 248, 0.72)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-                  <!-- Soft warm dusty gray-brown hand-sketched colored-pencil cloud contour -->
-                  <path d="M 18 75 C 11 65, 16 45, 35 42 C 40 24, 65 15, 89 24 C 103 9, 134 7, 154 20 C 170 4, 203 3, 219 19 C 237 10, 267 13, 281 29 C 301 21, 325 28, 330 46 C 346 49, 350 65, 343 75 Z" fill="none" stroke="rgba(164, 134, 118, 0.20)" stroke-width="2.3" stroke-linejoin="round"/>
-                  <path d="M 18 75 C 11 65, 16 45, 35 42 C 40 24, 65 15, 89 24 C 103 9, 134 7, 154 20 C 170 4, 203 3, 219 19 C 237 10, 267 13, 281 29 C 301 21, 325 28, 330 46 C 346 49, 350 65, 343 75 Z" fill="none" stroke="rgba(154, 126, 110, 0.44)" stroke-width="1.12" stroke-linejoin="round"/>
+                  <path d="M 22 76 C 14 65, 19 46, 37 43 C 42 25, 67 16, 90 25 C 104 10, 135 8, 155 21 C 171 5, 203 4, 219 20 C 237 11, 267 14, 281 30 C 300 22, 323 29, 328 47 C 343 50, 347 66, 338 76 Z" fill="url(#cs1-cloud)"/>
+                  <path d="M 22 76 C 14 65, 19 46, 37 43 C 42 25, 67 16, 90 25 C 104 10, 135 8, 155 21 C 171 5, 203 4, 219 20 C 237 11, 267 14, 281 30 C 300 22, 323 29, 328 47 C 343 50, 347 66, 338 76 Z" fill="url(#cs1-cloudblush)"/>
+                  <path d="M 29 55 C 37 34, 63 23, 88 29 C 104 15, 135 13, 155 25 C 172 10, 201 10, 218 24 C 236 16, 265 19, 280 34 C 298 27, 320 34, 326 53" stroke="rgba(255, 254, 248, 0.78)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                  <path d="M 22 76 C 14 65, 19 46, 37 43 C 42 25, 67 16, 90 25 C 104 10, 135 8, 155 21 C 171 5, 203 4, 219 20 C 237 11, 267 14, 281 30 C 300 22, 323 29, 328 47 C 343 50, 347 66, 338 76 Z" fill="none" stroke="rgba(176, 146, 128, 0.30)" stroke-width="1.05" stroke-linejoin="round"/>
                 </g>
 
-                <!-- Layer B: Creamy-White -> Pale Peach Top Ledge + Richer Warm Peach-Honey Front Plank -->
+                <!-- Layer B: Plump Pillowy Capsule ("胖胶囊") Wooden Shelf + Clear Bright Creamy-Yellow Top Deck -->
                 <g filter="url(#cs1-crayon)">
-                  <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z" fill="url(#cs1-top)"/>
-                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="url(#cs1-front)"/>
-                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="url(#cs1-sidevignette)"/>
-                  <!-- Soft sunlit rounded bevel gleam separating bright top surface from warmer front face -->
-                  <path d="M 28 74.2 Q 180 72.9 332 74.2" stroke="rgba(255, 253, 244, 0.76)" stroke-width="2.1" stroke-linecap="round"/>
-                  <!-- Delicate warm shaded underside lip -->
-                  <path d="M 32 102.2 Q 180 103.3 328 102.2" stroke="rgba(148, 96, 58, 0.24)" stroke-width="1.4" stroke-linecap="round"/>
+                  <!-- Full plump rounded-end capsule body (#FBE9CF -> #E7C398) -->
+                  <rect x="16" y="55" width="328" height="54" rx="27" ry="27" fill="url(#cs1-front)"/>
+                  <rect x="16" y="55" width="328" height="54" rx="27" ry="27" fill="url(#cs1-capshade)"/>
+
+                  <!-- Distinct Bright Creamy-Yellow Perspective Top Surface (~16px deep where jars sit solidly!) -->
+                  <rect x="20" y="55.8" width="320" height="19.5" rx="16" ry="9.8" fill="url(#cs1-top)"/>
+
+                  <!-- Soft sunlit rounded rim catch-light smoothly transitioning top deck into front belly (NO harsh divider line!) -->
+                  <path d="M 38 75.0 Q 180 76.2 322 75.0" stroke="rgba(255, 253, 246, 0.68)" stroke-width="2.2" stroke-linecap="round"/>
+
+                  <!-- Soft warm underside cushion highlight -->
+                  <path d="M 46 106.8 Q 180 107.8 314 106.8" stroke="rgba(166, 114, 72, 0.22)" stroke-width="1.6" stroke-linecap="round"/>
                 </g>
 
-                <!-- Layer C: Hand-Painted Organic Wood Grain Brushstrokes + Fine Wood Fiber Texture (clipped to wood plank) -->
-                <g clip-path="url(#cs1-plankclip)">
+                <!-- Layer C: Only 3 Whisper-Faint Short Curved Wood Arcs (zero parallel stripes!) -->
+                <g clip-path="url(#cs1-capsuleclip)">
                   
-                  <path d="M 38 62.5 Q 88 59.8 144 62.2 C 188 63.8, 224 60.4, 272 61.8 Q 302 62.6 322 61.2" stroke="#C58E62" stroke-opacity="0.19" stroke-width="1.4" stroke-linecap="round"/>
-                  <path d="M 52 67.4 Q 108 69.0 162 66.8" stroke="#BC8256" stroke-opacity="0.15" stroke-width="0.85" stroke-linecap="round"/>
-                  <path d="M 206 67.8 Q 258 65.4 316 67.6" stroke="#C89368" stroke-opacity="0.18" stroke-width="1.65" stroke-linecap="round"/>
-                  <path d="M 76 64.8 Q 112 63.6 138 64.9" stroke="#FFFDF6" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
-                  
-                  <!-- Organic varying-thickness hand-painted watercolor wood brushstrokes (never stiff parallel lines!) -->
-                  <path d="M 24 80.2 C 62 77.6, 108 79.4, 152 78.2 C 194 77.0, 232 79.6, 286 78.4 C 308 77.9, 324 79.2, 336 78.6" stroke="#A86E46" stroke-opacity="0.17" stroke-width="1.6" stroke-linecap="round"/>
-                  <path d="M 30 85.4 Q 68 83.8 106 85.8" stroke="#B67A4E" stroke-opacity="0.19" stroke-width="1.15" stroke-linecap="round"/>
-                  <path d="M 254 84.8 Q 294 86.4 334 84.2" stroke="#A56A42" stroke-opacity="0.18" stroke-width="1.35" stroke-linecap="round"/>
-                  <path d="M 26 95.8 C 74 98.2, 124 94.8, 178 96.8 C 232 98.6, 284 95.2, 334 97.0" stroke="#9F653E" stroke-opacity="0.21" stroke-width="1.85" stroke-linecap="round"/>
-                  <path d="M 48 99.6 Q 94 98.0 132 100.1" stroke="#B57B50" stroke-opacity="0.14" stroke-width="0.9" stroke-linecap="round"/>
-                  <path d="M 218 100.2 Q 266 98.4 318 99.8" stroke="#9A603A" stroke-opacity="0.16" stroke-width="1.1" stroke-linecap="round"/>
-                  <!-- Soft warm pale-wood light fiber highlight wisps -->
-                  <path d="M 34 82.4 Q 76 81.2 114 82.6" stroke="#FFF4DC" stroke-opacity="0.34" stroke-width="1.0" stroke-linecap="round"/>
-                  <path d="M 248 92.2 Q 290 91.0 326 92.4" stroke="#FFF4DC" stroke-opacity="0.28" stroke-width="1.1" stroke-linecap="round"/>
-                  <!-- Subtle organic wood-knot grain swirl tucked gently on far left & far right -->
-                  <path d="M 44 90.2 C 51 87.8, 63 88.2, 68 90.4 C 62 92.6, 51 92.4, 44 90.2 Z" fill="none" stroke="#AA7048" stroke-opacity="0.15" stroke-width="1.05"/>
-                  <path d="M 294 89.2 C 301 87.4, 312 87.8, 317 89.6 C 311 91.2, 300 91.0, 294 89.2 Z" fill="none" stroke="#AA7048" stroke-opacity="0.14" stroke-width="0.95"/>
-                  <rect x="10" y="54" width="340" height="54" filter="url(#cs1-woodfiber)"/>
+                  <path d="M 44 84.5 Q 58 81.8 72 84.2" stroke="#C48E5E" stroke-opacity="0.16" stroke-width="1.35" stroke-linecap="round"/>
+                  <path d="M 284 82.8 Q 300 85.4 316 82.6" stroke="#C48E5E" stroke-opacity="0.15" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M 56 97.6 Q 74 99.6 92 97.4" stroke="#B98254" stroke-opacity="0.14" stroke-width="1.15" stroke-linecap="round"/>
                 </g>
 
-                <!-- Layer D: Subtle Cold-Pressed Watercolor Paper Grain Across Entire Cloud + Wood Shelf (~10% tooth) -->
+                <!-- Layer D: Subtle Isotropic Cotton Watercolor Paper Grain -->
                 <g clip-path="url(#cs1-fullclip)">
-                  <rect x="8" y="4" width="344" height="104" filter="url(#cs1-paper)"/>
+                  <rect x="8" y="4" width="344" height="110" filter="url(#cs1-paper)"/>
                 </g>
 
-                <!-- Layer E: Soft Hand-Sketched Colored-Pencil Wood Plank Contours (warm dusty gray-brown, zero stiff straight lines!) -->
+                <!-- Layer E: Ultra-Soft Feather Edge Contour (replaces stiff dark-brown straight border!) -->
                 <g filter="url(#cs1-crayon)">
-                  <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z" fill="none" stroke="rgba(154, 124, 106, 0.40)" stroke-width="1.05" stroke-linejoin="round"/>
-                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="none" stroke="rgba(156, 122, 100, 0.20)" stroke-width="2.2" stroke-linejoin="round"/>
-                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="none" stroke="rgba(146, 114, 96, 0.46)" stroke-width="1.15" stroke-linejoin="round"/>
+                  <rect x="16" y="55" width="328" height="54" rx="27" ry="27"
+                    fill="none" stroke="rgba(176, 138, 108, 0.28)" stroke-width="1.15"/>
                 </g>
-                <!-- Recessed Hand-Carved Rounded 「✦ 我的回忆架 ✦」 with True Top Inset Shadow + Soft Lower Catch-Light -->
+                <!-- Recessed Rounded 「✦ 我的回忆架 ✦」 cleanly centered in the smooth warm honey front face -->
                 <g filter="url(#cs1-inset-carve)">
-                  <path d="M 111.5 82.0 Q 112.6 87.3 118.0 88.5 Q 112.6 89.7 111.5 95.0 Q 110.4 89.7 105.0 88.5 Q 110.4 87.3 111.5 82.0 Z" fill="#8D5A38"/>
-                  <text x="180" y="94.2" text-anchor="middle"
-                    fill="#8C5937" stroke="#8C5937" stroke-width="0.62" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill"
+                  <path d="M 111.5 84.0 Q 112.6 89.2 118.0 90.4 Q 112.6 91.6 111.5 96.8 Q 110.4 91.6 105.0 90.4 Q 110.4 89.2 111.5 84.0 Z" fill="#8E5B39"/>
+                  <text x="180" y="96.0" text-anchor="middle"
+                    fill="#8C5937" stroke="#8C5937" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill"
                     font-size="16.4" font-weight="800" letter-spacing="2.6"
                     font-family="'Hiragino Maru Gothic ProN','SF Pro Rounded','Yuanti SC','YouYuan','PingFang SC','Noto Sans CJK SC',sans-serif">我的回忆架</text>
-                  <path d="M 248.5 82.0 Q 249.6 87.3 255.0 88.5 Q 249.6 89.7 248.5 95.0 Q 247.4 89.7 242.0 88.5 Q 247.4 87.3 248.5 82.0 Z" fill="#8D5A38"/>
+                  <path d="M 248.5 84.0 Q 249.6 89.2 255.0 90.4 Q 249.6 91.6 248.5 96.8 Q 247.4 91.6 242.0 90.4 Q 247.4 89.2 248.5 84.0 Z" fill="#8E5B39"/>
                 </g>
               </svg>
             </div>
@@ -2576,113 +2553,98 @@
               </button>
             </div>
             <div class="cloud-shelf-plank" id="cloud-shelf-plank-2">
-              <svg class="cloud-shelf-svg" viewBox="0 0 360 112" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <svg class="cloud-shelf-svg" viewBox="0 0 360 118" preserveAspectRatio="none" fill="none" aria-hidden="true">
                 <defs>
-                  <!-- 1. Sunlit Cream-Ivory to Pale Peach-Butter Cloud Backboard -->
+                  <!-- Soft Cream Cloud Backboard Wash -->
                   <linearGradient id="cs2-cloud" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FFFDF7"/>
-                    <stop offset="48%" stop-color="#FEF1D6"/>
-                    <stop offset="100%" stop-color="#F6D8AB"/>
+                    <stop offset="0%" stop-color="#FFFDF8"/>
+                    <stop offset="52%" stop-color="#FEF3DC"/>
+                    <stop offset="100%" stop-color="#F7DCBA"/>
                   </linearGradient>
-                  <radialGradient id="cs2-cloudblush" cx="50%" cy="76%" r="54%">
-                    <stop offset="0%" stop-color="#F8C89B" stop-opacity="0.28"/>
-                    <stop offset="100%" stop-color="#F8C89B" stop-opacity="0"/>
+                  <radialGradient id="cs2-cloudblush" cx="50%" cy="78%" r="54%">
+                    <stop offset="0%" stop-color="#F9CFA6" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#F9CFA6" stop-opacity="0"/>
                   </radialGradient>
-                  <!-- 2. Bright Creamy-White to Light Peach-Yellow Top Shelf Ledge -->
-                  <linearGradient id="cs2-top" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FFFBF0"/>
-                    <stop offset="56%" stop-color="#FCE9C7"/>
-                    <stop offset="100%" stop-color="#F7DCAC"/>
-                  </linearGradient>
-                  <!-- 3. Richer Shaded Warm Peach-Brown / Honey Wood Vertical Front Face (#FBE7C6 -> #DFB482) -->
+                  <!-- Silky Warm Honey Plump-Capsule Front Face (#FBE9CF -> #E7C398, zero flat stripes!) -->
                   <linearGradient id="cs2-front" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FBE7C6"/>
-                    <stop offset="28%" stop-color="#EFCFA1"/>
-                    <stop offset="72%" stop-color="#E4BA88"/>
-                    <stop offset="100%" stop-color="#D7A773"/>
+                    <stop offset="0%" stop-color="#FBE9CF"/>
+                    <stop offset="42%" stop-color="#F3D8B4"/>
+                    <stop offset="82%" stop-color="#E7C398"/>
+                    <stop offset="100%" stop-color="#DDB384"/>
                   </linearGradient>
-                  <linearGradient id="cs2-sidevignette" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#B97D52" stop-opacity="0.20"/>
-                    <stop offset="14%" stop-color="#B97D52" stop-opacity="0"/>
-                    <stop offset="86%" stop-color="#B97D52" stop-opacity="0"/>
-                    <stop offset="100%" stop-color="#B97D52" stop-opacity="0.20"/>
+                  <!-- Bright Creamy-Yellow Perspective Top Surface (~16px deep, clearly lighter than front face!) -->
+                  <linearGradient id="cs2-top" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFFDF4"/>
+                    <stop offset="58%" stop-color="#FFF3D4"/>
+                    <stop offset="100%" stop-color="#FCE5BC"/>
                   </linearGradient>
-                  <!-- 4. Hand-Drawn Crayon / Colored-Pencil Gentle Organic Edge Wobble -->
+                  <!-- Gentle rounded-end horizontal softness on the plump capsule tips -->
+                  <linearGradient id="cs2-capshade" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#C68E5E" stop-opacity="0.16"/>
+                    <stop offset="11%" stop-color="#C68E5E" stop-opacity="0"/>
+                    <stop offset="89%" stop-color="#C68E5E" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#C68E5E" stop-opacity="0.16"/>
+                  </linearGradient>
+                  <!-- Subtle organic hand-drawn softness (no rigid ruler edges!) -->
                   <filter id="cs2-crayon" x="-6%" y="-14%" width="112%" height="128%" color-interpolation-filters="sRGB">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.048 0.056" numOctaves="2" seed="29" result="wob"/>
-                    <feDisplacementMap in="SourceGraphic" in2="wob" scale="1.95" xChannelSelector="R" yChannelSelector="G"/>
+                    <feTurbulence type="fractalNoise" baseFrequency="0.042 0.048" numOctaves="2" seed="29" result="wob"/>
+                    <feDisplacementMap in="SourceGraphic" in2="wob" scale="1.75" xChannelSelector="R" yChannelSelector="G"/>
                   </filter>
-                  <!-- 5. Cold-Pressed Watercolor Paper Tooth Grain (~10% warm organic texture) -->
+                  <!-- Whisper-soft uniform cotton watercolor paper grain (~7%, zero horizontal streaking!) -->
                   <filter id="cs2-paper" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.62 0.58" numOctaves="3" seed="46" result="n"/>
-                    <feColorMatrix in="n" type="matrix" values="0.24 0.16 0.10 0 0.34  0.18 0.12 0.07 0 0.24  0.11 0.07 0.04 0 0.14  0 0 0 0.115 0"/>
-                  </filter>
-                  <!-- 6. Subtle Fine Horizontal Wood-Fiber Grain Texture -->
-                  <filter id="cs2-woodfiber" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.032 0.44" numOctaves="2" seed="60" result="wf"/>
-                    <feColorMatrix in="wf" type="matrix" values="0.26 0.14 0.06 0 0.36  0.16 0.10 0.04 0 0.22  0.08 0.05 0.02 0 0.10  0 0 0 0.085 0"/>
+                    <feTurbulence type="fractalNoise" baseFrequency="0.65 0.65" numOctaves="3" seed="48" result="n"/>
+                    <feColorMatrix in="n" type="matrix" values="0.22 0.14 0.08 0 0.36  0.16 0.10 0.06 0 0.26  0.10 0.06 0.03 0 0.16  0 0 0 0.075 0"/>
                   </filter>
                   <clipPath id="cs2-fullclip">
-                    <path d="M 18 75 C 12 64, 18 46, 37 44 C 45 27, 71 19, 93 26 C 109 7, 144 5, 163 19 C 178 9, 207 9, 223 22 C 242 9, 274 13, 288 28 C 309 20, 330 30, 333 47 C 348 50, 350 66, 343 75 Z"/>
-                    <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z"/>
-                    <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z"/>
+                    <path d="M 22 76 C 15 65, 21 47, 39 45 C 47 28, 72 20, 94 27 C 110 8, 145 6, 164 20 C 179 10, 207 10, 223 23 C 242 10, 273 14, 287 29 C 307 21, 328 31, 331 48 C 345 51, 347 67, 338 76 Z"/>
+                    <rect x="16" y="55" width="328" height="54" rx="27" ry="27"/>
                   </clipPath>
-                  <clipPath id="cs2-plankclip">
-                    <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z"/>
-                    <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z"/>
+                  <clipPath id="cs2-capsuleclip">
+                    <rect x="16" y="55" width="328" height="54" rx="27" ry="27"/>
                   </clipPath>
                 </defs>
 
-                <!-- Layer A: Relaxed Asymmetric Storybook Cloud Backboard -->
+                <!-- Layer A: Soft Asymmetric Picture-Book Cloud Backboard (no dark border!) -->
                 <g filter="url(#cs2-crayon)">
-                  <path d="M 18 75 C 12 64, 18 46, 37 44 C 45 27, 71 19, 93 26 C 109 7, 144 5, 163 19 C 178 9, 207 9, 223 22 C 242 9, 274 13, 288 28 C 309 20, 330 30, 333 47 C 348 50, 350 66, 343 75 Z" fill="url(#cs2-cloud)"/>
-                  <path d="M 18 75 C 12 64, 18 46, 37 44 C 45 27, 71 19, 93 26 C 109 7, 144 5, 163 19 C 178 9, 207 9, 223 22 C 242 9, 274 13, 288 28 C 309 20, 330 30, 333 47 C 348 50, 350 66, 343 75 Z" fill="url(#cs2-cloudblush)"/>
-                  <path d="M 28 54 C 38 35, 66 25, 91 30 C 109 12, 143 11, 162 23 C 178 14, 206 14, 222 26 C 241 14, 272 18, 286 32 C 306 25, 326 35, 331 53" stroke="rgba(255, 254, 248, 0.72)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-                  <!-- Soft warm dusty gray-brown hand-sketched colored-pencil cloud contour -->
-                  <path d="M 18 75 C 12 64, 18 46, 37 44 C 45 27, 71 19, 93 26 C 109 7, 144 5, 163 19 C 178 9, 207 9, 223 22 C 242 9, 274 13, 288 28 C 309 20, 330 30, 333 47 C 348 50, 350 66, 343 75 Z" fill="none" stroke="rgba(164, 134, 118, 0.20)" stroke-width="2.3" stroke-linejoin="round"/>
-                  <path d="M 18 75 C 12 64, 18 46, 37 44 C 45 27, 71 19, 93 26 C 109 7, 144 5, 163 19 C 178 9, 207 9, 223 22 C 242 9, 274 13, 288 28 C 309 20, 330 30, 333 47 C 348 50, 350 66, 343 75 Z" fill="none" stroke="rgba(154, 126, 110, 0.44)" stroke-width="1.12" stroke-linejoin="round"/>
+                  <path d="M 22 76 C 15 65, 21 47, 39 45 C 47 28, 72 20, 94 27 C 110 8, 145 6, 164 20 C 179 10, 207 10, 223 23 C 242 10, 273 14, 287 29 C 307 21, 328 31, 331 48 C 345 51, 347 67, 338 76 Z" fill="url(#cs2-cloud)"/>
+                  <path d="M 22 76 C 15 65, 21 47, 39 45 C 47 28, 72 20, 94 27 C 110 8, 145 6, 164 20 C 179 10, 207 10, 223 23 C 242 10, 273 14, 287 29 C 307 21, 328 31, 331 48 C 345 51, 347 67, 338 76 Z" fill="url(#cs2-cloudblush)"/>
+                  <path d="M 30 55 C 40 36, 67 26, 92 31 C 110 13, 144 12, 163 24 C 179 15, 206 15, 222 27 C 241 15, 271 19, 285 33 C 304 26, 324 36, 329 54" stroke="rgba(255, 254, 248, 0.78)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                  <path d="M 22 76 C 15 65, 21 47, 39 45 C 47 28, 72 20, 94 27 C 110 8, 145 6, 164 20 C 179 10, 207 10, 223 23 C 242 10, 273 14, 287 29 C 307 21, 328 31, 331 48 C 345 51, 347 67, 338 76 Z" fill="none" stroke="rgba(176, 146, 128, 0.30)" stroke-width="1.05" stroke-linejoin="round"/>
                 </g>
 
-                <!-- Layer B: Creamy-White -> Pale Peach Top Ledge + Richer Warm Peach-Honey Front Plank -->
+                <!-- Layer B: Plump Pillowy Capsule ("胖胶囊") Wooden Shelf + Clear Bright Creamy-Yellow Top Deck -->
                 <g filter="url(#cs2-crayon)">
-                  <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z" fill="url(#cs2-top)"/>
-                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="url(#cs2-front)"/>
-                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="url(#cs2-sidevignette)"/>
-                  <!-- Soft sunlit rounded bevel gleam separating bright top surface from warmer front face -->
-                  <path d="M 28 74.2 Q 180 72.9 332 74.2" stroke="rgba(255, 253, 244, 0.76)" stroke-width="2.1" stroke-linecap="round"/>
-                  <!-- Delicate warm shaded underside lip -->
-                  <path d="M 32 102.2 Q 180 103.3 328 102.2" stroke="rgba(148, 96, 58, 0.24)" stroke-width="1.4" stroke-linecap="round"/>
+                  <!-- Full plump rounded-end capsule body (#FBE9CF -> #E7C398) -->
+                  <rect x="16" y="55" width="328" height="54" rx="27" ry="27" fill="url(#cs2-front)"/>
+                  <rect x="16" y="55" width="328" height="54" rx="27" ry="27" fill="url(#cs2-capshade)"/>
+
+                  <!-- Distinct Bright Creamy-Yellow Perspective Top Surface (~16px deep where jars sit solidly!) -->
+                  <rect x="20" y="55.8" width="320" height="19.5" rx="16" ry="9.8" fill="url(#cs2-top)"/>
+
+                  <!-- Soft sunlit rounded rim catch-light smoothly transitioning top deck into front belly (NO harsh divider line!) -->
+                  <path d="M 38 75.0 Q 180 76.2 322 75.0" stroke="rgba(255, 253, 246, 0.68)" stroke-width="2.2" stroke-linecap="round"/>
+
+                  <!-- Soft warm underside cushion highlight -->
+                  <path d="M 46 106.8 Q 180 107.8 314 106.8" stroke="rgba(166, 114, 72, 0.22)" stroke-width="1.6" stroke-linecap="round"/>
                 </g>
 
-                <!-- Layer C: Hand-Painted Organic Wood Grain Brushstrokes + Fine Wood Fiber Texture (clipped to wood plank) -->
-                <g clip-path="url(#cs2-plankclip)">
+                <!-- Layer C: Only 3 Whisper-Faint Short Curved Wood Arcs (zero parallel stripes!) -->
+                <g clip-path="url(#cs2-capsuleclip)">
                   
-                  <path d="M 34 61.8 Q 92 63.6 154 61.2 C 204 59.8, 254 63.2, 318 61.4" stroke="#C58E62" stroke-opacity="0.18" stroke-width="1.45" stroke-linecap="round"/>
-                  <path d="M 46 67.2 Q 124 65.4 196 67.8 Q 254 69.2 324 66.8" stroke="#BC8256" stroke-opacity="0.16" stroke-width="1.1" stroke-linecap="round"/>
-                  <path d="M 218 64.4 Q 262 63.2 296 64.6" stroke="#FFFDF6" stroke-opacity="0.44" stroke-width="1.15" stroke-linecap="round"/>
-                  
-                  <!-- Distinct relaxed hand-painted wood grain pattern for Row 2 -->
-                  <path d="M 24 79.4 C 74 81.2, 128 77.6, 186 79.6 C 242 81.4, 292 78.2, 336 79.8" stroke="#A86E46" stroke-opacity="0.17" stroke-width="1.5" stroke-linecap="round"/>
-                  <path d="M 34 86.8 C 88 84.8, 152 88.2, 214 86.2 C 258 84.9, 298 87.2, 330 85.8" stroke="#B67A4E" stroke-opacity="0.18" stroke-width="1.2" stroke-linecap="round"/>
-                  <path d="M 28 94.8 C 80 97.4, 140 93.8, 202 96.4 C 256 98.2, 300 94.8, 334 96.2" stroke="#9F653E" stroke-opacity="0.21" stroke-width="1.9" stroke-linecap="round"/>
-                  <path d="M 64 99.8 Q 134 98.0 206 100.0" stroke="#B0744A" stroke-opacity="0.15" stroke-width="0.95" stroke-linecap="round"/>
-                  <path d="M 40 83.2 Q 98 81.8 148 83.4" stroke="#FFF4DC" stroke-opacity="0.32" stroke-width="1.05" stroke-linecap="round"/>
-                  <path d="M 212 91.6 Q 268 90.2 320 91.8" stroke="#FFF4DC" stroke-opacity="0.28" stroke-width="1.05" stroke-linecap="round"/>
-                  <path d="M 156 89.8 C 165 87.6, 180 88.0, 186 90.1 C 179 92.2, 164 92.0, 156 89.8 Z" fill="none" stroke="#AA7048" stroke-opacity="0.15" stroke-width="1.05"/>
-                  <path d="M 278 90.8 C 285 89.2, 296 89.4, 301 91.0 C 295 92.6, 284 92.4, 278 90.8 Z" fill="none" stroke="#AA7048" stroke-opacity="0.14" stroke-width="0.95"/>
-                  <rect x="10" y="54" width="340" height="54" filter="url(#cs2-woodfiber)"/>
+                  <path d="M 54 84.8 Q 72 82.2 88 84.6" stroke="#C48E5E" stroke-opacity="0.15" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M 164 93.4 Q 182 90.8 198 93.2" stroke="#C0895A" stroke-opacity="0.14" stroke-width="1.25" stroke-linecap="round"/>
+                  <path d="M 274 87.2 Q 290 89.6 306 87.0" stroke="#C48E5E" stroke-opacity="0.15" stroke-width="1.25" stroke-linecap="round"/>
                 </g>
 
-                <!-- Layer D: Subtle Cold-Pressed Watercolor Paper Grain Across Entire Cloud + Wood Shelf (~10% tooth) -->
+                <!-- Layer D: Subtle Isotropic Cotton Watercolor Paper Grain -->
                 <g clip-path="url(#cs2-fullclip)">
-                  <rect x="8" y="4" width="344" height="104" filter="url(#cs2-paper)"/>
+                  <rect x="8" y="4" width="344" height="110" filter="url(#cs2-paper)"/>
                 </g>
 
-                <!-- Layer E: Soft Hand-Sketched Colored-Pencil Wood Plank Contours (warm dusty gray-brown, zero stiff straight lines!) -->
+                <!-- Layer E: Ultra-Soft Feather Edge Contour (replaces stiff dark-brown straight border!) -->
                 <g filter="url(#cs2-crayon)">
-                  <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z" fill="none" stroke="rgba(154, 124, 106, 0.40)" stroke-width="1.05" stroke-linejoin="round"/>
-                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="none" stroke="rgba(156, 122, 100, 0.20)" stroke-width="2.2" stroke-linejoin="round"/>
-                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="none" stroke="rgba(146, 114, 96, 0.46)" stroke-width="1.15" stroke-linejoin="round"/>
+                  <rect x="16" y="55" width="328" height="54" rx="27" ry="27"
+                    fill="none" stroke="rgba(176, 138, 108, 0.28)" stroke-width="1.15"/>
                 </g>
               </svg>
             </div>
@@ -2899,17 +2861,117 @@
           this.insideJar = false;
           this.jarHumGain = null;
           this.jarHumOscs = [];
+          this._silentAudio = null;
+          this._silentWavUri = 'data:audio/wav;base64,UklGRqQMAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YYAMAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+          this._unlockedOnce = false;
+          this._lastSilentNudgeMs = 0;
+          this._micSessionActive = false;
+        }
+
+        _setAudioSessionType(mode) {
+          try {
+            if (navigator && navigator.audioSession && navigator.audioSession.type !== mode) {
+              navigator.audioSession.type = mode;
+            }
+          } catch (_) {}
+        }
+
+        setMicSessionActive(active) {
+          this._micSessionActive = Boolean(active);
+          if (this._micSessionActive) {
+            this.pauseSilentBridge();
+            this._setAudioSessionType('play-and-record');
+          } else if (this.enabled) {
+            this._setAudioSessionType('playback');
+          }
+        }
+
+        pauseSilentBridge() {
+          try {
+            if (this._silentAudio && !this._silentAudio.paused) {
+              this._silentAudio.pause();
+            }
+          } catch (_) {}
+        }
+
+        _nudgeSilentHtmlAudio(force) {
+          if (!this.enabled || this._micSessionActive) return;
+          const now = performance.now();
+          const hasNativeSession = Boolean(navigator && navigator.audioSession);
+          // On iOS 17+ with navigator.audioSession, a single initial nudge + visibility return is enough;
+          // on WeChat iOS / older iOS without navigator.audioSession, refresh gently every 3.5s on user taps!
+          const minGap = hasNativeSession ? 20000 : 3500;
+          if (!force && this._unlockedOnce && (now - this._lastSilentNudgeMs) < minGap) return;
+          try {
+            if (!this._silentAudio) {
+              const el = document.createElement('audio');
+              el.setAttribute('playsinline', '');
+              el.setAttribute('webkit-playsinline', '');
+              el.setAttribute('x-webkit-airplay', 'deny');
+              el.preload = 'auto';
+              el.loop = false;
+              el.muted = false;
+              el.volume = 1.0;
+              el.src = this._silentWavUri;
+              this._silentAudio = el;
+            }
+            this._lastSilentNudgeMs = now;
+            this._silentAudio.currentTime = 0;
+            const p = this._silentAudio.play();
+            if (p && typeof p.then === 'function') {
+              p.then(() => { this._unlockedOnce = true; }).catch(() => {});
+            } else {
+              this._unlockedOnce = true;
+            }
+          } catch (_) {}
+        }
+
+        _primeWebAudioBuffer() {
+          if (!this.ctx) return;
+          try {
+            const b = this.ctx.createBuffer(1, 1, 22050);
+            const s = this.ctx.createBufferSource();
+            s.buffer = b;
+            s.connect(this.ctx.destination);
+            s.start(0);
+          } catch (_) {}
+        }
+
+        unlockFromGesture(forceSilentBridge) {
+          if (!this.enabled) return null;
+          if (!this._micSessionActive) {
+            this._setAudioSessionType('playback');
+          }
+          const ctx = this.ensure(false);
+          if (ctx) {
+            if (ctx.state !== 'running') {
+              ctx.resume().catch(() => {});
+            }
+            this._primeWebAudioBuffer();
+          }
+          this._nudgeSilentHtmlAudio(Boolean(forceSilentBridge));
+          return ctx;
         }
 
         ensure(allowWhenMuted) {
           if (!this.enabled && !allowWhenMuted) return null;
+          if (!this._micSessionActive) {
+            this._setAudioSessionType('playback');
+          }
           if (!this.ctx) {
             const AC = window.AudioContext || window.webkitAudioContext;
             if (!AC) return null;
             this.ctx = new AC();
             this.noiseBuf = this._makePinkNoise(3.0);
+            try {
+              this.ctx.addEventListener('statechange', () => {
+                if (this.enabled && !document.hidden && this.ctx && this.ctx.state !== 'running') {
+                  this.ctx.resume().catch(() => {});
+                }
+              });
+            } catch (_) {}
           }
-          if (this.ctx.state === 'suspended') {
+          if (this.ctx.state !== 'running') {
             this.ctx.resume().catch(() => {});
           }
           return this.ctx;
@@ -3836,8 +3898,9 @@
           if (this.stream) {
             this.stream.getAudioTracks().forEach((t) => { t.enabled = true; });
           }
+          audio.setMicSessionActive(true);
           const ctx = audio.ensure(true);
-          if (ctx && ctx.state === 'suspended') {
+          if (ctx && ctx.state !== 'running') {
             ctx.resume().catch(() => {});
           }
           const now = performance.now();
@@ -3872,8 +3935,12 @@
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
             return { ok: false, reason: 'unsupported' };
           }
+          audio.setMicSessionActive(true);
           const ctx = audio.ensure(true);
-          if (!ctx) return { ok: false, reason: 'no_audio_ctx' };
+          if (!ctx) {
+            audio.setMicSessionActive(false);
+            return { ok: false, reason: 'no_audio_ctx' };
+          }
 
           this.starting = true;
           let stream;
@@ -3891,15 +3958,17 @@
                 stream = await navigator.mediaDevices.getUserMedia({ audio: true });
               } catch (err2) {
                 this.starting = false;
+                audio.setMicSessionActive(false);
                 return { ok: false, reason: (err2 && err2.name) || 'denied' };
               }
             } else {
               this.starting = false;
+              audio.setMicSessionActive(false);
               return { ok: false, reason: (err && err.name) || 'denied' };
             }
           }
 
-          if (ctx.state === 'suspended') {
+          if (ctx.state !== 'running') {
             ctx.resume().catch(() => {});
           }
 
@@ -7117,33 +7186,31 @@
         }
 
         const aoGrad = svgEl('radialGradient', { id: idPrefix + '-ao', cx: '50%', cy: '50%', r: '50%' }, defs);
-        svgEl('stop', { offset: '0%', 'stop-color': '#4F2810', 'stop-opacity': style === 'add' ? '0.30' : '0.54' }, aoGrad);
-        svgEl('stop', { offset: '58%', 'stop-color': '#5A2E14', 'stop-opacity': style === 'add' ? '0.12' : '0.24' }, aoGrad);
-        svgEl('stop', { offset: '100%', 'stop-color': '#5A2E14', 'stop-opacity': '0' }, aoGrad);
+        svgEl('stop', { offset: '0%', 'stop-color': '#7A4B2A', 'stop-opacity': style === 'add' ? '0.34' : '0.56' }, aoGrad);
+        svgEl('stop', { offset: '62%', 'stop-color': '#8B5934', 'stop-opacity': style === 'add' ? '0.16' : '0.28' }, aoGrad);
+        svgEl('stop', { offset: '100%', 'stop-color': '#8B5934', 'stop-opacity': '0' }, aoGrad);
 
-        // Luminous warm golden starlight reflection pool spilling generously across the painted wood top ledge
+        // Soft warm golden starlight glow pool kissing the bright creamy-yellow top surface
         svgEl('ellipse', {
-          cx: '66', cy: '133.4',
-          rx: style === 'add' ? '45' : '61',
-          ry: style === 'add' ? '7.8' : '12.2',
+          cx: '66', cy: '133.2',
+          rx: style === 'add' ? '44' : '58',
+          ry: style === 'add' ? '7.6' : '11.4',
           fill: 'url(#' + idPrefix + '-woodglow)'
         }, svg);
 
-        // Deep grounded ambient-occlusion contact shadow hugging the glass base curve cleanly at y=132.0
+        // Clear flat warm-brown elliptical cast shadow directly beneath every jar base for unmistakable grounding!
         svgEl('ellipse', {
-          cx: '66', cy: '132.4',
-          rx: style === 'crescent' ? '38' : (style === 'hex' ? '39' : '42'),
-          ry: '5.2',
+          cx: '66', cy: '132.6',
+          rx: style === 'crescent' ? '39' : (style === 'hex' ? '41' : '43'),
+          ry: '6.2',
           fill: 'url(#' + idPrefix + '-ao)'
         }, svg);
-        if (style !== 'add') {
-          svgEl('ellipse', {
-            cx: '66', cy: '132.0',
-            rx: style === 'crescent' ? '25' : '29',
-            ry: '2.5',
-            fill: 'rgba(72, 34, 12, 0.44)'
-          }, svg);
-        }
+        svgEl('ellipse', {
+          cx: '66', cy: '132.1',
+          rx: style === 'add' ? '26' : (style === 'crescent' ? '27' : '31'),
+          ry: style === 'add' ? '2.4' : '3.0',
+          fill: style === 'add' ? 'rgba(122, 75, 42, 0.24)' : 'rgba(104, 58, 28, 0.44)'
+        }, svg);
 
         // Special Case: Dashed '+' Empty Future Jar Slot — exact bottom at y = 132.0 matching Jar #3 to 0.00px!
         if (style === 'add') {
@@ -8003,14 +8070,40 @@
         audio.enabled = !audio.enabled;
         btnSound.classList.toggle('muted', !audio.enabled);
         if (audio.enabled) {
-          audio.ensure();
+          audio.unlockFromGesture(true);
           audio.playFeatherChime();
           audio.setThemeAmbience(state.themeMode);
           if (state.sanctuaryOpen) audio.setInsideJarAcoustics(true);
         } else {
           audio.stopCharge();
+          audio.pauseSilentBridge();
           audio.setThemeAmbience('day');
           audio.setInsideJarAcoustics(false);
+        }
+      });
+
+      // Global Capture-Phase iOS/WeChat/Mobile Audio Unlocker:
+      // Guarantees instant sound on EVERY page from the very first tap — WITHOUT ever needing microphone permission!
+      ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach((evtName) => {
+        document.addEventListener(evtName, () => {
+          if (audio.enabled) audio.unlockFromGesture(false);
+        }, { capture: true, passive: true });
+      });
+
+      // WeChat iOS native JSBridge audio unlock hook
+      document.addEventListener('WeixinJSBridgeReady', () => {
+        if (audio.enabled) audio.unlockFromGesture(true);
+      }, false);
+
+      // Cleanly recover iOS 'interrupted' AudioContext when returning from background / lock screen
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          audio.pauseSilentBridge();
+        } else if (audio.enabled) {
+          audio._unlockedOnce = false;
+          if (audio.ctx && audio.ctx.state !== 'running') {
+            audio.ctx.resume().catch(() => {});
+          }
         }
       });
 

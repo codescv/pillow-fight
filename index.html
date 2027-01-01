@@ -1260,17 +1260,16 @@
       opacity: 0.76;
     }
 
-    /* Soft-Outlined HD Vector Cream-Honey Cloud Wooden Shelf (NO legs, NO brackets, NO clutter!) */
+    /* Storybook Hand-Painted Watercolor Wood & Asymmetric Cloud Shelf (slimmer, softer corners, paper tooth!) */
     .cloud-shelf-plank {
       position: relative;
       z-index: 2;
       width: 100%;
-      height: 112px;
+      height: 108px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 5px;
-      filter: drop-shadow(0 7px 14px rgba(112, 74, 78, 0.18));
+      filter: drop-shadow(0 8px 15px rgba(108, 70, 74, 0.17));
     }
 
     .cloud-shelf-svg {
@@ -1279,37 +1278,8 @@
       width: 100%;
       height: 100%;
       display: block;
+      overflow: visible;
       pointer-events: none;
-    }
-
-    /* Authentic Wood-Carved Title engraved into Row 1's Chunky Front Face (warm mahogany recessed shadow + soft cream lower bevel!) */
-    .shelf-carved-title {
-      position: relative;
-      z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      height: 33px;
-      padding: 0 12px;
-      color: #82502E;
-      font-size: 16.6px;
-      font-weight: 900;
-      letter-spacing: 2.3px;
-      font-family: "Hiragino Maru Gothic ProN", "PingFang SC", "Rounded Mplus 1c", sans-serif;
-      text-shadow:
-        0 -1.2px 0.9px rgba(74, 34, 12, 0.58),
-        0 1.2px 0.9px rgba(255, 248, 224, 0.76);
-      user-select: none;
-    }
-
-    .carved-star-svg {
-      width: 13.5px;
-      height: 13.5px;
-      flex-shrink: 0;
-      filter:
-        drop-shadow(0 -1.0px 0.6px rgba(74, 34, 12, 0.50))
-        drop-shadow(0 1.0px 0.6px rgba(255, 248, 224, 0.74));
     }
 
     /* Two-column Stitched Paper Tags cleanly aligned under Col 1 & Col 2 just below each cloud shelf! */
@@ -2079,11 +2049,10 @@
       #pillow-shelf.four-pillows .pillow-pick img { width: 48px; height: 38px; }
       .cloud-story-btn { width: 166px; height: 74px; padding-top: 15px; font-size: 14px; }
       #star-memory-card { top: 18.5%; padding: 18px 20px 22px; }
-      .shelf-jar-grid { margin-bottom: -67px; }
+      .shelf-jar-grid { margin-bottom: -66px; }
       .shelf-jar-slot { width: 108px; height: 119px; }
       .shelf-jar-svg-wrap { width: 108px; height: 119px; }
-      .cloud-shelf-plank { height: 100px; padding-bottom: 4px; }
-      .shelf-carved-title { font-size: 15.6px; height: 30px; }
+      .cloud-shelf-plank { height: 96px; }
       .jar-paper-tag { width: 124px; min-height: 42px; padding: 5px 8px 5px 9px; }
     }
 
@@ -2108,11 +2077,10 @@
       #sanctuary-hint { font-size: 10.2px; }
       .cloud-story-btn { width: 156px; height: 68px; padding-top: 14px; font-size: 13.6px; }
       #shelf-stage { gap: 14px; padding: 0 10px 2px; }
-      .shelf-jar-grid { margin-bottom: -59px; }
+      .shelf-jar-grid { margin-bottom: -58px; }
       .shelf-jar-slot { width: 94px; height: 104px; }
       .shelf-jar-svg-wrap { width: 94px; height: 104px; }
-      .cloud-shelf-plank { height: 88px; padding-bottom: 3px; }
-      .shelf-carved-title { font-size: 14.4px; height: 26px; }
+      .cloud-shelf-plank { height: 84px; }
       .shelf-tag-grid { margin-top: 4px; }
       .jar-paper-tag { width: 122px; min-height: 38px; padding: 4px 8px; }
       .jar-tag-num { font-size: 20px; }
@@ -2434,48 +2402,150 @@
                 <span class="shelf-jar-svg-wrap" id="shelf-jar-svg-1" aria-hidden="true"></span>
               </button>
             </div>
-            <div class="cloud-shelf-plank" id="cloud-shelf-plank-1">
+            <div class="cloud-shelf-plank" id="cloud-shelf-plank-1" role="heading" aria-level="2" aria-label="我的回忆架">
               <svg class="cloud-shelf-svg" viewBox="0 0 360 112" preserveAspectRatio="none" fill="none" aria-hidden="true">
                 <defs>
+                  <!-- 1. Sunlit Cream-Ivory to Pale Peach-Butter Cloud Backboard -->
                   <linearGradient id="cs1-cloud" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FFF9E8"/>
-                    <stop offset="52%" stop-color="#FDE9C2"/>
-                    <stop offset="100%" stop-color="#F3D39C"/>
+                    <stop offset="0%" stop-color="#FFFDF7"/>
+                    <stop offset="48%" stop-color="#FEF1D6"/>
+                    <stop offset="100%" stop-color="#F6D8AB"/>
                   </linearGradient>
+                  <radialGradient id="cs1-cloudblush" cx="50%" cy="76%" r="54%">
+                    <stop offset="0%" stop-color="#F8C89B" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#F8C89B" stop-opacity="0"/>
+                  </radialGradient>
+                  <!-- 2. Bright Creamy-White to Light Peach-Yellow Top Shelf Ledge -->
                   <linearGradient id="cs1-top" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FFF4D6"/>
-                    <stop offset="100%" stop-color="#F7DB9F"/>
+                    <stop offset="0%" stop-color="#FFFBF0"/>
+                    <stop offset="56%" stop-color="#FCE9C7"/>
+                    <stop offset="100%" stop-color="#F7DCAC"/>
                   </linearGradient>
+                  <!-- 3. Richer Shaded Warm Peach-Brown / Honey Wood Vertical Front Face (#FBE7C6 -> #DFB482) -->
                   <linearGradient id="cs1-front" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#F6D79A"/>
-                    <stop offset="55%" stop-color="#ECC584"/>
-                    <stop offset="100%" stop-color="#DFB16F"/>
+                    <stop offset="0%" stop-color="#FBE7C6"/>
+                    <stop offset="28%" stop-color="#EFCFA1"/>
+                    <stop offset="72%" stop-color="#E4BA88"/>
+                    <stop offset="100%" stop-color="#D7A773"/>
                   </linearGradient>
+                  <linearGradient id="cs1-sidevignette" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#B97D52" stop-opacity="0.20"/>
+                    <stop offset="14%" stop-color="#B97D52" stop-opacity="0"/>
+                    <stop offset="86%" stop-color="#B97D52" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#B97D52" stop-opacity="0.20"/>
+                  </linearGradient>
+                  <!-- 4. Hand-Drawn Crayon / Colored-Pencil Gentle Organic Edge Wobble -->
+                  <filter id="cs1-crayon" x="-6%" y="-14%" width="112%" height="128%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.048 0.056" numOctaves="2" seed="11" result="wob"/>
+                    <feDisplacementMap in="SourceGraphic" in2="wob" scale="1.95" xChannelSelector="R" yChannelSelector="G"/>
+                  </filter>
+                  <!-- 5. Cold-Pressed Watercolor Paper Tooth Grain (~10% warm organic texture) -->
+                  <filter id="cs1-paper" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.62 0.58" numOctaves="3" seed="28" result="n"/>
+                    <feColorMatrix in="n" type="matrix" values="0.24 0.16 0.10 0 0.34  0.18 0.12 0.07 0 0.24  0.11 0.07 0.04 0 0.14  0 0 0 0.115 0"/>
+                  </filter>
+                  <!-- 6. Subtle Fine Horizontal Wood-Fiber Grain Texture -->
+                  <filter id="cs1-woodfiber" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.032 0.44" numOctaves="2" seed="42" result="wf"/>
+                    <feColorMatrix in="wf" type="matrix" values="0.26 0.14 0.06 0 0.36  0.16 0.10 0.04 0 0.22  0.08 0.05 0.02 0 0.10  0 0 0 0.085 0"/>
+                  </filter>
+                  <!-- True SVG Carved Inset-Shadow Filter: genuine upper inner shadow inside letterforms + creamy lower bevel highlight! -->
+                  <filter id="cs1-inset-carve" x="-12%" y="-28%" width="124%" height="156%" color-interpolation-filters="sRGB">
+                    <!-- 1. Soft creamy lower bevel catch-light beneath carved groove -->
+                    <feOffset in="SourceAlpha" dx="0" dy="1.35" result="hlOff"/>
+                    <feGaussianBlur in="hlOff" stdDeviation="0.55" result="hlBlur"/>
+                    <feFlood flood-color="#FFF7E4" flood-opacity="0.86" result="hlCol"/>
+                    <feComposite in="hlCol" in2="hlBlur" operator="in" result="lowerBevel"/>
+                    <!-- 2. True top INSET shadow cast downward inside the recessed carved groove -->
+                    <feOffset in="SourceAlpha" dx="0" dy="1.65" result="inOff"/>
+                    <feGaussianBlur in="inOff" stdDeviation="1.05" result="inBlur"/>
+                    <feComposite in="SourceAlpha" in2="inBlur" operator="out" result="inMask"/>
+                    <feFlood flood-color="#4B220B" flood-opacity="0.68" result="inCol"/>
+                    <feComposite in="inCol" in2="inMask" operator="in" result="innerTopShadow"/>
+                    <!-- 3. Merge lower catch-light -> recessed wood glyph -> true top inset shadow -->
+                    <feMerge>
+                      <feMergeNode in="lowerBevel"/>
+                      <feMergeNode in="SourceGraphic"/>
+                      <feMergeNode in="innerTopShadow"/>
+                    </feMerge>
+                  </filter>
+                  <clipPath id="cs1-fullclip">
+                    <path d="M 18 75 C 11 65, 16 45, 35 42 C 40 24, 65 15, 89 24 C 103 9, 134 7, 154 20 C 170 4, 203 3, 219 19 C 237 10, 267 13, 281 29 C 301 21, 325 28, 330 46 C 346 49, 350 65, 343 75 Z"/>
+                    <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z"/>
+                    <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z"/>
+                  </clipPath>
+                  <clipPath id="cs1-plankclip">
+                    <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z"/>
+                    <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z"/>
+                  </clipPath>
                 </defs>
-                <!-- Soft puffy cloud wooden backboard with light thin outline blending into starry sky -->
-                <path d="M 18 72 C 12 63, 18 46, 36 44 C 41 25, 67 17, 88 26 C 102 10, 134 8, 152 21 C 166 5, 196 5, 210 21 C 228 8, 260 10, 274 26 C 295 17, 321 25, 326 44 C 344 46, 350 63, 344 72 Z"
-                  fill="url(#cs1-cloud)" stroke="rgba(188, 146, 114, 0.44)" stroke-width="1.25" stroke-linejoin="round"/>
-                <!-- Subtle creamy starlight rim gleam inside upper cloud scallops -->
-                <path d="M 28 54 C 34 34, 62 24, 86 30 C 102 15, 134 14, 152 25 C 168 11, 194 11, 210 25 C 228 14, 260 15, 276 30 C 300 24, 326 34, 332 54"
-                  stroke="rgba(255, 253, 245, 0.62)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-                <!-- Flat top cream-honey wood ledge where jars rest firmly -->
-                <path d="M 16 72 L 32 55 L 328 55 L 344 72 Z"
-                  fill="url(#cs1-top)" stroke="rgba(184, 140, 104, 0.42)" stroke-width="1.15" stroke-linejoin="round"/>
-                <path d="M 42 62 Q 112 59 182 62 T 318 61" stroke="rgba(186, 138, 92, 0.20)" stroke-width="1.1" stroke-linecap="round"/>
-                <path d="M 30 67 Q 104 65 186 68 T 330 66" stroke="rgba(186, 138, 92, 0.16)" stroke-width="1.0" stroke-linecap="round"/>
-                <!-- Thick chunky front cream-honey wood face (ample room for recessed carved title!) -->
-                <rect x="14" y="71" width="332" height="36" rx="10"
-                  fill="url(#cs1-front)" stroke="rgba(176, 132, 96, 0.48)" stroke-width="1.25"/>
-                <!-- Soft top-edge highlight & delicate warm honey wood-grain lines -->
-                <line x1="26" y1="73.5" x2="334" y2="73.5" stroke="rgba(255, 252, 238, 0.72)" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M 28 82 Q 96 79 166 82 T 332 81" stroke="rgba(168, 118, 74, 0.18)" stroke-width="1.0" stroke-linecap="round"/>
-                <path d="M 24 98 Q 108 101 194 97 T 334 99" stroke="rgba(164, 114, 70, 0.20)" stroke-width="1.0" stroke-linecap="round"/>
+
+                <!-- Layer A: Relaxed Asymmetric Storybook Cloud Backboard -->
+                <g filter="url(#cs1-crayon)">
+                  <path d="M 18 75 C 11 65, 16 45, 35 42 C 40 24, 65 15, 89 24 C 103 9, 134 7, 154 20 C 170 4, 203 3, 219 19 C 237 10, 267 13, 281 29 C 301 21, 325 28, 330 46 C 346 49, 350 65, 343 75 Z" fill="url(#cs1-cloud)"/>
+                  <path d="M 18 75 C 11 65, 16 45, 35 42 C 40 24, 65 15, 89 24 C 103 9, 134 7, 154 20 C 170 4, 203 3, 219 19 C 237 10, 267 13, 281 29 C 301 21, 325 28, 330 46 C 346 49, 350 65, 343 75 Z" fill="url(#cs1-cloudblush)"/>
+                  <path d="M 27 54 C 35 33, 62 22, 87 28 C 103 14, 134 12, 154 24 C 172 9, 201 9, 218 23 C 236 15, 265 18, 280 33 C 299 26, 322 33, 329 52" stroke="rgba(255, 254, 248, 0.72)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                  <!-- Soft warm dusty gray-brown hand-sketched colored-pencil cloud contour -->
+                  <path d="M 18 75 C 11 65, 16 45, 35 42 C 40 24, 65 15, 89 24 C 103 9, 134 7, 154 20 C 170 4, 203 3, 219 19 C 237 10, 267 13, 281 29 C 301 21, 325 28, 330 46 C 346 49, 350 65, 343 75 Z" fill="none" stroke="rgba(164, 134, 118, 0.20)" stroke-width="2.3" stroke-linejoin="round"/>
+                  <path d="M 18 75 C 11 65, 16 45, 35 42 C 40 24, 65 15, 89 24 C 103 9, 134 7, 154 20 C 170 4, 203 3, 219 19 C 237 10, 267 13, 281 29 C 301 21, 325 28, 330 46 C 346 49, 350 65, 343 75 Z" fill="none" stroke="rgba(154, 126, 110, 0.44)" stroke-width="1.12" stroke-linejoin="round"/>
+                </g>
+
+                <!-- Layer B: Creamy-White -> Pale Peach Top Ledge + Richer Warm Peach-Honey Front Plank -->
+                <g filter="url(#cs1-crayon)">
+                  <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z" fill="url(#cs1-top)"/>
+                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="url(#cs1-front)"/>
+                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="url(#cs1-sidevignette)"/>
+                  <!-- Soft sunlit rounded bevel gleam separating bright top surface from warmer front face -->
+                  <path d="M 28 74.2 Q 180 72.9 332 74.2" stroke="rgba(255, 253, 244, 0.76)" stroke-width="2.1" stroke-linecap="round"/>
+                  <!-- Delicate warm shaded underside lip -->
+                  <path d="M 32 102.2 Q 180 103.3 328 102.2" stroke="rgba(148, 96, 58, 0.24)" stroke-width="1.4" stroke-linecap="round"/>
+                </g>
+
+                <!-- Layer C: Hand-Painted Organic Wood Grain Brushstrokes + Fine Wood Fiber Texture (clipped to wood plank) -->
+                <g clip-path="url(#cs1-plankclip)">
+                  
+                  <path d="M 38 62.5 Q 88 59.8 144 62.2 C 188 63.8, 224 60.4, 272 61.8 Q 302 62.6 322 61.2" stroke="#C58E62" stroke-opacity="0.19" stroke-width="1.4" stroke-linecap="round"/>
+                  <path d="M 52 67.4 Q 108 69.0 162 66.8" stroke="#BC8256" stroke-opacity="0.15" stroke-width="0.85" stroke-linecap="round"/>
+                  <path d="M 206 67.8 Q 258 65.4 316 67.6" stroke="#C89368" stroke-opacity="0.18" stroke-width="1.65" stroke-linecap="round"/>
+                  <path d="M 76 64.8 Q 112 63.6 138 64.9" stroke="#FFFDF6" stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round"/>
+                  
+                  <!-- Organic varying-thickness hand-painted watercolor wood brushstrokes (never stiff parallel lines!) -->
+                  <path d="M 24 80.2 C 62 77.6, 108 79.4, 152 78.2 C 194 77.0, 232 79.6, 286 78.4 C 308 77.9, 324 79.2, 336 78.6" stroke="#A86E46" stroke-opacity="0.17" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M 30 85.4 Q 68 83.8 106 85.8" stroke="#B67A4E" stroke-opacity="0.19" stroke-width="1.15" stroke-linecap="round"/>
+                  <path d="M 254 84.8 Q 294 86.4 334 84.2" stroke="#A56A42" stroke-opacity="0.18" stroke-width="1.35" stroke-linecap="round"/>
+                  <path d="M 26 95.8 C 74 98.2, 124 94.8, 178 96.8 C 232 98.6, 284 95.2, 334 97.0" stroke="#9F653E" stroke-opacity="0.21" stroke-width="1.85" stroke-linecap="round"/>
+                  <path d="M 48 99.6 Q 94 98.0 132 100.1" stroke="#B57B50" stroke-opacity="0.14" stroke-width="0.9" stroke-linecap="round"/>
+                  <path d="M 218 100.2 Q 266 98.4 318 99.8" stroke="#9A603A" stroke-opacity="0.16" stroke-width="1.1" stroke-linecap="round"/>
+                  <!-- Soft warm pale-wood light fiber highlight wisps -->
+                  <path d="M 34 82.4 Q 76 81.2 114 82.6" stroke="#FFF4DC" stroke-opacity="0.34" stroke-width="1.0" stroke-linecap="round"/>
+                  <path d="M 248 92.2 Q 290 91.0 326 92.4" stroke="#FFF4DC" stroke-opacity="0.28" stroke-width="1.1" stroke-linecap="round"/>
+                  <!-- Subtle organic wood-knot grain swirl tucked gently on far left & far right -->
+                  <path d="M 44 90.2 C 51 87.8, 63 88.2, 68 90.4 C 62 92.6, 51 92.4, 44 90.2 Z" fill="none" stroke="#AA7048" stroke-opacity="0.15" stroke-width="1.05"/>
+                  <path d="M 294 89.2 C 301 87.4, 312 87.8, 317 89.6 C 311 91.2, 300 91.0, 294 89.2 Z" fill="none" stroke="#AA7048" stroke-opacity="0.14" stroke-width="0.95"/>
+                  <rect x="10" y="54" width="340" height="54" filter="url(#cs1-woodfiber)"/>
+                </g>
+
+                <!-- Layer D: Subtle Cold-Pressed Watercolor Paper Grain Across Entire Cloud + Wood Shelf (~10% tooth) -->
+                <g clip-path="url(#cs1-fullclip)">
+                  <rect x="8" y="4" width="344" height="104" filter="url(#cs1-paper)"/>
+                </g>
+
+                <!-- Layer E: Soft Hand-Sketched Colored-Pencil Wood Plank Contours (warm dusty gray-brown, zero stiff straight lines!) -->
+                <g filter="url(#cs1-crayon)">
+                  <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z" fill="none" stroke="rgba(154, 124, 106, 0.40)" stroke-width="1.05" stroke-linejoin="round"/>
+                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="none" stroke="rgba(156, 122, 100, 0.20)" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="none" stroke="rgba(146, 114, 96, 0.46)" stroke-width="1.15" stroke-linejoin="round"/>
+                </g>
+                <!-- Recessed Hand-Carved Rounded 「✦ 我的回忆架 ✦」 with True Top Inset Shadow + Soft Lower Catch-Light -->
+                <g filter="url(#cs1-inset-carve)">
+                  <path d="M 111.5 82.0 Q 112.6 87.3 118.0 88.5 Q 112.6 89.7 111.5 95.0 Q 110.4 89.7 105.0 88.5 Q 110.4 87.3 111.5 82.0 Z" fill="#8D5A38"/>
+                  <text x="180" y="94.2" text-anchor="middle"
+                    fill="#8C5937" stroke="#8C5937" stroke-width="0.62" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill"
+                    font-size="16.4" font-weight="800" letter-spacing="2.6"
+                    font-family="'Hiragino Maru Gothic ProN','SF Pro Rounded','Yuanti SC','YouYuan','PingFang SC','Noto Sans CJK SC',sans-serif">我的回忆架</text>
+                  <path d="M 248.5 82.0 Q 249.6 87.3 255.0 88.5 Q 249.6 89.7 248.5 95.0 Q 247.4 89.7 242.0 88.5 Q 247.4 87.3 248.5 82.0 Z" fill="#8D5A38"/>
+                </g>
               </svg>
-              <div class="shelf-carved-title">
-                <svg class="carved-star-svg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.4 Q11.4 8.2 18.6 10 Q11.4 11.8 10 18.6 Q8.6 11.8 1.4 10 Q8.6 8.2 10 1.4 Z" fill="#845332"/></svg>
-                <span>我的回忆架</span>
-                <svg class="carved-star-svg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.4 Q11.4 8.2 18.6 10 Q11.4 11.8 10 18.6 Q8.6 11.8 1.4 10 Q8.6 8.2 10 1.4 Z" fill="#845332"/></svg>
-              </div>
             </div>
             <div class="shelf-tag-grid">
               <button type="button" class="jar-paper-tag" id="shelf-tag-0" data-slot="0">
@@ -2508,39 +2578,112 @@
             <div class="cloud-shelf-plank" id="cloud-shelf-plank-2">
               <svg class="cloud-shelf-svg" viewBox="0 0 360 112" preserveAspectRatio="none" fill="none" aria-hidden="true">
                 <defs>
+                  <!-- 1. Sunlit Cream-Ivory to Pale Peach-Butter Cloud Backboard -->
                   <linearGradient id="cs2-cloud" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FFF9E8"/>
-                    <stop offset="52%" stop-color="#FDE9C2"/>
-                    <stop offset="100%" stop-color="#F3D39C"/>
+                    <stop offset="0%" stop-color="#FFFDF7"/>
+                    <stop offset="48%" stop-color="#FEF1D6"/>
+                    <stop offset="100%" stop-color="#F6D8AB"/>
                   </linearGradient>
+                  <radialGradient id="cs2-cloudblush" cx="50%" cy="76%" r="54%">
+                    <stop offset="0%" stop-color="#F8C89B" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#F8C89B" stop-opacity="0"/>
+                  </radialGradient>
+                  <!-- 2. Bright Creamy-White to Light Peach-Yellow Top Shelf Ledge -->
                   <linearGradient id="cs2-top" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FFF4D6"/>
-                    <stop offset="100%" stop-color="#F7DB9F"/>
+                    <stop offset="0%" stop-color="#FFFBF0"/>
+                    <stop offset="56%" stop-color="#FCE9C7"/>
+                    <stop offset="100%" stop-color="#F7DCAC"/>
                   </linearGradient>
+                  <!-- 3. Richer Shaded Warm Peach-Brown / Honey Wood Vertical Front Face (#FBE7C6 -> #DFB482) -->
                   <linearGradient id="cs2-front" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#F6D79A"/>
-                    <stop offset="55%" stop-color="#ECC584"/>
-                    <stop offset="100%" stop-color="#DFB16F"/>
+                    <stop offset="0%" stop-color="#FBE7C6"/>
+                    <stop offset="28%" stop-color="#EFCFA1"/>
+                    <stop offset="72%" stop-color="#E4BA88"/>
+                    <stop offset="100%" stop-color="#D7A773"/>
                   </linearGradient>
+                  <linearGradient id="cs2-sidevignette" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#B97D52" stop-opacity="0.20"/>
+                    <stop offset="14%" stop-color="#B97D52" stop-opacity="0"/>
+                    <stop offset="86%" stop-color="#B97D52" stop-opacity="0"/>
+                    <stop offset="100%" stop-color="#B97D52" stop-opacity="0.20"/>
+                  </linearGradient>
+                  <!-- 4. Hand-Drawn Crayon / Colored-Pencil Gentle Organic Edge Wobble -->
+                  <filter id="cs2-crayon" x="-6%" y="-14%" width="112%" height="128%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.048 0.056" numOctaves="2" seed="29" result="wob"/>
+                    <feDisplacementMap in="SourceGraphic" in2="wob" scale="1.95" xChannelSelector="R" yChannelSelector="G"/>
+                  </filter>
+                  <!-- 5. Cold-Pressed Watercolor Paper Tooth Grain (~10% warm organic texture) -->
+                  <filter id="cs2-paper" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.62 0.58" numOctaves="3" seed="46" result="n"/>
+                    <feColorMatrix in="n" type="matrix" values="0.24 0.16 0.10 0 0.34  0.18 0.12 0.07 0 0.24  0.11 0.07 0.04 0 0.14  0 0 0 0.115 0"/>
+                  </filter>
+                  <!-- 6. Subtle Fine Horizontal Wood-Fiber Grain Texture -->
+                  <filter id="cs2-woodfiber" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.032 0.44" numOctaves="2" seed="60" result="wf"/>
+                    <feColorMatrix in="wf" type="matrix" values="0.26 0.14 0.06 0 0.36  0.16 0.10 0.04 0 0.22  0.08 0.05 0.02 0 0.10  0 0 0 0.085 0"/>
+                  </filter>
+                  <clipPath id="cs2-fullclip">
+                    <path d="M 18 75 C 12 64, 18 46, 37 44 C 45 27, 71 19, 93 26 C 109 7, 144 5, 163 19 C 178 9, 207 9, 223 22 C 242 9, 274 13, 288 28 C 309 20, 330 30, 333 47 C 348 50, 350 66, 343 75 Z"/>
+                    <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z"/>
+                    <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z"/>
+                  </clipPath>
+                  <clipPath id="cs2-plankclip">
+                    <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z"/>
+                    <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z"/>
+                  </clipPath>
                 </defs>
-                <!-- Soft puffy cloud wooden backboard with light thin outline blending into starry sky -->
-                <path d="M 18 72 C 12 63, 18 46, 36 44 C 41 25, 67 17, 88 26 C 102 10, 134 8, 152 21 C 166 5, 196 5, 210 21 C 228 8, 260 10, 274 26 C 295 17, 321 25, 326 44 C 344 46, 350 63, 344 72 Z"
-                  fill="url(#cs2-cloud)" stroke="rgba(188, 146, 114, 0.44)" stroke-width="1.25" stroke-linejoin="round"/>
-                <!-- Subtle creamy starlight rim gleam inside upper cloud scallops -->
-                <path d="M 28 54 C 34 34, 62 24, 86 30 C 102 15, 134 14, 152 25 C 168 11, 194 11, 210 25 C 228 14, 260 15, 276 30 C 300 24, 326 34, 332 54"
-                  stroke="rgba(255, 253, 245, 0.62)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-                <!-- Flat top cream-honey wood ledge where jars rest firmly -->
-                <path d="M 16 72 L 32 55 L 328 55 L 344 72 Z"
-                  fill="url(#cs2-top)" stroke="rgba(184, 140, 104, 0.42)" stroke-width="1.15" stroke-linejoin="round"/>
-                <path d="M 42 62 Q 112 59 182 62 T 318 61" stroke="rgba(186, 138, 92, 0.20)" stroke-width="1.1" stroke-linecap="round"/>
-                <path d="M 30 67 Q 104 65 186 68 T 330 66" stroke="rgba(186, 138, 92, 0.16)" stroke-width="1.0" stroke-linecap="round"/>
-                <!-- Thick chunky front cream-honey wood face (ample room for recessed carved title!) -->
-                <rect x="14" y="71" width="332" height="36" rx="10"
-                  fill="url(#cs2-front)" stroke="rgba(176, 132, 96, 0.48)" stroke-width="1.25"/>
-                <!-- Soft top-edge highlight & delicate warm honey wood-grain lines -->
-                <line x1="26" y1="73.5" x2="334" y2="73.5" stroke="rgba(255, 252, 238, 0.72)" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M 28 82 Q 96 79 166 82 T 332 81" stroke="rgba(168, 118, 74, 0.18)" stroke-width="1.0" stroke-linecap="round"/>
-                <path d="M 24 98 Q 108 101 194 97 T 334 99" stroke="rgba(164, 114, 70, 0.20)" stroke-width="1.0" stroke-linecap="round"/>
+
+                <!-- Layer A: Relaxed Asymmetric Storybook Cloud Backboard -->
+                <g filter="url(#cs2-crayon)">
+                  <path d="M 18 75 C 12 64, 18 46, 37 44 C 45 27, 71 19, 93 26 C 109 7, 144 5, 163 19 C 178 9, 207 9, 223 22 C 242 9, 274 13, 288 28 C 309 20, 330 30, 333 47 C 348 50, 350 66, 343 75 Z" fill="url(#cs2-cloud)"/>
+                  <path d="M 18 75 C 12 64, 18 46, 37 44 C 45 27, 71 19, 93 26 C 109 7, 144 5, 163 19 C 178 9, 207 9, 223 22 C 242 9, 274 13, 288 28 C 309 20, 330 30, 333 47 C 348 50, 350 66, 343 75 Z" fill="url(#cs2-cloudblush)"/>
+                  <path d="M 28 54 C 38 35, 66 25, 91 30 C 109 12, 143 11, 162 23 C 178 14, 206 14, 222 26 C 241 14, 272 18, 286 32 C 306 25, 326 35, 331 53" stroke="rgba(255, 254, 248, 0.72)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                  <!-- Soft warm dusty gray-brown hand-sketched colored-pencil cloud contour -->
+                  <path d="M 18 75 C 12 64, 18 46, 37 44 C 45 27, 71 19, 93 26 C 109 7, 144 5, 163 19 C 178 9, 207 9, 223 22 C 242 9, 274 13, 288 28 C 309 20, 330 30, 333 47 C 348 50, 350 66, 343 75 Z" fill="none" stroke="rgba(164, 134, 118, 0.20)" stroke-width="2.3" stroke-linejoin="round"/>
+                  <path d="M 18 75 C 12 64, 18 46, 37 44 C 45 27, 71 19, 93 26 C 109 7, 144 5, 163 19 C 178 9, 207 9, 223 22 C 242 9, 274 13, 288 28 C 309 20, 330 30, 333 47 C 348 50, 350 66, 343 75 Z" fill="none" stroke="rgba(154, 126, 110, 0.44)" stroke-width="1.12" stroke-linejoin="round"/>
+                </g>
+
+                <!-- Layer B: Creamy-White -> Pale Peach Top Ledge + Richer Warm Peach-Honey Front Plank -->
+                <g filter="url(#cs2-crayon)">
+                  <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z" fill="url(#cs2-top)"/>
+                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="url(#cs2-front)"/>
+                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="url(#cs2-sidevignette)"/>
+                  <!-- Soft sunlit rounded bevel gleam separating bright top surface from warmer front face -->
+                  <path d="M 28 74.2 Q 180 72.9 332 74.2" stroke="rgba(255, 253, 244, 0.76)" stroke-width="2.1" stroke-linecap="round"/>
+                  <!-- Delicate warm shaded underside lip -->
+                  <path d="M 32 102.2 Q 180 103.3 328 102.2" stroke="rgba(148, 96, 58, 0.24)" stroke-width="1.4" stroke-linecap="round"/>
+                </g>
+
+                <!-- Layer C: Hand-Painted Organic Wood Grain Brushstrokes + Fine Wood Fiber Texture (clipped to wood plank) -->
+                <g clip-path="url(#cs2-plankclip)">
+                  
+                  <path d="M 34 61.8 Q 92 63.6 154 61.2 C 204 59.8, 254 63.2, 318 61.4" stroke="#C58E62" stroke-opacity="0.18" stroke-width="1.45" stroke-linecap="round"/>
+                  <path d="M 46 67.2 Q 124 65.4 196 67.8 Q 254 69.2 324 66.8" stroke="#BC8256" stroke-opacity="0.16" stroke-width="1.1" stroke-linecap="round"/>
+                  <path d="M 218 64.4 Q 262 63.2 296 64.6" stroke="#FFFDF6" stroke-opacity="0.44" stroke-width="1.15" stroke-linecap="round"/>
+                  
+                  <!-- Distinct relaxed hand-painted wood grain pattern for Row 2 -->
+                  <path d="M 24 79.4 C 74 81.2, 128 77.6, 186 79.6 C 242 81.4, 292 78.2, 336 79.8" stroke="#A86E46" stroke-opacity="0.17" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M 34 86.8 C 88 84.8, 152 88.2, 214 86.2 C 258 84.9, 298 87.2, 330 85.8" stroke="#B67A4E" stroke-opacity="0.18" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M 28 94.8 C 80 97.4, 140 93.8, 202 96.4 C 256 98.2, 300 94.8, 334 96.2" stroke="#9F653E" stroke-opacity="0.21" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M 64 99.8 Q 134 98.0 206 100.0" stroke="#B0744A" stroke-opacity="0.15" stroke-width="0.95" stroke-linecap="round"/>
+                  <path d="M 40 83.2 Q 98 81.8 148 83.4" stroke="#FFF4DC" stroke-opacity="0.32" stroke-width="1.05" stroke-linecap="round"/>
+                  <path d="M 212 91.6 Q 268 90.2 320 91.8" stroke="#FFF4DC" stroke-opacity="0.28" stroke-width="1.05" stroke-linecap="round"/>
+                  <path d="M 156 89.8 C 165 87.6, 180 88.0, 186 90.1 C 179 92.2, 164 92.0, 156 89.8 Z" fill="none" stroke="#AA7048" stroke-opacity="0.15" stroke-width="1.05"/>
+                  <path d="M 278 90.8 C 285 89.2, 296 89.4, 301 91.0 C 295 92.6, 284 92.4, 278 90.8 Z" fill="none" stroke="#AA7048" stroke-opacity="0.14" stroke-width="0.95"/>
+                  <rect x="10" y="54" width="340" height="54" filter="url(#cs2-woodfiber)"/>
+                </g>
+
+                <!-- Layer D: Subtle Cold-Pressed Watercolor Paper Grain Across Entire Cloud + Wood Shelf (~10% tooth) -->
+                <g clip-path="url(#cs2-fullclip)">
+                  <rect x="8" y="4" width="344" height="104" filter="url(#cs2-paper)"/>
+                </g>
+
+                <!-- Layer E: Soft Hand-Sketched Colored-Pencil Wood Plank Contours (warm dusty gray-brown, zero stiff straight lines!) -->
+                <g filter="url(#cs2-crayon)">
+                  <path d="M 17 75.0 C 20 69.0, 27 61.5, 34 57.6 Q 180 56.6 326 57.6 C 333 61.5, 340 69.0, 343 75.0 Z" fill="none" stroke="rgba(154, 124, 106, 0.40)" stroke-width="1.05" stroke-linejoin="round"/>
+                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="none" stroke="rgba(156, 122, 100, 0.20)" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M 27 73.2 Q 180 72.1 333 73.2 C 342.5 73.5, 346.5 78.8, 346.2 88.0 C 346.0 97.4, 341.8 102.8, 332.5 103.0 Q 180 104.2 27.5 103.0 C 18.2 102.8, 14.0 97.4, 13.8 88.0 C 13.5 78.8, 17.5 73.5, 27 73.2 Z" fill="none" stroke="rgba(146, 114, 96, 0.46)" stroke-width="1.15" stroke-linejoin="round"/>
+                </g>
               </svg>
             </div>
             <div class="shelf-tag-grid">
@@ -6965,40 +7108,40 @@
           svgEl('stop', { offset: '0%', 'stop-color': '#FFF6DC', 'stop-opacity': '0.32' }, glowGrad);
           svgEl('stop', { offset: '100%', 'stop-color': '#FFF6DC', 'stop-opacity': '0' }, glowGrad);
         } else if (isLit) {
-          svgEl('stop', { offset: '0%', 'stop-color': '#FFD454', 'stop-opacity': '0.92' }, glowGrad);
-          svgEl('stop', { offset: '48%', 'stop-color': '#FFC24A', 'stop-opacity': '0.46' }, glowGrad);
-          svgEl('stop', { offset: '100%', 'stop-color': '#FFC24A', 'stop-opacity': '0' }, glowGrad);
+          svgEl('stop', { offset: '0%', 'stop-color': '#FFCD42', 'stop-opacity': '0.96' }, glowGrad);
+          svgEl('stop', { offset: '46%', 'stop-color': '#FFB836', 'stop-opacity': '0.52' }, glowGrad);
+          svgEl('stop', { offset: '100%', 'stop-color': '#FFB836', 'stop-opacity': '0' }, glowGrad);
         } else {
-          svgEl('stop', { offset: '0%', 'stop-color': '#FFE699', 'stop-opacity': '0.42' }, glowGrad);
-          svgEl('stop', { offset: '100%', 'stop-color': '#FFE699', 'stop-opacity': '0' }, glowGrad);
+          svgEl('stop', { offset: '0%', 'stop-color': '#FFE18A', 'stop-opacity': '0.46' }, glowGrad);
+          svgEl('stop', { offset: '100%', 'stop-color': '#FFE18A', 'stop-opacity': '0' }, glowGrad);
         }
 
         const aoGrad = svgEl('radialGradient', { id: idPrefix + '-ao', cx: '50%', cy: '50%', r: '50%' }, defs);
-        svgEl('stop', { offset: '0%', 'stop-color': '#5E3416', 'stop-opacity': style === 'add' ? '0.24' : '0.44' }, aoGrad);
-        svgEl('stop', { offset: '62%', 'stop-color': '#5E3416', 'stop-opacity': style === 'add' ? '0.10' : '0.18' }, aoGrad);
-        svgEl('stop', { offset: '100%', 'stop-color': '#5E3416', 'stop-opacity': '0' }, aoGrad);
+        svgEl('stop', { offset: '0%', 'stop-color': '#4F2810', 'stop-opacity': style === 'add' ? '0.30' : '0.54' }, aoGrad);
+        svgEl('stop', { offset: '58%', 'stop-color': '#5A2E14', 'stop-opacity': style === 'add' ? '0.12' : '0.24' }, aoGrad);
+        svgEl('stop', { offset: '100%', 'stop-color': '#5A2E14', 'stop-opacity': '0' }, aoGrad);
 
-        // Starlight warm reflection pool spilling across the wood shelf directly beneath the glass base
+        // Luminous warm golden starlight reflection pool spilling generously across the painted wood top ledge
         svgEl('ellipse', {
-          cx: '66', cy: '133.5',
-          rx: style === 'add' ? '44' : '58',
-          ry: style === 'add' ? '7.5' : '11.2',
+          cx: '66', cy: '133.4',
+          rx: style === 'add' ? '45' : '61',
+          ry: style === 'add' ? '7.8' : '12.2',
           fill: 'url(#' + idPrefix + '-woodglow)'
         }, svg);
 
-        // Grounded ambient-occlusion contact shadow hugging the glass bottom curve at y=132.0
+        // Deep grounded ambient-occlusion contact shadow hugging the glass base curve cleanly at y=132.0
         svgEl('ellipse', {
-          cx: '66', cy: '132.5',
-          rx: style === 'crescent' ? '37' : (style === 'hex' ? '38' : '41'),
-          ry: '4.9',
+          cx: '66', cy: '132.4',
+          rx: style === 'crescent' ? '38' : (style === 'hex' ? '39' : '42'),
+          ry: '5.2',
           fill: 'url(#' + idPrefix + '-ao)'
         }, svg);
         if (style !== 'add') {
           svgEl('ellipse', {
-            cx: '66', cy: '132.1',
-            rx: style === 'crescent' ? '24' : '28',
-            ry: '2.3',
-            fill: 'rgba(84, 44, 18, 0.34)'
+            cx: '66', cy: '132.0',
+            rx: style === 'crescent' ? '25' : '29',
+            ry: '2.5',
+            fill: 'rgba(72, 34, 12, 0.44)'
           }, svg);
         }
 

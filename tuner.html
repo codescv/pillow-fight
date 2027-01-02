@@ -638,7 +638,7 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = 'pf_ui_tuner_v4';
+      const STORAGE_KEY = 'pf_ui_tuner_v5';
 
       const COLOR_SWATCHES = [
         { hex: '#B59886', name: '浅奶咖（默认）' },
@@ -703,7 +703,7 @@
             items: [
               { key: 'popoverOffsetY', label: '弹窗整体上下偏移', min: -80, max: 80, step: 1, def: 8, unit: 'px' },
               { key: 'popoverWidth', label: '弹窗整体宽度', min: 276, max: 372, step: 2, def: 332, unit: 'px' },
-              { key: 'backdropOpacity', label: '背景遮罩暗度', min: 0.0, max: 0.65, step: 0.02, def: 0.20, unit: '' }
+              { key: 'backdropOpacity', label: '背景遮罩暗度', min: 0.0, max: 0.65, step: 0.02, def: 0.30, unit: '' }
             ]
           },
           {
@@ -711,9 +711,9 @@
             items: [
               { key: 'domeOverlapPct', label: '球体与下卡重叠度', min: -16, max: 4, step: 0.4, def: -7.2, unit: '%' },
               { key: 'domePillsBottomPct', label: '球内胶囊距球底高度', min: 4, max: 32, step: 0.5, def: 8.5, unit: '%' },
-              { key: 'domePillsGap', label: '球内两颗胶囊间距', min: 0, max: 22, step: 1, def: 12, unit: 'px' },
+              { key: 'domePillsGap', label: '球内两颗胶囊间距', min: 0, max: 22, step: 1, def: 8, unit: 'px' },
               { key: 'eyebrowFont', label: '「已封存 N 颗星」字号', min: 8.5, max: 14.5, step: 0.2, def: 10.0, unit: 'px' },
-              { key: 'domeEnterFont', label: '「进入我的星星罐」字号', min: 10, max: 15, step: 0.2, def: 12.0, unit: 'px' }
+              { key: 'domeEnterFont', label: '「进入我的星星罐」字号', min: 10, max: 15, step: 0.2, def: 13.6, unit: 'px' }
             ]
           },
           {
@@ -763,8 +763,8 @@
               { key: 'sancPillScale', label: '统计胶囊缩放大小', min: 0.8, max: 1.25, step: 0.02, def: 1.0, unit: 'x' },
               { key: 'sancPillBgAlpha', label: '统计胶囊底色透明度', min: 0.25, max: 0.95, step: 0.02, def: 0.52, unit: '' },
               { key: 'sancHintGap', label: '提示语与胶囊间距', min: 2, max: 26, step: 1, def: 12, unit: 'px' },
-              { key: 'sancHintFont', label: '底部提示语字号', min: 9.5, max: 14, step: 0.1, def: 10.9, unit: 'px' },
-              { key: 'sancHintOpacity', label: '底部提示语透明度', min: 0.18, max: 1.0, step: 0.02, def: 0.34, unit: '' },
+              { key: 'sancHintFont', label: '底部提示语字号', min: 9.5, max: 14, step: 0.1, def: 11.2, unit: 'px' },
+              { key: 'sancHintOpacity', label: '底部提示语透明度', min: 0.18, max: 1.0, step: 0.02, def: 0.72, unit: '' },
               { key: 'sancCloudW', label: '「摇晃许愿」云朵大小', min: 136, max: 230, step: 2, def: 180, unit: 'px' },
               { key: 'sancBottomPad', label: '云朵按钮距底边距离', min: 4, max: 56, step: 1, def: 40, unit: 'px' }
             ]

@@ -90,6 +90,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      overscroll-behavior: none;
       background: var(--bg-page);
       color: var(--ink);
       font-family: "PingFang SC", "Hiragino Maru Gothic ProN", "Yuanti SC", "Noto Sans SC", "SF Pro Rounded", system-ui, -apple-system, sans-serif;
@@ -107,7 +108,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      padding: 0;
     }
 
     #book-stage {
@@ -1189,7 +1190,7 @@
       margin-top: auto;
       height: 29.5%;
       min-height: 176px;
-      padding: 8px 16px 40px;
+      padding: 8px 16px max(40px, calc(16px + env(safe-area-inset-bottom, 0px)));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2982,7 +2983,7 @@
     }
 
     #shelf-bottom {
-      padding: 4px 16px calc(45px + env(safe-area-inset-bottom));
+      padding: 4px 16px max(45px, calc(20px + env(safe-area-inset-bottom, 0px)));
       gap: 34px;
     }
 

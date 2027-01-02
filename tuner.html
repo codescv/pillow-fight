@@ -232,20 +232,21 @@
 
     .page-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
     }
 
     .page-tab {
       border: 1.4px solid var(--line);
       background: #FFFDF8;
       color: var(--ink-soft);
-      font-size: 12px;
+      font-size: 11.2px;
       font-weight: 800;
-      padding: 7px 6px;
-      border-radius: 12px;
+      padding: 6px 4px;
+      border-radius: 11px;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
     .page-tab.active {
@@ -402,6 +403,40 @@
       height: 24px;
       margin: 0;
       accent-color: #D99550;
+      cursor: pointer;
+    }
+
+    .color-row-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding: 3px 0 2px;
+    }
+
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 1.3px rgba(141, 108, 94, 0.35);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease;
+    }
+
+    .color-swatch.active {
+      box-shadow: 0 0 0 2.2px #D47A42;
+      transform: scale(1.1);
+    }
+
+    .color-native-pick {
+      width: 34px;
+      height: 24px;
+      padding: 1px;
+      border-radius: 8px;
+      border: 1.2px solid var(--line);
+      background: #FFF9EE;
       cursor: pointer;
     }
 
@@ -570,9 +605,10 @@
           <span class="changed-pill" id="changed-badge">已改动 0 项</span>
         </div>
         <div class="page-tabs">
-          <button type="button" class="page-tab" data-page="popover">① 星星球弹窗</button>
-          <button type="button" class="page-tab" data-page="sanctuary">② 我的星星罐</button>
-          <button type="button" class="page-tab active" data-page="shelf">③ 我的回忆架</button>
+          <button type="button" class="page-tab active" data-page="home">首页与烦恼</button>
+          <button type="button" class="page-tab" data-page="popover">星星弹窗</button>
+          <button type="button" class="page-tab" data-page="sanctuary">星星罐</button>
+          <button type="button" class="page-tab" data-page="shelf">回忆架</button>
         </div>
         <div class="preset-bar" id="preset-bar"></div>
       </div>
@@ -602,9 +638,65 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = 'pf_ui_tuner_v2';
+      const STORAGE_KEY = 'pf_ui_tuner_v3';
+
+      const COLOR_SWATCHES = [
+        { hex: '#9E8072', name: '浅暖褐（默认）' },
+        { hex: '#B59886', name: '浅奶咖' },
+        { hex: '#B59297', name: '藕粉灰' },
+        { hex: '#9F9088', name: '柔灰棕' },
+        { hex: '#C2A894', name: '极淡米棕' },
+        { hex: '#8D6C5E', name: '深可可' }
+      ];
 
       const CONTROL_SCHEMA = {
+        home: [
+          {
+            group: '全局手绘边框颜色与粗细（同步首页/子页）',
+            items: [
+              { key: 'sketchBorderHex', type: 'color', label: '手绘边框颜色', def: '#9E8072' },
+              { key: 'sketchBorderAlpha', label: '边框颜色深浅（透明度）', min: 0.14, max: 1.0, step: 0.02, def: 0.48, unit: '' },
+              { key: 'sketchStrokeW', label: '边框线条粗细', min: 0.8, max: 2.8, step: 0.05, def: 1.5, unit: 'px' },
+              { key: 'sketchFillAlpha', label: '胶囊奶白底透明度', min: 0.30, max: 1.0, step: 0.02, def: 0.94, unit: '' }
+            ]
+          },
+          {
+            group: '首页顶部 Tab 栏与右侧三图标',
+            items: [
+              { key: 'homeHudTop', label: '顶栏距屏幕顶部', min: 0, max: 28, step: 1, def: 8, unit: 'px' },
+              { key: 'homeHudPadX', label: '顶栏左右边距', min: 6, max: 28, step: 1, def: 14, unit: 'px' },
+              { key: 'homeMeterH', label: '左侧状态胶囊高度', min: 28, max: 44, step: 1, def: 36, unit: 'px' },
+              { key: 'homeMeterPadX', label: '左侧胶囊左右内边距', min: 6, max: 22, step: 1, def: 13, unit: 'px' },
+              { key: 'homeMeterFont', label: '左侧胶囊文字大小', min: 9.5, max: 14.5, step: 0.2, def: 11.8, unit: 'px' },
+              { key: 'homeTrackW', label: '放松进度条宽度', min: 28, max: 72, step: 2, def: 44, unit: 'px' },
+              { key: 'homeIconSize', label: '右侧三图标大小', min: 20, max: 36, step: 1, def: 28, unit: 'px' },
+              { key: 'homeIconGap', label: '右侧三图标间距', min: 2, max: 22, step: 1, def: 10, unit: 'px' },
+              { key: 'homeBadgeSize', label: '星星瓶角标大小', min: 12, max: 22, step: 1, def: 16, unit: 'px' }
+            ]
+          },
+          {
+            group: '「放个小烦恼」入口按钮',
+            items: [
+              { key: 'worryTop', label: '按钮距屏幕顶部', min: 44, max: 114, step: 1, def: 64, unit: 'px' },
+              { key: 'worryBtnH', label: '按钮高度', min: 26, max: 44, step: 1, def: 34, unit: 'px' },
+              { key: 'worryBtnPadX', label: '按钮左右宽展（内边距）', min: 8, max: 30, step: 1, def: 15, unit: 'px' },
+              { key: 'worryBtnFont', label: '按钮文字大小', min: 10, max: 15, step: 0.2, def: 12.0, unit: 'px' },
+              { key: 'worryBtnIcon', label: '按钮云朵图标大小', min: 12, max: 24, step: 1, def: 17, unit: 'px' }
+            ]
+          },
+          {
+            group: '展开后的「小烦恼面板」卡片',
+            items: [
+              { key: 'worryPanelW', label: '面板整体宽度', min: 236, max: 348, step: 2, def: 300, unit: 'px' },
+              { key: 'worryPanelGap', label: '面板与上方按钮间距', min: 2, max: 22, step: 1, def: 8, unit: 'px' },
+              { key: 'worryPanelPad', label: '面板内边距', min: 6, max: 22, step: 1, def: 12, unit: 'px' },
+              { key: 'worryChipH', label: '预设小标签高度', min: 24, max: 40, step: 1, def: 31, unit: 'px' },
+              { key: 'worryChipFont', label: '预设小标签字号', min: 9.5, max: 14, step: 0.2, def: 11.2, unit: 'px' },
+              { key: 'worryChipBorderAlpha', label: '预设小标签边框深浅', min: 0.14, max: 1.0, step: 0.02, def: 0.52, unit: '' },
+              { key: 'worryInputH', label: '输入框与「丢上床」高度', min: 24, max: 42, step: 1, def: 31, unit: 'px' }
+            ]
+          }
+        ],
         popover: [
           {
             group: '弹窗整体位置与蒙层',
@@ -742,7 +834,12 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             Object.keys(DEFAULTS).forEach((k) => {
-              if (parsed[k] !== undefined && Number.isFinite(Number(parsed[k]))) {
+              const meta = META_BY_KEY[k];
+              if (meta && meta.type === 'color') {
+                if (typeof parsed[k] === 'string' && /^#[0-9a-fA-F]{6}$/.test(parsed[k])) {
+                  out[k] = parsed[k].toUpperCase();
+                }
+              } else if (parsed[k] !== undefined && Number.isFinite(Number(parsed[k]))) {
                 out[k] = Number(parsed[k]);
               }
             });
@@ -752,8 +849,9 @@
       }
 
       const tuneState = loadState();
-      let currentPage = 'shelf';
+      let currentPage = 'home';
       let pageOpts = {
+        home: { worryOpen: true, splash: false, feathers: 552, stars: 7, big: 2 },
         popover: { feathers: 319, stars: 4, big: 1 },
         sanctuary: { stars: 4, big: 1 },
         shelf: { jars: 2 }
@@ -816,13 +914,20 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tuneState)); } catch (_) {}
       }
 
-      function fmtVal(val, step, unit) {
+      function fmtVal(val, step, unit, item) {
+        if (item && item.type === 'color') {
+          return String(val || '').toUpperCase();
+        }
         const decimals = String(step).includes('.') ? String(step).split('.')[1].length : 0;
         const txt = Number(val).toFixed(decimals);
         return txt + (unit || '');
       }
 
       function isModified(key) {
+        const meta = META_BY_KEY[key];
+        if (meta && meta.type === 'color') {
+          return String(tuneState[key] || '').toUpperCase() !== String(DEFAULTS[key] || '').toUpperCase();
+        }
         return Math.abs(Number(tuneState[key]) - Number(DEFAULTS[key])) > 1e-4;
       }
 
@@ -861,7 +966,13 @@
         lbl.textContent = '场景预览：';
         presetBar.appendChild(lbl);
 
-        const defs = currentPage === 'shelf'
+        const defs = currentPage === 'home'
+          ? [
+              { label: '默认收起态', active: !pageOpts.home.worryOpen && !pageOpts.home.splash, fn: () => { pageOpts.home = { ...pageOpts.home, worryOpen: false, splash: false }; } },
+              { label: '展开小烦恼面板', active: pageOpts.home.worryOpen && !pageOpts.home.splash, fn: () => { pageOpts.home = { ...pageOpts.home, worryOpen: true, splash: false }; } },
+              { label: '开场标题卡', active: Boolean(pageOpts.home.splash), fn: () => { pageOpts.home = { ...pageOpts.home, worryOpen: false, splash: true }; } }
+            ]
+          : currentPage === 'shelf'
           ? [
               { label: '1 罐', active: pageOpts.shelf.jars === 1, fn: () => { pageOpts.shelf.jars = 1; } },
               { label: '2 罐（当前）', active: pageOpts.shelf.jars === 2, fn: () => { pageOpts.shelf.jars = 2; } },
@@ -933,6 +1044,56 @@
             const label = document.createElement('span');
             label.className = 'ctrl-label';
             label.textContent = it.label;
+
+            if (it.type === 'color') {
+              const valSpan = document.createElement('span');
+              valSpan.className = 'ctrl-val' + (isModified(it.key) ? ' modified' : '');
+              valSpan.textContent = fmtVal(tuneState[it.key], 0, '', it);
+              valSpan.title = '双击恢复默认';
+              top.appendChild(label);
+              top.appendChild(valSpan);
+              row.appendChild(top);
+
+              const swRow = document.createElement('div');
+              swRow.className = 'color-row-controls';
+              const colorInput = document.createElement('input');
+              colorInput.type = 'color';
+              colorInput.className = 'color-native-pick';
+              colorInput.value = String(tuneState[it.key]);
+              colorInput.title = '自定义取色';
+
+              const setHex = (hexRaw) => {
+                const up = String(hexRaw || it.def).toUpperCase();
+                if (!/^#[0-9A-F]{6}$/.test(up)) return;
+                tuneState[it.key] = up;
+                colorInput.value = up;
+                valSpan.textContent = up;
+                valSpan.classList.toggle('modified', isModified(it.key));
+                swRow.querySelectorAll('.color-swatch').forEach((s) => {
+                  s.classList.toggle('active', s.getAttribute('data-hex') === up);
+                });
+                saveState();
+                updateChangedBadge();
+                pushToIframe();
+              };
+
+              COLOR_SWATCHES.forEach((sw) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'color-swatch' + (String(tuneState[it.key]).toUpperCase() === sw.hex ? ' active' : '');
+                b.setAttribute('data-hex', sw.hex);
+                b.title = sw.name + ' (' + sw.hex + ')';
+                b.style.backgroundColor = sw.hex;
+                b.addEventListener('click', () => setHex(sw.hex));
+                swRow.appendChild(b);
+              });
+              colorInput.addEventListener('input', () => setHex(colorInput.value));
+              valSpan.addEventListener('dblclick', () => setHex(it.def));
+              swRow.appendChild(colorInput);
+              row.appendChild(swRow);
+              card.appendChild(row);
+              return;
+            }
 
             const valGrp = document.createElement('div');
             valGrp.className = 'ctrl-val-group';
@@ -1065,10 +1226,10 @@
       });
 
       function buildExportText() {
-        const pageNames = { popover: '① 星星球弹窗', sanctuary: '② 我的星星罐', shelf: '③ 我的回忆架' };
+        const pageNames = { home: '⓪ 首页与小烦恼', popover: '① 星星球弹窗', sanctuary: '② 我的星星罐', shelf: '③ 我的回忆架' };
         const diffObj = {};
         const lines = ['【软绵绵枕头大战 · UI 微调确认参数】'];
-        ['popover', 'sanctuary', 'shelf'].forEach((pk) => {
+        ['home', 'popover', 'sanctuary', 'shelf'].forEach((pk) => {
           const changedInPage = [];
           CONTROL_SCHEMA[pk].forEach((grp) => {
             grp.items.forEach((it) => {
@@ -1076,8 +1237,8 @@
                 diffObj[it.key] = tuneState[it.key];
                 changedInPage.push(
                   '  - ' + it.label + ' (' + it.key + '): ' +
-                  fmtVal(it.def, it.step, it.unit) + ' → ' +
-                  fmtVal(tuneState[it.key], it.step, it.unit)
+                  fmtVal(it.def, it.step, it.unit, it) + ' → ' +
+                  fmtVal(tuneState[it.key], it.step, it.unit, it)
                 );
               }
             });

@@ -285,7 +285,7 @@
       display: none;
       overflow-y: auto;
       touch-action: manipulation;
-      background: rgba(58, 42, 54, 0.16);
+      background: rgba(58, 42, 54, 0.20);
     }
 
     #popover-backdrop.open {
@@ -307,6 +307,11 @@
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    @keyframes starPopoverBloom {
+      0% { opacity: 0; transform: translateY(18px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(8px) scale(1); }
+    }
+
     .story-popover {
       position: relative;
       margin: auto;
@@ -324,6 +329,16 @@
       animation: popoverBloom 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* v24 User-Tuned Star Jar Popover Geometry & Spacing */
+    #starjar-popover {
+      width: min(332px, calc(100% - 8px));
+      transform: translateY(8px);
+    }
+
+    #starjar-popover.open {
+      animation: starPopoverBloom 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     /* Authentic Sliced Watercolor Arched Crystal Dome (scales smoothly on every phone width!) */
     .globe-dome {
       position: relative;
@@ -338,7 +353,7 @@
 
     .globe-dome.star-dome {
       aspect-ratio: 499 / 314;
-      margin: 0 auto -6.2%;
+      margin: 0 auto -7.2%;
     }
 
     .globe-dome.sunset-dome {
@@ -395,6 +410,11 @@
       gap: 6px;
     }
 
+    #starjar-popover .dome-bottom-pills {
+      bottom: 8.5%;
+      gap: 12px;
+    }
+
     .sunset-dome .dome-bottom-pills {
       bottom: 17.5%;
     }
@@ -433,6 +453,14 @@
       letter-spacing: 0.4px;
       text-shadow: 0 1px 4px rgba(64, 46, 90, 0.36);
       box-shadow: 0 3px 10px rgba(56, 40, 84, 0.16);
+    }
+
+    #starjar-popover .hero-eyebrow {
+      font-size: 10px;
+    }
+
+    #starjar-popover .globe-enter-pill {
+      font-size: 12px;
     }
 
     .easter-icons-row {
@@ -530,6 +558,11 @@
       color: #6B493D;
     }
 
+    #starjar-popover .pillow-card-content {
+      padding: 42px 32px 28px;
+      gap: 16px;
+    }
+
     .popover-title {
       display: inline-flex;
       align-items: center;
@@ -565,7 +598,7 @@
 
     .yield-strip {
       width: 100%;
-      padding: 12px 13px 11px;
+      padding: 16px 13px;
       border-radius: 15px;
       background: rgba(252, 241, 216, 0.62);
       border: 1.3px solid rgba(216, 180, 134, 0.52);
@@ -731,6 +764,15 @@
       background: rgba(148, 128, 178, 0.16);
     }
 
+    #starjar-popover .primary-story-btn {
+      min-height: 48px;
+      font-size: 13px;
+    }
+
+    #starjar-popover .soft-secondary-btn {
+      font-size: 13px;
+    }
+
     /* Full-Screen Immersive "Inside the Star Jar" Sanctuary (display:none/flex prevents iOS opacity-0 freeze!) */
     #jar-sanctuary {
       position: absolute;
@@ -881,7 +923,7 @@
       border: none;
       background: transparent;
       color: rgba(255, 249, 240, 0.90);
-      font-size: 12.2px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.35px;
       text-shadow: 0 1px 8px rgba(72, 52, 98, 0.30);
@@ -1035,9 +1077,9 @@
       position: relative;
       z-index: 4;
       margin-top: auto;
-      height: 27.5%;
+      height: 29.5%;
       min-height: 176px;
-      padding: 12px 16px 14px;
+      padding: 8px 16px 40px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1051,8 +1093,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
       width: 100%;
+    }
+
+    #sanc-unified-stat-pill {
+      background: rgba(255, 250, 240, 0.52);
     }
 
     /* Unified Sleek Semi-Transparent Compact Stat Capsule (shared by 「我的星星罐」 & 「我的回忆架」!) */
@@ -1096,8 +1142,8 @@
 
     #sanctuary-hint {
       margin: 0;
-      font-size: 11px;
-      color: rgba(114, 80, 68, 0.62);
+      font-size: 10.9px;
+      color: rgba(114, 80, 68, 0.34);
       font-weight: 700;
       text-align: center;
       letter-spacing: 0.2px;
@@ -1147,6 +1193,11 @@
 
     .cloud-story-btn:active {
       transform: scale(0.93);
+    }
+
+    #btn-sanctuary-shake {
+      width: 180px;
+      height: 79px;
     }
 
     #btn-sanctuary-shake.archive-ready {
@@ -1214,12 +1265,13 @@
       display: flex;
       justify-content: center;
       padding: 0 16px 2px;
-      margin-top: -4px;
+      margin-top: 20px;
+      margin-bottom: 36px;
       pointer-events: none;
     }
 
     #shelf-title-plaque-img {
-      width: min(236px, 64%);
+      width: min(234px, 84%);
       aspect-ratio: 900 / 378;
       height: auto;
       display: block;
@@ -1239,7 +1291,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 24px;
       padding: 4px 10px 10px;
       min-height: 0;
       overflow-y: auto;
@@ -1259,7 +1311,7 @@
     /* Each Dynamic Hand-Painted Cloud Wooden Shelf Tier (Strict 947/481 Natural Aspect Ratio -> ZERO stretching!) */
     .shelf-row-card {
       position: relative;
-      width: min(352px, 94%);
+      width: min(340px, 96%);
       aspect-ratio: 947 / 481;
       flex-shrink: 0;
       margin-bottom: 24px;
@@ -1283,13 +1335,13 @@
       position: absolute;
       left: 7%;
       right: 7%;
-      bottom: 18.5%;
+      bottom: 16%;
       z-index: 4;
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: end;
       justify-items: center;
-      gap: 8px;
+      gap: 12px;
       pointer-events: none;
     }
 
@@ -1342,19 +1394,19 @@
       position: absolute;
       left: 7%;
       right: 7%;
-      top: 79.5%;
+      top: 85%;
       z-index: 6;
       display: grid;
       grid-template-columns: 1fr 1fr;
       justify-items: center;
-      gap: 8px;
+      gap: 12px;
       pointer-events: none;
     }
 
     .jar-paper-tag {
       pointer-events: auto;
-      width: 134px;
-      min-height: 45px;
+      width: 122px;
+      min-height: 43px;
       padding: 5px 10px 6px 11px;
       background-size: 100% 100%;
       background-position: center;
@@ -1376,7 +1428,7 @@
     }
 
     .jar-tag-num {
-      font-size: 23px;
+      font-size: 28px;
       line-height: 1;
       font-weight: 900;
       color: #825638;
@@ -1394,7 +1446,7 @@
     }
 
     .jar-tag-title {
-      font-size: 11px;
+      font-size: 11.8px;
       font-weight: 800;
       color: #6B4736;
       line-height: 1.25;
@@ -1404,7 +1456,7 @@
     }
 
     .jar-tag-date {
-      font-size: 9.8px;
+      font-size: 9.4px;
       font-weight: 700;
       color: #9A745E;
       line-height: 1.2;
@@ -1412,8 +1464,8 @@
     }
 
     .jar-tag-placeholder {
-      width: 134px;
-      min-height: 45px;
+      width: 122px;
+      min-height: 43px;
       pointer-events: none;
     }
 
@@ -1448,11 +1500,11 @@
       position: relative;
       z-index: 6;
       flex-shrink: 0;
-      padding: 4px 16px 12px;
+      padding: 4px 16px 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 20px;
     }
 
     #shelf-hint {
@@ -2134,6 +2186,8 @@
       #sanctuary-bottom { min-height: 148px; padding: 8px 14px 10px; gap: 4px; }
       #sanctuary-hint { font-size: 10.2px; }
       .cloud-story-btn { width: 156px; height: 68px; padding-top: 14px; font-size: 13.6px; }
+      #btn-sanctuary-shake { width: 156px; height: 68px; }
+      #shelf-title-wrap { margin-top: 4px; margin-bottom: 8px; }
       #shelf-title-plaque-img { width: min(186px, 54%); }
       #shelf-stage { gap: 8px; padding: 0 10px 4px; }
       .shelf-row-card { width: min(312px, 90%); margin-bottom: 18px; }
@@ -4980,24 +5034,24 @@
         });
       }
 
-      // Live UI Tuner visual overrides (100% no-op defaults during normal play!)
+      // Live UI Tuner visual overrides (v24 baked user-confirmed defaults!)
       const PF_TUNE = {
         sancPlankY: null,
         sancPlankH: null,
-        sancBellyScale: 1.0,
-        sancGlassOutline: 0.58,
-        shelfShadowAlpha: 0.56
+        sancBellyScale: 1.05,
+        sancGlassOutline: 0.61,
+        shelfShadowAlpha: 0.53
       };
 
       // Oversized Plump Spherical Glass Belly sitting firmly on the Full-Width Cream-Honey Wood Plank!
       function getSanctuaryInteriorGeom(w, h) {
         const isLandscape = w > h;
         const cx = w * 0.5;
-        const plankFrac = (PF_TUNE.sancPlankY !== null) ? (PF_TUNE.sancPlankY / 100) : (isLandscape ? 0.675 : 0.668);
+        const plankFrac = (PF_TUNE.sancPlankY !== null) ? (PF_TUNE.sancPlankY / 100) : (isLandscape ? 0.635 : 0.616);
         const plankTopY = h * plankFrac;
         const plankH = (PF_TUNE.sancPlankH !== null)
           ? PF_TUNE.sancPlankH
-          : (isLandscape ? Math.max(30, h * 0.082) : Math.max(38, Math.min(52, h * 0.062)));
+          : (isLandscape ? Math.max(32, h * 0.088) : (h <= 700 ? 44 : 56));
         const bellyBottomY = plankTopY + Math.round(plankH * 0.44);
         const baseBellyR = isLandscape
           ? Math.min(w * 0.30, (bellyBottomY + 4) * 0.51)
@@ -8955,50 +9009,50 @@
           const prevBelly = PF_TUNE.sancBellyScale;
           const prevShadow = PF_TUNE.shelfShadowAlpha;
           const N = (k, lo, hi, fb) => pfSafeNum(cfg[k], lo, hi, fb);
-          PF_TUNE.sancPlankY = N('sancPlankY', 52, 78, 66.8);
-          PF_TUNE.sancPlankH = N('sancPlankH', 24, 72, 46);
-          PF_TUNE.sancBellyScale = N('sancBellyScale', 0.78, 1.18, 1.0);
-          PF_TUNE.sancGlassOutline = N('sancGlassOutline', 0.1, 0.95, 0.58);
-          PF_TUNE.shelfShadowAlpha = N('shelfShadowAlpha', 0.1, 0.95, 0.56);
+          PF_TUNE.sancPlankY = N('sancPlankY', 50, 78, 61.6);
+          PF_TUNE.sancPlankH = N('sancPlankH', 24, 78, 56);
+          PF_TUNE.sancBellyScale = N('sancBellyScale', 0.78, 1.22, 1.05);
+          PF_TUNE.sancGlassOutline = N('sancGlassOutline', 0.1, 0.95, 0.61);
+          PF_TUNE.shelfShadowAlpha = N('shelfShadowAlpha', 0.1, 0.95, 0.53);
 
           const rules = [
-            '#popover-backdrop { background: rgba(58, 42, 54, ' + N('backdropOpacity', 0, 0.75, 0.16) + ') !important; }',
-            '#starjar-popover { width: min(' + N('popoverWidth', 260, 380, 334) + 'px, calc(100% - 8px)) !important; transform: translateY(' + N('popoverOffsetY', -90, 90, 0) + 'px) !important; }',
-            '#starjar-popover .globe-dome.star-dome { margin-bottom: ' + N('domeOverlapPct', -18, 6, -6.2) + '% !important; }',
-            '#starjar-popover .dome-bottom-pills { bottom: ' + N('domePillsBottomPct', 2, 36, 11.5) + '% !important; gap: ' + N('domePillsGap', 0, 20, 6) + 'px !important; }',
-            '#starjar-popover .hero-eyebrow { font-size: ' + N('eyebrowFont', 9, 15, 11.2) + 'px !important; }',
-            '#starjar-popover .globe-enter-pill { font-size: ' + N('domeEnterFont', 9, 16, 11.8) + 'px !important; }',
-            '#starjar-popover .pillow-card-content { padding: ' + N('cardPadTop', 10, 44, 28) + 'px ' + N('cardPadX', 10, 38, 25) + 'px ' + N('cardPadBot', 10, 44, 26) + 'px !important; gap: ' + N('cardGap', 4, 26, 12) + 'px !important; }',
-            '#starjar-popover .yield-strip { padding: ' + N('yieldPadY', 6, 22, 12) + 'px ' + N('yieldPadX', 8, 24, 13) + 'px !important; }',
-            '#starjar-popover .primary-story-btn { min-height: ' + N('primaryBtnH', 40, 74, 58) + 'px !important; font-size: ' + N('primaryBtnFont', 11, 18, 14.5) + 'px !important; }',
-            '#starjar-popover .soft-secondary-btn { min-height: ' + N('secBtnH', 28, 56, 42) + 'px !important; font-size: ' + N('secBtnFont', 10, 17, 13.4) + 'px !important; opacity: ' + N('secBtnOpacity', 0.35, 1, 1) + ' !important; }',
+            '#popover-backdrop { background: rgba(58, 42, 54, ' + N('backdropOpacity', 0, 0.75, 0.20) + ') !important; }',
+            '#starjar-popover { width: min(' + N('popoverWidth', 260, 380, 332) + 'px, calc(100% - 8px)) !important; transform: translateY(' + N('popoverOffsetY', -90, 90, 8) + 'px) !important; }',
+            '#starjar-popover .globe-dome.star-dome { margin-bottom: ' + N('domeOverlapPct', -18, 6, -7.2) + '% !important; }',
+            '#starjar-popover .dome-bottom-pills { bottom: ' + N('domePillsBottomPct', 2, 36, 8.5) + '% !important; gap: ' + N('domePillsGap', 0, 24, 12) + 'px !important; }',
+            '#starjar-popover .hero-eyebrow { font-size: ' + N('eyebrowFont', 8.5, 15, 10.0) + 'px !important; }',
+            '#starjar-popover .globe-enter-pill { font-size: ' + N('domeEnterFont', 9, 16, 12.0) + 'px !important; }',
+            '#starjar-popover .pillow-card-content { padding: ' + N('cardPadTop', 10, 60, 42) + 'px ' + N('cardPadX', 10, 44, 32) + 'px ' + N('cardPadBot', 10, 52, 28) + 'px !important; gap: ' + N('cardGap', 4, 28, 16) + 'px !important; }',
+            '#starjar-popover .yield-strip { padding: ' + N('yieldPadY', 6, 26, 16) + 'px ' + N('yieldPadX', 8, 24, 13) + 'px !important; }',
+            '#starjar-popover .primary-story-btn { min-height: ' + N('primaryBtnH', 36, 74, 48) + 'px !important; font-size: ' + N('primaryBtnFont', 10.5, 18, 13.0) + 'px !important; }',
+            '#starjar-popover .soft-secondary-btn { min-height: ' + N('secBtnH', 28, 56, 42) + 'px !important; font-size: ' + N('secBtnFont', 10, 17, 13.0) + 'px !important; opacity: ' + N('secBtnOpacity', 0.35, 1, 1) + ' !important; }',
 
             '#sanctuary-hud { padding: ' + N('sancHudTop', 4, 38, 14) + 'px ' + N('sancHudPadX', 6, 30, 14) + 'px 2px !important; }',
             '#btn-open-memory-shelf, #btn-sanctuary-back { height: ' + N('sancEntryH', 28, 48, 38) + 'px !important; }',
             '#btn-open-memory-shelf { font-size: ' + N('sancEntryFont', 10, 15, 12.6) + 'px !important; }',
             '#sanctuary-hero-header { margin-top: ' + N('sancHeroTop', -12, 54, 10) + 'px !important; gap: ' + N('sancHeroGap', 0, 18, 4) + 'px !important; }',
             '#sanctuary-header-title { font-size: ' + N('sancTitleFont', 15, 28, 21) + 'px !important; }',
-            '#sanctuary-top-whisper { font-size: ' + N('sancWhisperFont', 9.5, 16, 12.2) + 'px !important; }',
-            '#sanctuary-bottom { height: ' + N('sancBottomH', 18, 38, 27.5) + '% !important; padding-top: ' + N('sancPillTopPad', 0, 42, 12) + 'px !important; padding-bottom: ' + N('sancBottomPad', 4, 42, 14) + 'px !important; }',
-            '#sanctuary-bottom .sanc-bottom-top { gap: ' + N('sancHintGap', 2, 26, 8) + 'px !important; }',
-            '#sanc-unified-stat-pill { background: rgba(255, 250, 240, ' + N('sancPillBgAlpha', 0.2, 0.96, 0.62) + ') !important; transform: scale(' + N('sancPillScale', 0.78, 1.28, 1.0) + ') !important; }',
-            '#sanctuary-hint { font-size: ' + N('sancHintFont', 9, 14.5, 11) + 'px !important; color: rgba(114, 80, 68, ' + N('sancHintOpacity', 0.25, 1, 0.62) + ') !important; }',
-            '#btn-sanctuary-shake { width: ' + N('sancCloudW', 130, 236, 186) + 'px !important; height: ' + Math.round(N('sancCloudW', 130, 236, 186) * 0.44) + 'px !important; }',
+            '#sanctuary-top-whisper { font-size: ' + N('sancWhisperFont', 9, 16, 11.0) + 'px !important; }',
+            '#sanctuary-bottom { height: ' + N('sancBottomH', 18, 42, 29.5) + '% !important; padding-top: ' + N('sancPillTopPad', 0, 42, 8) + 'px !important; padding-bottom: ' + N('sancBottomPad', 4, 60, 40) + 'px !important; }',
+            '#sanctuary-bottom .sanc-bottom-top { gap: ' + N('sancHintGap', 2, 28, 12) + 'px !important; }',
+            '#sanc-unified-stat-pill { background: rgba(255, 250, 240, ' + N('sancPillBgAlpha', 0.2, 0.96, 0.52) + ') !important; transform: scale(' + N('sancPillScale', 0.78, 1.28, 1.0) + ') !important; }',
+            '#sanctuary-hint { font-size: ' + N('sancHintFont', 9, 14.5, 10.9) + 'px !important; color: rgba(114, 80, 68, ' + N('sancHintOpacity', 0.15, 1, 0.34) + ') !important; }',
+            '#btn-sanctuary-shake { width: ' + N('sancCloudW', 130, 236, 180) + 'px !important; height: ' + Math.round(N('sancCloudW', 130, 236, 180) * 0.44) + 'px !important; }',
 
             '#shelf-hud { padding: ' + N('shelfHudTop', 4, 34, 12) + 'px ' + N('shelfHudPadX', 6, 30, 14) + 'px 0 !important; }',
-            '#shelf-title-wrap { margin-top: ' + N('shelfPlaqueOffsetY', -26, 30, -4) + 'px !important; margin-bottom: ' + N('shelfPlaqueGap', -20, 36, 0) + 'px !important; }',
-            '#shelf-title-plaque-img { width: min(' + N('shelfPlaqueW', 150, 310, 236) + 'px, 84%) !important; }',
-            '#shelf-stage { gap: ' + N('shelfRowGap', -8, 56, 14) + 'px !important; }',
-            '.shelf-row-card { width: min(' + N('shelfRowW', 260, 386, 352) + 'px, 96%) !important; margin-bottom: ' + N('shelfRowMarginBot', 6, 46, 24) + 'px !important; }',
-            '.shelf-row-jars { bottom: ' + N('shelfJarBottomPct', 8, 34, 18.5) + '% !important; gap: ' + N('shelfJarColGap', 0, 38, 8) + 'px !important; }',
+            '#shelf-title-wrap { margin-top: ' + N('shelfPlaqueOffsetY', -26, 48, 20) + 'px !important; margin-bottom: ' + N('shelfPlaqueGap', -20, 56, 36) + 'px !important; }',
+            '#shelf-title-plaque-img { width: min(' + N('shelfPlaqueW', 150, 310, 234) + 'px, 84%) !important; }',
+            '#shelf-stage { gap: ' + N('shelfRowGap', -8, 56, 24) + 'px !important; }',
+            '.shelf-row-card { width: min(' + N('shelfRowW', 260, 386, 340) + 'px, 96%) !important; margin-bottom: ' + N('shelfRowMarginBot', 6, 46, 24) + 'px !important; }',
+            '.shelf-row-jars { bottom: ' + N('shelfJarBottomPct', 8, 34, 16.0) + '% !important; gap: ' + N('shelfJarColGap', 0, 38, 12) + 'px !important; }',
             '.shelf-jar-slot, .shelf-slot-empty-space { width: ' + N('shelfJarW', 80, 152, 118) + 'px !important; }',
-            '.shelf-row-stickers { top: ' + N('shelfTagTopPct', 66, 98, 79.5) + '% !important; gap: ' + N('shelfJarColGap', 0, 38, 8) + 'px !important; }',
-            '.jar-paper-tag, .jar-tag-placeholder { width: ' + N('shelfTagW', 100, 162, 134) + 'px !important; min-height: ' + N('shelfTagH', 32, 62, 45) + 'px !important; }',
-            '.jar-tag-num { font-size: ' + N('shelfTagNumFont', 15, 32, 23) + 'px !important; }',
-            '.jar-tag-title { font-size: ' + N('shelfTagTitleFont', 9, 14.5, 11) + 'px !important; }',
-            '.jar-tag-date { font-size: ' + N('shelfTagDateFont', 8, 13.5, 9.8) + 'px !important; }',
-            '#shelf-bottom { padding-bottom: ' + N('shelfBottomPad', 4, 38, 12) + 'px !important; gap: ' + N('shelfBottomGap', 2, 22, 6) + 'px !important; }',
-            '#shelf-hint { color: rgba(110, 78, 68, ' + N('shelfHintOpacity', 0.25, 1, 0.58) + ') !important; }',
+            '.shelf-row-stickers { top: ' + N('shelfTagTopPct', 66, 98, 85.0) + '% !important; gap: ' + N('shelfJarColGap', 0, 38, 12) + 'px !important; }',
+            '.jar-paper-tag, .jar-tag-placeholder { width: ' + N('shelfTagW', 100, 162, 122) + 'px !important; min-height: ' + N('shelfTagH', 32, 62, 43) + 'px !important; }',
+            '.jar-tag-num { font-size: ' + N('shelfTagNumFont', 15, 34, 28.0) + 'px !important; }',
+            '.jar-tag-title { font-size: ' + N('shelfTagTitleFont', 9, 14.5, 11.8) + 'px !important; }',
+            '.jar-tag-date { font-size: ' + N('shelfTagDateFont', 8, 13.5, 9.4) + 'px !important; }',
+            '#shelf-bottom { padding-bottom: ' + N('shelfBottomPad', 4, 56, 36) + 'px !important; gap: ' + N('shelfBottomGap', 2, 36, 20) + 'px !important; }',
+            '#shelf-hint { color: rgba(110, 78, 68, ' + N('shelfHintOpacity', 0.2, 1, 0.58) + ') !important; }',
             '#btn-shelf-to-jar { width: ' + N('shelfCloudW', 130, 236, 186) + 'px !important; height: ' + Math.round(N('shelfCloudW', 130, 236, 186) * 0.44) + 'px !important; }'
           ];
           pfTunerStyleEl.textContent = rules.join('\n');

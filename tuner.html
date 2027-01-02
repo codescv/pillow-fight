@@ -602,40 +602,40 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = 'pf_ui_tuner_v1';
+      const STORAGE_KEY = 'pf_ui_tuner_v2';
 
       const CONTROL_SCHEMA = {
         popover: [
           {
             group: '弹窗整体位置与蒙层',
             items: [
-              { key: 'popoverOffsetY', label: '弹窗整体上下偏移', min: -80, max: 80, step: 1, def: 0, unit: 'px' },
-              { key: 'popoverWidth', label: '弹窗整体宽度', min: 276, max: 372, step: 2, def: 334, unit: 'px' },
-              { key: 'backdropOpacity', label: '背景遮罩暗度', min: 0.0, max: 0.65, step: 0.02, def: 0.16, unit: '' }
+              { key: 'popoverOffsetY', label: '弹窗整体上下偏移', min: -80, max: 80, step: 1, def: 8, unit: 'px' },
+              { key: 'popoverWidth', label: '弹窗整体宽度', min: 276, max: 372, step: 2, def: 332, unit: 'px' },
+              { key: 'backdropOpacity', label: '背景遮罩暗度', min: 0.0, max: 0.65, step: 0.02, def: 0.20, unit: '' }
             ]
           },
           {
             group: '上半部水晶球与球内胶囊',
             items: [
-              { key: 'domeOverlapPct', label: '球体与下卡重叠度', min: -16, max: 4, step: 0.4, def: -6.2, unit: '%' },
-              { key: 'domePillsBottomPct', label: '球内胶囊距球底高度', min: 4, max: 32, step: 0.5, def: 11.5, unit: '%' },
-              { key: 'domePillsGap', label: '球内两颗胶囊间距', min: 0, max: 18, step: 1, def: 6, unit: 'px' },
-              { key: 'eyebrowFont', label: '「已封存 N 颗星」字号', min: 9.5, max: 14.5, step: 0.2, def: 11.2, unit: 'px' },
-              { key: 'domeEnterFont', label: '「进入我的星星罐」字号', min: 10, max: 15, step: 0.2, def: 11.8, unit: 'px' }
+              { key: 'domeOverlapPct', label: '球体与下卡重叠度', min: -16, max: 4, step: 0.4, def: -7.2, unit: '%' },
+              { key: 'domePillsBottomPct', label: '球内胶囊距球底高度', min: 4, max: 32, step: 0.5, def: 8.5, unit: '%' },
+              { key: 'domePillsGap', label: '球内两颗胶囊间距', min: 0, max: 22, step: 1, def: 12, unit: 'px' },
+              { key: 'eyebrowFont', label: '「已封存 N 颗星」字号', min: 8.5, max: 14.5, step: 0.2, def: 10.0, unit: 'px' },
+              { key: 'domeEnterFont', label: '「进入我的星星罐」字号', min: 10, max: 15, step: 0.2, def: 12.0, unit: 'px' }
             ]
           },
           {
             group: '下半部枕头卡片与按钮',
             items: [
-              { key: 'cardPadTop', label: '卡片顶部内边距', min: 12, max: 42, step: 1, def: 28, unit: 'px' },
-              { key: 'cardPadBot', label: '卡片底部内边距', min: 12, max: 42, step: 1, def: 26, unit: 'px' },
-              { key: 'cardPadX', label: '卡片左右内边距', min: 12, max: 36, step: 1, def: 25, unit: 'px' },
-              { key: 'cardGap', label: '卡片内各模块间距', min: 4, max: 24, step: 1, def: 12, unit: 'px' },
-              { key: 'yieldPadY', label: '进度条盒上下内边距', min: 6, max: 20, step: 1, def: 12, unit: 'px' },
-              { key: 'primaryBtnH', label: '主按钮「整理床铺」高度', min: 44, max: 72, step: 1, def: 58, unit: 'px' },
-              { key: 'primaryBtnFont', label: '主按钮字号', min: 12, max: 17.5, step: 0.5, def: 14.5, unit: 'px' },
+              { key: 'cardPadTop', label: '卡片顶部内边距', min: 12, max: 56, step: 1, def: 42, unit: 'px' },
+              { key: 'cardPadBot', label: '卡片底部内边距', min: 12, max: 48, step: 1, def: 28, unit: 'px' },
+              { key: 'cardPadX', label: '卡片左右内边距', min: 12, max: 42, step: 1, def: 32, unit: 'px' },
+              { key: 'cardGap', label: '卡片内各模块间距', min: 4, max: 26, step: 1, def: 16, unit: 'px' },
+              { key: 'yieldPadY', label: '进度条盒上下内边距', min: 6, max: 24, step: 1, def: 16, unit: 'px' },
+              { key: 'primaryBtnH', label: '主按钮「整理床铺」高度', min: 38, max: 72, step: 1, def: 48, unit: 'px' },
+              { key: 'primaryBtnFont', label: '主按钮字号', min: 11, max: 17.5, step: 0.5, def: 13.0, unit: 'px' },
               { key: 'secBtnH', label: '「先不整理」点击高度', min: 28, max: 54, step: 1, def: 42, unit: 'px' },
-              { key: 'secBtnFont', label: '「先不整理」字号', min: 11, max: 16, step: 0.2, def: 13.4, unit: 'px' },
+              { key: 'secBtnFont', label: '「先不整理」字号', min: 10.5, max: 16, step: 0.2, def: 13.0, unit: 'px' },
               { key: 'secBtnOpacity', label: '「先不整理」弱化透明度', min: 0.4, max: 1.0, step: 0.05, def: 1.0, unit: '' }
             ]
           }
@@ -650,31 +650,31 @@
               { key: 'sancEntryFont', label: '右上「回忆架」字号', min: 10.5, max: 14.5, step: 0.2, def: 12.6, unit: 'px' },
               { key: 'sancHeroTop', label: '标题区距顶栏距离', min: -10, max: 50, step: 1, def: 10, unit: 'px' },
               { key: 'sancTitleFont', label: '「我的星星罐」字号', min: 16, max: 27, step: 0.5, def: 21, unit: 'px' },
-              { key: 'sancWhisperFont', label: '诗句副标题字号', min: 10, max: 15.5, step: 0.2, def: 12.2, unit: 'px' },
+              { key: 'sancWhisperFont', label: '诗句副标题字号', min: 9.5, max: 15.5, step: 0.2, def: 11.0, unit: 'px' },
               { key: 'sancHeroGap', label: '标题与诗句间距', min: 0, max: 16, step: 1, def: 4, unit: 'px' }
             ]
           },
           {
             group: '大圆玻璃罐与托底木板',
             items: [
-              { key: 'sancPlankY', label: '木板位置（屏幕高度%）', min: 56, max: 76, step: 0.4, def: 66.8, unit: '%' },
-              { key: 'sancPlankH', label: '全宽木板厚度', min: 28, max: 66, step: 1, def: 46, unit: 'px' },
-              { key: 'sancBellyScale', label: '圆肚玻璃饱满度', min: 0.82, max: 1.15, step: 0.01, def: 1.0, unit: 'x' },
-              { key: 'sancGlassOutline', label: '玻璃外描边浓度', min: 0.15, max: 0.9, step: 0.02, def: 0.58, unit: '' }
+              { key: 'sancPlankY', label: '木板位置（屏幕高度%）', min: 52, max: 76, step: 0.4, def: 61.6, unit: '%' },
+              { key: 'sancPlankH', label: '全宽木板厚度', min: 28, max: 74, step: 1, def: 56, unit: 'px' },
+              { key: 'sancBellyScale', label: '圆肚玻璃饱满度', min: 0.82, max: 1.18, step: 0.01, def: 1.05, unit: 'x' },
+              { key: 'sancGlassOutline', label: '玻璃外描边浓度', min: 0.15, max: 0.9, step: 0.01, def: 0.61, unit: '' }
             ]
           },
           {
             group: '底部统计与「摇晃许愿」云朵',
             items: [
-              { key: 'sancBottomH', label: '底部区整体高度占比', min: 20, max: 36, step: 0.5, def: 27.5, unit: '%' },
-              { key: 'sancPillTopPad', label: '统计胶囊距木板间距', min: 2, max: 38, step: 1, def: 12, unit: 'px' },
+              { key: 'sancBottomH', label: '底部区整体高度占比', min: 20, max: 40, step: 0.5, def: 29.5, unit: '%' },
+              { key: 'sancPillTopPad', label: '统计胶囊距木板间距', min: 2, max: 38, step: 1, def: 8, unit: 'px' },
               { key: 'sancPillScale', label: '统计胶囊缩放大小', min: 0.8, max: 1.25, step: 0.02, def: 1.0, unit: 'x' },
-              { key: 'sancPillBgAlpha', label: '统计胶囊底色透明度', min: 0.25, max: 0.95, step: 0.03, def: 0.62, unit: '' },
-              { key: 'sancHintGap', label: '提示语与胶囊间距', min: 2, max: 24, step: 1, def: 8, unit: 'px' },
-              { key: 'sancHintFont', label: '底部提示语字号', min: 9.5, max: 14, step: 0.2, def: 11, unit: 'px' },
-              { key: 'sancHintOpacity', label: '底部提示语透明度', min: 0.3, max: 1.0, step: 0.04, def: 0.62, unit: '' },
-              { key: 'sancCloudW', label: '「摇晃许愿」云朵大小', min: 136, max: 230, step: 2, def: 186, unit: 'px' },
-              { key: 'sancBottomPad', label: '云朵按钮距底边距离', min: 4, max: 40, step: 1, def: 14, unit: 'px' }
+              { key: 'sancPillBgAlpha', label: '统计胶囊底色透明度', min: 0.25, max: 0.95, step: 0.02, def: 0.52, unit: '' },
+              { key: 'sancHintGap', label: '提示语与胶囊间距', min: 2, max: 26, step: 1, def: 12, unit: 'px' },
+              { key: 'sancHintFont', label: '底部提示语字号', min: 9.5, max: 14, step: 0.1, def: 10.9, unit: 'px' },
+              { key: 'sancHintOpacity', label: '底部提示语透明度', min: 0.18, max: 1.0, step: 0.02, def: 0.34, unit: '' },
+              { key: 'sancCloudW', label: '「摇晃许愿」云朵大小', min: 136, max: 230, step: 2, def: 180, unit: 'px' },
+              { key: 'sancBottomPad', label: '云朵按钮距底边距离', min: 4, max: 56, step: 1, def: 40, unit: 'px' }
             ]
           }
         ],
@@ -684,39 +684,39 @@
             items: [
               { key: 'shelfHudTop', label: '「← 返回」距屏幕顶', min: 4, max: 32, step: 1, def: 12, unit: 'px' },
               { key: 'shelfHudPadX', label: '「← 返回」距左边距', min: 6, max: 28, step: 1, def: 14, unit: 'px' },
-              { key: 'shelfPlaqueW', label: '顶部标题木牌宽度', min: 160, max: 300, step: 2, def: 236, unit: 'px' },
-              { key: 'shelfPlaqueOffsetY', label: '顶部木牌上下偏移', min: -24, max: 28, step: 1, def: -4, unit: 'px' },
-              { key: 'shelfPlaqueGap', label: '标题木牌与第 1 排间距', min: -20, max: 36, step: 1, def: 0, unit: 'px' }
+              { key: 'shelfPlaqueW', label: '顶部标题木牌宽度', min: 160, max: 300, step: 2, def: 234, unit: 'px' },
+              { key: 'shelfPlaqueOffsetY', label: '顶部木牌上下偏移', min: -24, max: 44, step: 1, def: 20, unit: 'px' },
+              { key: 'shelfPlaqueGap', label: '标题木牌与第 1 排间距', min: -20, max: 52, step: 1, def: 36, unit: 'px' }
             ]
           },
           {
             group: '云朵木搁板与玻璃瓶排布',
             items: [
-              { key: 'shelfRowW', label: '每层木搁板宽度', min: 280, max: 382, step: 2, def: 352, unit: 'px' },
-              { key: 'shelfRowGap', label: '两层木架之间间距', min: -6, max: 52, step: 1, def: 14, unit: 'px' },
+              { key: 'shelfRowW', label: '每层木搁板宽度', min: 280, max: 382, step: 2, def: 340, unit: 'px' },
+              { key: 'shelfRowGap', label: '两层木架之间间距', min: -6, max: 52, step: 1, def: 24, unit: 'px' },
               { key: 'shelfRowMarginBot', label: '每排贴纸下方留白', min: 8, max: 44, step: 1, def: 24, unit: 'px' },
               { key: 'shelfJarW', label: '瓶子整体大小（宽）', min: 84, max: 148, step: 1, def: 118, unit: 'px' },
-              { key: 'shelfJarBottomPct', label: '瓶子落位高低（距架底%）', min: 10, max: 32, step: 0.5, def: 18.5, unit: '%' },
-              { key: 'shelfJarColGap', label: '左右两只瓶子间距', min: 0, max: 36, step: 1, def: 8, unit: 'px' },
-              { key: 'shelfShadowAlpha', label: '瓶底暖褐投影深浅', min: 0.15, max: 0.9, step: 0.03, def: 0.56, unit: '' }
+              { key: 'shelfJarBottomPct', label: '瓶子落位高低（距架底%）', min: 10, max: 32, step: 0.5, def: 16.0, unit: '%' },
+              { key: 'shelfJarColGap', label: '左右两只瓶子间距', min: 0, max: 36, step: 1, def: 12, unit: 'px' },
+              { key: 'shelfShadowAlpha', label: '瓶底暖褐投影深浅', min: 0.15, max: 0.9, step: 0.01, def: 0.53, unit: '' }
             ]
           },
           {
             group: '木架正面编号纸条贴纸',
             items: [
-              { key: 'shelfTagW', label: '纸条贴纸宽度', min: 104, max: 160, step: 1, def: 134, unit: 'px' },
-              { key: 'shelfTagH', label: '纸条贴纸高度', min: 34, max: 60, step: 1, def: 45, unit: 'px' },
-              { key: 'shelfTagTopPct', label: '贴纸上下位置（距架顶%）', min: 68, max: 96, step: 0.5, def: 79.5, unit: '%' },
-              { key: 'shelfTagNumFont', label: '左侧大编号字号', min: 16, max: 30, step: 0.5, def: 23, unit: 'px' },
-              { key: 'shelfTagTitleFont', label: '瓶子名字字号', min: 9, max: 14, step: 0.2, def: 11, unit: 'px' },
-              { key: 'shelfTagDateFont', label: '日期/进度字号', min: 8, max: 13, step: 0.2, def: 9.8, unit: 'px' }
+              { key: 'shelfTagW', label: '纸条贴纸宽度', min: 104, max: 160, step: 1, def: 122, unit: 'px' },
+              { key: 'shelfTagH', label: '纸条贴纸高度', min: 34, max: 60, step: 1, def: 43, unit: 'px' },
+              { key: 'shelfTagTopPct', label: '贴纸上下位置（距架顶%）', min: 68, max: 96, step: 0.5, def: 85.0, unit: '%' },
+              { key: 'shelfTagNumFont', label: '左侧大编号字号', min: 16, max: 34, step: 0.5, def: 28.0, unit: 'px' },
+              { key: 'shelfTagTitleFont', label: '瓶子名字字号', min: 9, max: 14, step: 0.2, def: 11.8, unit: 'px' },
+              { key: 'shelfTagDateFont', label: '日期/进度字号', min: 8, max: 13, step: 0.2, def: 9.4, unit: 'px' }
             ]
           },
           {
             group: '底部统计与「回到星星罐」',
             items: [
-              { key: 'shelfBottomPad', label: '底部区距屏幕底边', min: 4, max: 36, step: 1, def: 12, unit: 'px' },
-              { key: 'shelfBottomGap', label: '底部三元素垂直间距', min: 2, max: 20, step: 1, def: 6, unit: 'px' },
+              { key: 'shelfBottomPad', label: '底部区距屏幕底边', min: 4, max: 52, step: 1, def: 36, unit: 'px' },
+              { key: 'shelfBottomGap', label: '底部三元素垂直间距', min: 2, max: 34, step: 1, def: 20, unit: 'px' },
               { key: 'shelfHintOpacity', label: '「轻触罐子重温」透明度', min: 0.25, max: 1.0, step: 0.04, def: 0.58, unit: '' },
               { key: 'shelfCloudW', label: '「回到星星罐」云朵大小', min: 136, max: 230, step: 2, def: 186, unit: 'px' }
             ]

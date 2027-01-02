@@ -638,11 +638,11 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = 'pf_ui_tuner_v3';
+      const STORAGE_KEY = 'pf_ui_tuner_v4';
 
       const COLOR_SWATCHES = [
-        { hex: '#9E8072', name: '浅暖褐（默认）' },
-        { hex: '#B59886', name: '浅奶咖' },
+        { hex: '#B59886', name: '浅奶咖（默认）' },
+        { hex: '#9E8072', name: '浅暖褐' },
         { hex: '#B59297', name: '藕粉灰' },
         { hex: '#9F9088', name: '柔灰棕' },
         { hex: '#C2A894', name: '极淡米棕' },
@@ -654,22 +654,22 @@
           {
             group: '全局手绘边框颜色与粗细（同步首页/子页）',
             items: [
-              { key: 'sketchBorderHex', type: 'color', label: '手绘边框颜色', def: '#9E8072' },
-              { key: 'sketchBorderAlpha', label: '边框颜色深浅（透明度）', min: 0.14, max: 1.0, step: 0.02, def: 0.48, unit: '' },
-              { key: 'sketchStrokeW', label: '边框线条粗细', min: 0.8, max: 2.8, step: 0.05, def: 1.5, unit: 'px' },
-              { key: 'sketchFillAlpha', label: '胶囊奶白底透明度', min: 0.30, max: 1.0, step: 0.02, def: 0.94, unit: '' }
+              { key: 'sketchBorderHex', type: 'color', label: '手绘边框颜色', def: '#B59886' },
+              { key: 'sketchBorderAlpha', label: '边框颜色深浅（透明度）', min: 0.14, max: 1.0, step: 0.02, def: 0.60, unit: '' },
+              { key: 'sketchStrokeW', label: '边框线条粗细', min: 0.8, max: 2.8, step: 0.05, def: 1.8, unit: 'px' },
+              { key: 'sketchFillAlpha', label: '胶囊奶白底透明度', min: 0.30, max: 1.0, step: 0.02, def: 0.90, unit: '' }
             ]
           },
           {
             group: '首页顶部 Tab 栏与右侧三图标',
             items: [
-              { key: 'homeHudTop', label: '顶栏距屏幕顶部', min: 0, max: 28, step: 1, def: 8, unit: 'px' },
-              { key: 'homeHudPadX', label: '顶栏左右边距', min: 6, max: 28, step: 1, def: 14, unit: 'px' },
+              { key: 'homeHudTop', label: '顶栏距屏幕顶部', min: 0, max: 28, step: 1, def: 16, unit: 'px' },
+              { key: 'homeHudPadX', label: '顶栏左右边距', min: 6, max: 28, step: 1, def: 16, unit: 'px' },
               { key: 'homeMeterH', label: '左侧状态胶囊高度', min: 28, max: 44, step: 1, def: 36, unit: 'px' },
-              { key: 'homeMeterPadX', label: '左侧胶囊左右内边距', min: 6, max: 22, step: 1, def: 13, unit: 'px' },
-              { key: 'homeMeterFont', label: '左侧胶囊文字大小', min: 9.5, max: 14.5, step: 0.2, def: 11.8, unit: 'px' },
-              { key: 'homeTrackW', label: '放松进度条宽度', min: 28, max: 72, step: 2, def: 44, unit: 'px' },
-              { key: 'homeIconSize', label: '右侧三图标大小', min: 20, max: 36, step: 1, def: 28, unit: 'px' },
+              { key: 'homeMeterPadX', label: '左侧胶囊左右内边距', min: 6, max: 22, step: 1, def: 16, unit: 'px' },
+              { key: 'homeMeterFont', label: '左侧胶囊文字大小', min: 9.5, max: 14.5, step: 0.2, def: 12.0, unit: 'px' },
+              { key: 'homeTrackW', label: '放松进度条宽度', min: 28, max: 72, step: 2, def: 36, unit: 'px' },
+              { key: 'homeIconSize', label: '右侧三图标大小', min: 20, max: 36, step: 1, def: 26, unit: 'px' },
               { key: 'homeIconGap', label: '右侧三图标间距', min: 2, max: 22, step: 1, def: 10, unit: 'px' },
               { key: 'homeBadgeSize', label: '星星瓶角标大小', min: 12, max: 22, step: 1, def: 16, unit: 'px' }
             ]
@@ -677,23 +677,23 @@
           {
             group: '「放个小烦恼」入口按钮',
             items: [
-              { key: 'worryTop', label: '按钮距屏幕顶部', min: 44, max: 114, step: 1, def: 64, unit: 'px' },
-              { key: 'worryBtnH', label: '按钮高度', min: 26, max: 44, step: 1, def: 34, unit: 'px' },
-              { key: 'worryBtnPadX', label: '按钮左右宽展（内边距）', min: 8, max: 30, step: 1, def: 15, unit: 'px' },
-              { key: 'worryBtnFont', label: '按钮文字大小', min: 10, max: 15, step: 0.2, def: 12.0, unit: 'px' },
-              { key: 'worryBtnIcon', label: '按钮云朵图标大小', min: 12, max: 24, step: 1, def: 17, unit: 'px' }
+              { key: 'worryTop', label: '按钮距屏幕顶部', min: 44, max: 140, step: 1, def: 114, unit: 'px' },
+              { key: 'worryBtnH', label: '按钮高度', min: 26, max: 46, step: 1, def: 40, unit: 'px' },
+              { key: 'worryBtnPadX', label: '按钮左右宽展（内边距）', min: 8, max: 30, step: 1, def: 16, unit: 'px' },
+              { key: 'worryBtnFont', label: '按钮文字大小', min: 10, max: 15.6, step: 0.2, def: 14.0, unit: 'px' },
+              { key: 'worryBtnIcon', label: '按钮云朵图标大小', min: 12, max: 24, step: 1, def: 18, unit: 'px' }
             ]
           },
           {
             group: '展开后的「小烦恼面板」卡片',
             items: [
               { key: 'worryPanelW', label: '面板整体宽度', min: 236, max: 348, step: 2, def: 300, unit: 'px' },
-              { key: 'worryPanelGap', label: '面板与上方按钮间距', min: 2, max: 22, step: 1, def: 8, unit: 'px' },
-              { key: 'worryPanelPad', label: '面板内边距', min: 6, max: 22, step: 1, def: 12, unit: 'px' },
-              { key: 'worryChipH', label: '预设小标签高度', min: 24, max: 40, step: 1, def: 31, unit: 'px' },
+              { key: 'worryPanelGap', label: '面板与上方按钮间距', min: 2, max: 24, step: 1, def: 12, unit: 'px' },
+              { key: 'worryPanelPad', label: '面板内边距', min: 6, max: 24, step: 1, def: 18, unit: 'px' },
+              { key: 'worryChipH', label: '预设小标签高度', min: 24, max: 42, step: 1, def: 36, unit: 'px' },
               { key: 'worryChipFont', label: '预设小标签字号', min: 9.5, max: 14, step: 0.2, def: 11.2, unit: 'px' },
-              { key: 'worryChipBorderAlpha', label: '预设小标签边框深浅', min: 0.14, max: 1.0, step: 0.02, def: 0.52, unit: '' },
-              { key: 'worryInputH', label: '输入框与「丢上床」高度', min: 24, max: 42, step: 1, def: 31, unit: 'px' }
+              { key: 'worryChipBorderAlpha', label: '预设小标签边框深浅', min: 0.14, max: 1.0, step: 0.02, def: 0.54, unit: '' },
+              { key: 'worryInputH', label: '输入框与「丢上床」高度', min: 24, max: 42, step: 1, def: 36, unit: 'px' }
             ]
           }
         ],

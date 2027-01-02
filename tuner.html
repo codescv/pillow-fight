@@ -24,7 +24,8 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      overflow: hidden;
+      overflow-y: hidden;
+      overflow-x: auto;
       background: var(--bg);
       color: var(--ink);
       font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -32,34 +33,48 @@
 
     .app-shell {
       width: 100%;
+      min-width: 660px;
       height: 100%;
       display: flex;
       flex-direction: row;
+      align-items: stretch;
     }
 
-    /* Left/Full Preview Stage */
+    /* Left Unobstructed Preview Stage (ALWAYS left of controls — zero overlap!) */
     .stage-pane {
       position: relative;
       flex: 1 1 auto;
+      min-width: 300px;
       height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 50% 30%, #F7EDE2 0%, #EBDDD0 100%);
+      background: radial-gradient(circle at 50% 28%, #F7EDE2 0%, #EBDDD0 100%);
       overflow: hidden;
+      padding: 12px 16px 14px;
+      gap: 10px;
     }
 
     .desktop-vp-bar {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
       padding: 4px 8px;
       border-radius: 999px;
-      background: rgba(255, 251, 244, 0.90);
+      background: rgba(255, 251, 244, 0.94);
       border: 1.2px solid var(--line);
       box-shadow: 0 4px 12px rgba(96, 66, 52, 0.08);
+      max-width: 100%;
+    }
+
+    .vp-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--line);
+      margin: 0 2px;
     }
 
     .vp-chip {
@@ -71,6 +86,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .vp-chip.active {
@@ -79,17 +95,44 @@
       box-shadow: inset 0 0 0 1px rgba(212, 148, 80, 0.55);
     }
 
-    .phone-frame {
+    .vp-scale-badge {
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(212, 180, 152, 0.16);
+      white-space: nowrap;
+    }
+
+    .phone-stage-area {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+
+    .phone-scale-box {
       position: relative;
-      width: 390px;
-      height: 844px;
-      max-height: calc(100vh - 64px);
-      border-radius: 34px;
+      flex-shrink: 0;
+    }
+
+    .phone-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 402px;
+      height: 856px;
+      border-radius: 36px;
       overflow: hidden;
       background: #FFF9EF;
       border: 6px solid #5B453B;
-      box-shadow: 0 22px 54px rgba(74, 48, 40, 0.24);
-      transition: width 0.22s ease, height 0.22s ease;
+      box-shadow: 0 20px 48px rgba(74, 48, 40, 0.22);
+      transform-origin: top left;
     }
 
     #preview-frame {
@@ -100,26 +143,48 @@
       background: #FFF9EF;
     }
 
-    /* Mobile-only Floating Reopen FAB (only visible when drawer is collapsed for unobstructed full-screen preview!) */
-    .mobile-fab {
-      display: none;
+    body.resizing-split #preview-frame {
+      pointer-events: none;
     }
 
-    .mobile-collapse-btn {
-      display: none;
+    /* Draggable Vertical Split Handle between Left Preview and Right Parameter Panel */
+    .split-resizer {
+      width: 7px;
+      flex-shrink: 0;
+      cursor: col-resize;
+      background: linear-gradient(90deg, rgba(188, 148, 118, 0.18) 0%, rgba(188, 148, 118, 0.34) 50%, rgba(188, 148, 118, 0.12) 100%);
+      position: relative;
+      transition: background 0.15s ease;
     }
 
-    /* Right Panel (Desktop) / Bottom Collapsible Drawer (Mobile) */
+    .split-resizer::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 3px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(150, 114, 96, 0.45);
+    }
+
+    .split-resizer:hover,
+    body.resizing-split .split-resizer {
+      background: rgba(226, 162, 94, 0.42);
+    }
+
+    /* Right Parameter Panel (ALWAYS docked side-by-side on the right — NEVER overlaps preview!) */
     .controls-pane {
-      width: 410px;
+      width: clamp(330px, 37vw, 430px);
+      min-width: 310px;
+      max-width: 580px;
       flex-shrink: 0;
       height: 100%;
       background: var(--card);
-      border-left: 1.5px solid var(--line);
       display: flex;
       flex-direction: column;
-      z-index: 20;
-      transition: opacity 0.16s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
     }
 
     .panel-header {
@@ -470,144 +535,39 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-
-    /* Mobile Portrait Mode: 100% Unobstructed Top Screen + Collapsible Ghost-on-Drag Bottom Drawer! */
-    @media (max-width: 859px) {
-      .desktop-vp-bar {
-        display: none;
-      }
-
-      .app-shell {
-        display: block;
-        position: relative;
-      }
-
-      .stage-pane {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        background: #FFF9EF;
-      }
-
-      .phone-frame {
-        width: 100% !important;
-        height: 100% !important;
-        max-height: none;
-        border: none;
-        border-radius: 0;
-        box-shadow: none;
-      }
-
-      .mobile-collapse-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        border: 1.2px solid rgba(196, 152, 112, 0.72);
-        background: #FFFDF8;
-        color: var(--ink);
-        font-size: 11px;
-        font-weight: 800;
-        padding: 3px 9px;
-        border-radius: 999px;
-        cursor: pointer;
-        white-space: nowrap;
-      }
-
-      .mobile-fab {
-        position: fixed;
-        right: 12px;
-        bottom: calc(12px + env(safe-area-inset-bottom));
-        z-index: 45;
-        display: none;
-        align-items: center;
-        gap: 6px;
-        padding: 8px 13px;
-        border-radius: 999px;
-        border: 1.5px solid #D4934C;
-        background: rgba(255, 248, 232, 0.94);
-        color: #623B1E;
-        font-size: 12px;
-        font-weight: 800;
-        box-shadow: 0 8px 20px rgba(74, 48, 56, 0.24);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        cursor: pointer;
-      }
-
-      .mobile-fab.visible {
-        display: inline-flex;
-      }
-
-      .controls-pane {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        width: 100%;
-        height: 44vh;
-        border-left: none;
-        border-top: 1.8px solid rgba(196, 152, 112, 0.65);
-        border-radius: 20px 20px 0 0;
-        box-shadow: 0 -10px 28px rgba(68, 44, 52, 0.18);
-        background: rgba(255, 251, 244, 0.96);
-      }
-
-      .controls-pane.collapsed {
-        transform: translateY(calc(100% + 16px));
-        pointer-events: none;
-      }
-
-      /* Ghost transparency while actively dragging a slider so user sees live changes behind drawer! */
-      .controls-pane.dragging-ghost {
-        opacity: 0.16;
-      }
-
-      .panel-header {
-        padding: 9px 12px 8px;
-        gap: 7px;
-      }
-
-      .page-tab {
-        font-size: 11.5px;
-        padding: 5px 4px;
-      }
-
-      .sliders-scroll {
-        padding: 8px 12px 12px;
-      }
-    }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Mobile-only Floating Reopen Button (when inspecting full screen) -->
-    <button type="button" class="mobile-fab" id="btn-mobile-reopen" aria-label="展开微调面板">
-      <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="#FFF7EB"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2" fill="#FFF7EB"/></svg>
-      展开微调
-    </button>
-
-    <!-- Live Real Game Preview -->
-    <main class="stage-pane">
-      <div class="desktop-vp-bar" role="group" aria-label="预览机型尺寸">
+    <!-- Left Side: 100% Unobstructed Real Phone Preview -->
+    <main class="stage-pane" id="stage-pane">
+      <div class="desktop-vp-bar" role="group" aria-label="预览机型尺寸与缩放">
         <button type="button" class="vp-chip" data-w="375" data-h="667">iPhone SE (375×667)</button>
         <button type="button" class="vp-chip active" data-w="390" data-h="844">iPhone 15 (390×844)</button>
         <button type="button" class="vp-chip" data-w="430" data-h="932">Pro Max (430×932)</button>
+        <span class="vp-divider" aria-hidden="true"></span>
+        <button type="button" class="vp-chip active" id="btn-fit-mode" data-zoom="fit">自适应窗口</button>
+        <button type="button" class="vp-chip" id="btn-100-mode" data-zoom="100">100% 原寸</button>
+        <span class="vp-scale-badge" id="scale-badge">100%</span>
       </div>
-      <div class="phone-frame" id="phone-frame">
-        <iframe id="preview-frame" src="./index.html" title="软绵绵枕头大战实时微调预览"></iframe>
+      <div class="phone-stage-area" id="phone-stage-area">
+        <div class="phone-scale-box" id="phone-scale-box">
+          <div class="phone-frame" id="phone-frame">
+            <iframe id="preview-frame" src="./index.html" title="软绵绵枕头大战实时微调预览"></iframe>
+          </div>
+        </div>
       </div>
     </main>
 
-    <!-- Interactive Control Panel -->
+    <!-- Draggable Split Divider -->
+    <div class="split-resizer" id="split-resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整左右面板宽度" title="左右拖动调整宽度"></div>
+
+    <!-- Right Side: Dedicated Parameter Control Panel -->
     <aside class="controls-pane" id="controls-pane" aria-label="控件参数微调面板">
       <div class="panel-header">
         <div class="panel-title-row">
           <h1 class="panel-title"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="#FFF7EB"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2" fill="#FFF7EB"/></svg>页面控件实时微调</h1>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="changed-pill" id="changed-badge">已改动 0 项</span>
-            <button type="button" class="mobile-collapse-btn" id="btn-mobile-drawer">全屏预览</button>
-          </div>
+          <span class="changed-pill" id="changed-badge">已改动 0 项</span>
         </div>
         <div class="page-tabs">
           <button type="button" class="page-tab" data-page="popover">① 星星球弹窗</button>
@@ -801,16 +761,49 @@
       let frameReady = false;
 
       const iframe = document.getElementById('preview-frame');
+      const phoneStageArea = document.getElementById('phone-stage-area');
+      const phoneScaleBox = document.getElementById('phone-scale-box');
       const phoneFrame = document.getElementById('phone-frame');
+      const scaleBadge = document.getElementById('scale-badge');
+      const btnFitMode = document.getElementById('btn-fit-mode');
+      const btn100Mode = document.getElementById('btn-100-mode');
+      const splitResizer = document.getElementById('split-resizer');
       const controlsPane = document.getElementById('controls-pane');
       const slidersHost = document.getElementById('sliders-host');
       const presetBar = document.getElementById('preset-bar');
       const changedBadge = document.getElementById('changed-badge');
-      const btnMobileDrawer = document.getElementById('btn-mobile-drawer');
-      const btnMobileReopen = document.getElementById('btn-mobile-reopen');
       const toastTip = document.getElementById('toast-tip');
       const exportModal = document.getElementById('export-modal');
       const exportTextarea = document.getElementById('export-textarea');
+
+      let deviceW = 390;
+      let deviceH = 844;
+      let zoomMode = 'fit';
+
+      function layoutPhoneScale() {
+        const outerW = deviceW + 12;
+        const outerH = deviceH + 12;
+        phoneFrame.style.width = outerW + 'px';
+        phoneFrame.style.height = outerH + 'px';
+
+        const areaRect = phoneStageArea.getBoundingClientRect();
+        const availW = Math.max(200, areaRect.width - 20);
+        const availH = Math.max(240, areaRect.height - 12);
+        const scale = zoomMode === '100'
+          ? 1.0
+          : Math.min(1.0, availW / outerW, availH / outerH);
+        const clamped = Math.max(0.35, scale);
+
+        phoneFrame.style.transform = 'scale(' + clamped.toFixed(4) + ')';
+        phoneScaleBox.style.width = Math.round(outerW * clamped) + 'px';
+        phoneScaleBox.style.height = Math.round(outerH * clamped) + 'px';
+        scaleBadge.textContent = Math.round(clamped * 100) + '%';
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => layoutPhoneScale()).observe(phoneStageArea);
+      }
+      window.addEventListener('resize', layoutPhoneScale);
 
       function showToast(msg) {
         toastTip.textContent = msg;
@@ -860,13 +853,6 @@
           console.error('[pfTuner] openPage error:', err);
         }
       }
-
-      const startGhost = () => controlsPane.classList.add('dragging-ghost');
-      const endGhost = () => controlsPane.classList.remove('dragging-ghost');
-      window.addEventListener('pointerup', endGhost);
-      window.addEventListener('pointercancel', endGhost);
-      window.addEventListener('touchend', endGhost);
-      window.addEventListener('touchcancel', endGhost);
 
       function renderPresetBar() {
         presetBar.replaceChildren();
@@ -990,9 +976,6 @@
             };
 
             slider.addEventListener('input', () => setVal(slider.value));
-            // Mobile ghost preview while dragging slider!
-            slider.addEventListener('pointerdown', startGhost);
-            slider.addEventListener('touchstart', startGhost, { passive: true });
 
             minusBtn.addEventListener('click', () => setVal(tuneState[it.key] - it.step));
             plusBtn.addEventListener('click', () => setVal(tuneState[it.key] + it.step));
@@ -1028,23 +1011,49 @@
         btn.addEventListener('click', () => switchPage(btn.getAttribute('data-page')));
       });
 
-      document.querySelectorAll('.vp-chip').forEach((btn) => {
+      document.querySelectorAll('.vp-chip[data-w]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.vp-chip').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.vp-chip[data-w]').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
-          phoneFrame.style.width = btn.getAttribute('data-w') + 'px';
-          phoneFrame.style.height = btn.getAttribute('data-h') + 'px';
-          setTimeout(pushToIframe, 240);
+          deviceW = Number(btn.getAttribute('data-w')) || 390;
+          deviceH = Number(btn.getAttribute('data-h')) || 844;
+          layoutPhoneScale();
+          setTimeout(() => {
+            syncIframePage();
+            pushToIframe();
+          }, 120);
         });
       });
 
-      function setMobileCollapsed(collapsed) {
-        controlsPane.classList.toggle('collapsed', collapsed);
-        btnMobileReopen.classList.toggle('visible', collapsed);
+      function setZoomMode(mode) {
+        zoomMode = mode;
+        btnFitMode.classList.toggle('active', mode === 'fit');
+        btn100Mode.classList.toggle('active', mode === '100');
+        layoutPhoneScale();
       }
+      btnFitMode.addEventListener('click', () => setZoomMode('fit'));
+      btn100Mode.addEventListener('click', () => setZoomMode('100'));
 
-      btnMobileDrawer.addEventListener('click', () => setMobileCollapsed(true));
-      btnMobileReopen.addEventListener('click', () => setMobileCollapsed(false));
+      // Smooth draggable vertical divider between Left Preview and Right Panel
+      let draggingSplit = false;
+      splitResizer.addEventListener('pointerdown', (e) => {
+        draggingSplit = true;
+        document.body.classList.add('resizing-split');
+        if (splitResizer.setPointerCapture) {
+          try { splitResizer.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!draggingSplit) return;
+        const rightW = Math.max(310, Math.min(580, window.innerWidth - e.clientX));
+        controlsPane.style.width = rightW + 'px';
+        layoutPhoneScale();
+      });
+      window.addEventListener('pointerup', () => {
+        if (!draggingSplit) return;
+        draggingSplit = false;
+        document.body.classList.remove('resizing-split');
+      });
 
       document.getElementById('btn-reset-all').addEventListener('click', () => {
         Object.keys(DEFAULTS).forEach((k) => { tuneState[k] = DEFAULTS[k]; });
@@ -1121,6 +1130,7 @@
         }, 280);
       });
 
+      layoutPhoneScale();
       updateChangedBadge();
       renderPresetBar();
       renderControls();

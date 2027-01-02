@@ -638,7 +638,7 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = 'pf_ui_tuner_v5';
+      const STORAGE_KEY = 'pf_ui_tuner_v6';
 
       const COLOR_SWATCHES = [
         { hex: '#B59886', name: '浅奶咖（默认）' },
@@ -720,7 +720,7 @@
             group: '下半部枕头卡片与按钮',
             items: [
               { key: 'cardPadTop', label: '卡片顶部内边距', min: 12, max: 56, step: 1, def: 42, unit: 'px' },
-              { key: 'cardPadBot', label: '卡片底部内边距', min: 12, max: 48, step: 1, def: 28, unit: 'px' },
+              { key: 'cardPadBot', label: '卡片底部内边距', min: 12, max: 54, step: 1, def: 38, unit: 'px' },
               { key: 'cardPadX', label: '卡片左右内边距', min: 12, max: 42, step: 1, def: 32, unit: 'px' },
               { key: 'cardGap', label: '卡片内各模块间距', min: 4, max: 26, step: 1, def: 16, unit: 'px' },
               { key: 'yieldPadY', label: '进度条盒上下内边距', min: 6, max: 24, step: 1, def: 16, unit: 'px' },
@@ -991,8 +991,8 @@
             ]
           : [
               { label: '319 羽毛 · 4星', active: !pageOpts.popover.easterPop && pageOpts.popover.feathers === 319, fn: () => { pageOpts.popover = { feathers: 319, stars: 4, big: 1, easterPop: false }; } },
-              { label: '1500 羽毛满额', active: !pageOpts.popover.easterPop && pageOpts.popover.feathers === 1500, fn: () => { pageOpts.popover = { feathers: 1500, stars: 4, big: 1, easterPop: false }; } },
-              { label: '1500 彩蛋弹窗', active: Boolean(pageOpts.popover.easterPop), fn: () => { pageOpts.popover = { feathers: 1520, stars: 4, big: 1, easterPop: true }; } }
+              { label: '1024 羽毛满额', active: !pageOpts.popover.easterPop && pageOpts.popover.feathers === 1024, fn: () => { pageOpts.popover = { feathers: 1024, stars: 4, big: 1, easterPop: false }; } },
+              { label: '1024 彩蛋弹窗', active: Boolean(pageOpts.popover.easterPop), fn: () => { pageOpts.popover = { feathers: 1040, stars: 4, big: 1, easterPop: true }; } }
             ];
 
         defs.forEach((d) => {

@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>软绵绵枕头大战 · 页面控件实时微调器</title>
+  <style>
+    :root {
+      --bg: #FAF3EA;
+      --card: #FFFBF4;
+      --ink: #5E4032;
+      --ink-soft: #967260;
+      --line: rgba(188, 148, 118, 0.36);
+      --accent: #E2A25E;
+      --accent-bg: #FFF1D2;
+      --changed: #D47A42;
+      --changed-bg: #FFEAD5;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .app-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: row;
+    }
+
+    /* Left/Full Preview Stage */
+    .stage-pane {
+      position: relative;
+      flex: 1 1 auto;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 30%, #F7EDE2 0%, #EBDDD0 100%);
+      overflow: hidden;
+    }
+
+    .desktop-vp-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 251, 244, 0.90);
+      border: 1.2px solid var(--line);
+      box-shadow: 0 4px 12px rgba(96, 66, 52, 0.08);
+    }
+
+    .vp-chip {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .vp-chip.active {
+      background: var(--accent-bg);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px rgba(212, 148, 80, 0.55);
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 390px;
+      height: 844px;
+      max-height: calc(100vh - 64px);
+      border-radius: 34px;
+      overflow: hidden;
+      background: #FFF9EF;
+      border: 6px solid #5B453B;
+      box-shadow: 0 22px 54px rgba(74, 48, 40, 0.24);
+      transition: width 0.22s ease, height 0.22s ease;
+    }
+
+    #preview-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #FFF9EF;
+    }
+
+    /* Mobile-only Floating Reopen FAB (only visible when drawer is collapsed for unobstructed full-screen preview!) */
+    .mobile-fab {
+      display: none;
+    }
+
+    .mobile-collapse-btn {
+      display: none;
+    }
+
+    /* Right Panel (Desktop) / Bottom Collapsible Drawer (Mobile) */
+    .controls-pane {
+      width: 410px;
+      flex-shrink: 0;
+      height: 100%;
+      background: var(--card);
+      border-left: 1.5px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+      transition: opacity 0.16s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .panel-header {
+      flex-shrink: 0;
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--line);
+      background: #FFF7EB;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .panel-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ui-ico {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .changed-pill {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--changed-bg);
+      color: var(--changed);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .page-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .page-tab {
+      border: 1.4px solid var(--line);
+      background: #FFFDF8;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .page-tab.active {
+      background: linear-gradient(180deg, #FFF5DB 0%, #FFE4B3 100%);
+      border-color: #DDA260;
+      color: #623C20;
+      box-shadow: 0 3px 8px rgba(188, 134, 68, 0.18);
+    }
+
+    .preset-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .preset-btn {
+      border: 1.2px solid var(--line);
+      background: #FFFDF8;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      background: #F6E4FF;
+      border-color: #B48CE0;
+      color: #5D3E84;
+    }
+
+    /* Scrollable Slider Groups */
+    .sliders-scroll {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .group-card {
+      background: #FFFDF8;
+      border: 1.2px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(188, 148, 118, 0.30);
+      padding-bottom: 5px;
+    }
+
+    .group-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: #7D533C;
+    }
+
+    .group-reset {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .group-reset:active {
+      background: rgba(188, 148, 118, 0.16);
+    }
+
+    .ctrl-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ctrl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ctrl-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ctrl-val-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ctrl-val {
+      font-size: 11.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-soft);
+      background: rgba(212, 180, 152, 0.18);
+      padding: 1px 7px;
+      border-radius: 999px;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .ctrl-val.modified {
+      background: var(--changed-bg);
+      color: var(--changed);
+    }
+
+    .nudge-btn {
+      width: 24px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: #FFF9EE;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nudge-btn:active {
+      background: #FFE5BA;
+    }
+
+    input[type="range"].tune-slider {
+      width: 100%;
+      height: 24px;
+      margin: 0;
+      accent-color: #D99550;
+      cursor: pointer;
+    }
+
+    /* Footer Action Bar */
+    .panel-footer {
+      flex-shrink: 0;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: #FFF7EB;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-reset-all {
+      border: 1.4px solid var(--line);
+      background: #FFFDF8;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-export {
+      flex: 1 1 auto;
+      border: 1.5px solid #D4934C;
+      background: linear-gradient(180deg, #FFF2CC 0%, #FFD996 100%);
+      color: #633B1D;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(196, 138, 66, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-export:active {
+      transform: scale(0.97);
+    }
+
+    /* Export Copy Modal */
+    .export-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(54, 38, 46, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .export-modal.open {
+      display: flex;
+    }
+
+    .export-box {
+      width: min(460px, 100%);
+      background: #FFFBF4;
+      border: 2px solid #D8A97C;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 18px 40px rgba(48, 30, 38, 0.28);
+    }
+
+    .export-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .export-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    #export-textarea {
+      width: 100%;
+      height: 210px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.3px solid var(--line);
+      background: #FFFDF8;
+      color: var(--ink);
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      resize: none;
+      line-height: 1.5;
+    }
+
+    .export-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .toast-tip {
+      position: fixed;
+      left: 50%;
+      top: 56px;
+      transform: translateX(-50%) translateY(-6px);
+      z-index: 100;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(94, 64, 50, 0.92);
+      color: #FFFBF2;
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast-tip.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile Portrait Mode: 100% Unobstructed Top Screen + Collapsible Ghost-on-Drag Bottom Drawer! */
+    @media (max-width: 859px) {
+      .desktop-vp-bar {
+        display: none;
+      }
+
+      .app-shell {
+        display: block;
+        position: relative;
+      }
+
+      .stage-pane {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: #FFF9EF;
+      }
+
+      .phone-frame {
+        width: 100% !important;
+        height: 100% !important;
+        max-height: none;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .mobile-collapse-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        border: 1.2px solid rgba(196, 152, 112, 0.72);
+        background: #FFFDF8;
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 800;
+        padding: 3px 9px;
+        border-radius: 999px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .mobile-fab {
+        position: fixed;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        z-index: 45;
+        display: none;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 13px;
+        border-radius: 999px;
+        border: 1.5px solid #D4934C;
+        background: rgba(255, 248, 232, 0.94);
+        color: #623B1E;
+        font-size: 12px;
+        font-weight: 800;
+        box-shadow: 0 8px 20px rgba(74, 48, 56, 0.24);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        cursor: pointer;
+      }
+
+      .mobile-fab.visible {
+        display: inline-flex;
+      }
+
+      .controls-pane {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 44vh;
+        border-left: none;
+        border-top: 1.8px solid rgba(196, 152, 112, 0.65);
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -10px 28px rgba(68, 44, 52, 0.18);
+        background: rgba(255, 251, 244, 0.96);
+      }
+
+      .controls-pane.collapsed {
+        transform: translateY(calc(100% + 16px));
+        pointer-events: none;
+      }
+
+      /* Ghost transparency while actively dragging a slider so user sees live changes behind drawer! */
+      .controls-pane.dragging-ghost {
+        opacity: 0.16;
+      }
+
+      .panel-header {
+        padding: 9px 12px 8px;
+        gap: 7px;
+      }
+
+      .page-tab {
+        font-size: 11.5px;
+        padding: 5px 4px;
+      }
+
+      .sliders-scroll {
+        padding: 8px 12px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile-only Floating Reopen Button (when inspecting full screen) -->
+    <button type="button" class="mobile-fab" id="btn-mobile-reopen" aria-label="展开微调面板">
+      <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="#FFF7EB"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2" fill="#FFF7EB"/></svg>
+      展开微调
+    </button>
+
+    <!-- Live Real Game Preview -->
+    <main class="stage-pane">
+      <div class="desktop-vp-bar" role="group" aria-label="预览机型尺寸">
+        <button type="button" class="vp-chip" data-w="375" data-h="667">iPhone SE (375×667)</button>
+        <button type="button" class="vp-chip active" data-w="390" data-h="844">iPhone 15 (390×844)</button>
+        <button type="button" class="vp-chip" data-w="430" data-h="932">Pro Max (430×932)</button>
+      </div>
+      <div class="phone-frame" id="phone-frame">
+        <iframe id="preview-frame" src="./index.html" title="软绵绵枕头大战实时微调预览"></iframe>
+      </div>
+    </main>
+
+    <!-- Interactive Control Panel -->
+    <aside class="controls-pane" id="controls-pane" aria-label="控件参数微调面板">
+      <div class="panel-header">
+        <div class="panel-title-row">
+          <h1 class="panel-title"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="#FFF7EB"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2" fill="#FFF7EB"/></svg>页面控件实时微调</h1>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="changed-pill" id="changed-badge">已改动 0 项</span>
+            <button type="button" class="mobile-collapse-btn" id="btn-mobile-drawer">全屏预览</button>
+          </div>
+        </div>
+        <div class="page-tabs">
+          <button type="button" class="page-tab" data-page="popover">① 星星球弹窗</button>
+          <button type="button" class="page-tab" data-page="sanctuary">② 我的星星罐</button>
+          <button type="button" class="page-tab active" data-page="shelf">③ 我的回忆架</button>
+        </div>
+        <div class="preset-bar" id="preset-bar"></div>
+      </div>
+
+      <div class="sliders-scroll" id="sliders-host"></div>
+
+      <div class="panel-footer">
+        <button type="button" class="btn-reset-all" id="btn-reset-all">全部重置</button>
+        <button type="button" class="btn-export" id="btn-export"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>复制微调结果发给 AI</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="export-modal" id="export-modal" role="dialog" aria-label="复制微调参数">
+    <div class="export-box">
+      <h2 class="export-title"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="#D99550" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.2L20.5 12l-6.3 2.8L12 21l-2.2-6.2L3.5 12l6.3-2.8z"/></svg>微调参数已生成</h2>
+      <p class="export-sub">直接全选复制下面这段发到群里，我就会把你调好的每一个间距和尺寸精准写进正式版～</p>
+      <textarea id="export-textarea" readonly></textarea>
+      <div class="export-actions">
+        <button type="button" class="btn-reset-all" id="btn-close-export">关闭</button>
+        <button type="button" class="btn-export" id="btn-copy-modal">再次一键复制</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-tip" id="toast-tip" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'pf_ui_tuner_v1';
+
+      const CONTROL_SCHEMA = {
+        popover: [
+          {
+            group: '弹窗整体位置与蒙层',
+            items: [
+              { key: 'popoverOffsetY', label: '弹窗整体上下偏移', min: -80, max: 80, step: 1, def: 0, unit: 'px' },
+              { key: 'popoverWidth', label: '弹窗整体宽度', min: 276, max: 372, step: 2, def: 334, unit: 'px' },
+              { key: 'backdropOpacity', label: '背景遮罩暗度', min: 0.0, max: 0.65, step: 0.02, def: 0.16, unit: '' }
+            ]
+          },
+          {
+            group: '上半部水晶球与球内胶囊',
+            items: [
+              { key: 'domeOverlapPct', label: '球体与下卡重叠度', min: -16, max: 4, step: 0.4, def: -6.2, unit: '%' },
+              { key: 'domePillsBottomPct', label: '球内胶囊距球底高度', min: 4, max: 32, step: 0.5, def: 11.5, unit: '%' },
+              { key: 'domePillsGap', label: '球内两颗胶囊间距', min: 0, max: 18, step: 1, def: 6, unit: 'px' },
+              { key: 'eyebrowFont', label: '「已封存 N 颗星」字号', min: 9.5, max: 14.5, step: 0.2, def: 11.2, unit: 'px' },
+              { key: 'domeEnterFont', label: '「进入我的星星罐」字号', min: 10, max: 15, step: 0.2, def: 11.8, unit: 'px' }
+            ]
+          },
+          {
+            group: '下半部枕头卡片与按钮',
+            items: [
+              { key: 'cardPadTop', label: '卡片顶部内边距', min: 12, max: 42, step: 1, def: 28, unit: 'px' },
+              { key: 'cardPadBot', label: '卡片底部内边距', min: 12, max: 42, step: 1, def: 26, unit: 'px' },
+              { key: 'cardPadX', label: '卡片左右内边距', min: 12, max: 36, step: 1, def: 25, unit: 'px' },
+              { key: 'cardGap', label: '卡片内各模块间距', min: 4, max: 24, step: 1, def: 12, unit: 'px' },
+              { key: 'yieldPadY', label: '进度条盒上下内边距', min: 6, max: 20, step: 1, def: 12, unit: 'px' },
+              { key: 'primaryBtnH', label: '主按钮「整理床铺」高度', min: 44, max: 72, step: 1, def: 58, unit: 'px' },
+              { key: 'primaryBtnFont', label: '主按钮字号', min: 12, max: 17.5, step: 0.5, def: 14.5, unit: 'px' },
+              { key: 'secBtnH', label: '「先不整理」点击高度', min: 28, max: 54, step: 1, def: 42, unit: 'px' },
+              { key: 'secBtnFont', label: '「先不整理」字号', min: 11, max: 16, step: 0.2, def: 13.4, unit: 'px' },
+              { key: 'secBtnOpacity', label: '「先不整理」弱化透明度', min: 0.4, max: 1.0, step: 0.05, def: 1.0, unit: '' }
+            ]
+          }
+        ],
+        sanctuary: [
+          {
+            group: '顶部导航与标题区',
+            items: [
+              { key: 'sancHudTop', label: '顶栏距屏幕顶部', min: 4, max: 36, step: 1, def: 14, unit: 'px' },
+              { key: 'sancHudPadX', label: '顶栏左右边距', min: 6, max: 28, step: 1, def: 14, unit: 'px' },
+              { key: 'sancEntryH', label: '顶栏左右按钮高度', min: 30, max: 46, step: 1, def: 38, unit: 'px' },
+              { key: 'sancEntryFont', label: '右上「回忆架」字号', min: 10.5, max: 14.5, step: 0.2, def: 12.6, unit: 'px' },
+              { key: 'sancHeroTop', label: '标题区距顶栏距离', min: -10, max: 50, step: 1, def: 10, unit: 'px' },
+              { key: 'sancTitleFont', label: '「我的星星罐」字号', min: 16, max: 27, step: 0.5, def: 21, unit: 'px' },
+              { key: 'sancWhisperFont', label: '诗句副标题字号', min: 10, max: 15.5, step: 0.2, def: 12.2, unit: 'px' },
+              { key: 'sancHeroGap', label: '标题与诗句间距', min: 0, max: 16, step: 1, def: 4, unit: 'px' }
+            ]
+          },
+          {
+            group: '大圆玻璃罐与托底木板',
+            items: [
+              { key: 'sancPlankY', label: '木板位置（屏幕高度%）', min: 56, max: 76, step: 0.4, def: 66.8, unit: '%' },
+              { key: 'sancPlankH', label: '全宽木板厚度', min: 28, max: 66, step: 1, def: 46, unit: 'px' },
+              { key: 'sancBellyScale', label: '圆肚玻璃饱满度', min: 0.82, max: 1.15, step: 0.01, def: 1.0, unit: 'x' },
+              { key: 'sancGlassOutline', label: '玻璃外描边浓度', min: 0.15, max: 0.9, step: 0.02, def: 0.58, unit: '' }
+            ]
+          },
+          {
+            group: '底部统计与「摇晃许愿」云朵',
+            items: [
+              { key: 'sancBottomH', label: '底部区整体高度占比', min: 20, max: 36, step: 0.5, def: 27.5, unit: '%' },
+              { key: 'sancPillTopPad', label: '统计胶囊距木板间距', min: 2, max: 38, step: 1, def: 12, unit: 'px' },
+              { key: 'sancPillScale', label: '统计胶囊缩放大小', min: 0.8, max: 1.25, step: 0.02, def: 1.0, unit: 'x' },
+              { key: 'sancPillBgAlpha', label: '统计胶囊底色透明度', min: 0.25, max: 0.95, step: 0.03, def: 0.62, unit: '' },
+              { key: 'sancHintGap', label: '提示语与胶囊间距', min: 2, max: 24, step: 1, def: 8, unit: 'px' },
+              { key: 'sancHintFont', label: '底部提示语字号', min: 9.5, max: 14, step: 0.2, def: 11, unit: 'px' },
+              { key: 'sancHintOpacity', label: '底部提示语透明度', min: 0.3, max: 1.0, step: 0.04, def: 0.62, unit: '' },
+              { key: 'sancCloudW', label: '「摇晃许愿」云朵大小', min: 136, max: 230, step: 2, def: 186, unit: 'px' },
+              { key: 'sancBottomPad', label: '云朵按钮距底边距离', min: 4, max: 40, step: 1, def: 14, unit: 'px' }
+            ]
+          }
+        ],
+        shelf: [
+          {
+            group: '顶栏与「我的回忆架」木牌',
+            items: [
+              { key: 'shelfHudTop', label: '「← 返回」距屏幕顶', min: 4, max: 32, step: 1, def: 12, unit: 'px' },
+              { key: 'shelfHudPadX', label: '「← 返回」距左边距', min: 6, max: 28, step: 1, def: 14, unit: 'px' },
+              { key: 'shelfPlaqueW', label: '顶部标题木牌宽度', min: 160, max: 300, step: 2, def: 236, unit: 'px' },
+              { key: 'shelfPlaqueOffsetY', label: '顶部木牌上下偏移', min: -24, max: 28, step: 1, def: -4, unit: 'px' },
+              { key: 'shelfPlaqueGap', label: '标题木牌与第 1 排间距', min: -20, max: 36, step: 1, def: 0, unit: 'px' }
+            ]
+          },
+          {
+            group: '云朵木搁板与玻璃瓶排布',
+            items: [
+              { key: 'shelfRowW', label: '每层木搁板宽度', min: 280, max: 382, step: 2, def: 352, unit: 'px' },
+              { key: 'shelfRowGap', label: '两层木架之间间距', min: -6, max: 52, step: 1, def: 14, unit: 'px' },
+              { key: 'shelfRowMarginBot', label: '每排贴纸下方留白', min: 8, max: 44, step: 1, def: 24, unit: 'px' },
+              { key: 'shelfJarW', label: '瓶子整体大小（宽）', min: 84, max: 148, step: 1, def: 118, unit: 'px' },
+              { key: 'shelfJarBottomPct', label: '瓶子落位高低（距架底%）', min: 10, max: 32, step: 0.5, def: 18.5, unit: '%' },
+              { key: 'shelfJarColGap', label: '左右两只瓶子间距', min: 0, max: 36, step: 1, def: 8, unit: 'px' },
+              { key: 'shelfShadowAlpha', label: '瓶底暖褐投影深浅', min: 0.15, max: 0.9, step: 0.03, def: 0.56, unit: '' }
+            ]
+          },
+          {
+            group: '木架正面编号纸条贴纸',
+            items: [
+              { key: 'shelfTagW', label: '纸条贴纸宽度', min: 104, max: 160, step: 1, def: 134, unit: 'px' },
+              { key: 'shelfTagH', label: '纸条贴纸高度', min: 34, max: 60, step: 1, def: 45, unit: 'px' },
+              { key: 'shelfTagTopPct', label: '贴纸上下位置（距架顶%）', min: 68, max: 96, step: 0.5, def: 79.5, unit: '%' },
+              { key: 'shelfTagNumFont', label: '左侧大编号字号', min: 16, max: 30, step: 0.5, def: 23, unit: 'px' },
+              { key: 'shelfTagTitleFont', label: '瓶子名字字号', min: 9, max: 14, step: 0.2, def: 11, unit: 'px' },
+              { key: 'shelfTagDateFont', label: '日期/进度字号', min: 8, max: 13, step: 0.2, def: 9.8, unit: 'px' }
+            ]
+          },
+          {
+            group: '底部统计与「回到星星罐」',
+            items: [
+              { key: 'shelfBottomPad', label: '底部区距屏幕底边', min: 4, max: 36, step: 1, def: 12, unit: 'px' },
+              { key: 'shelfBottomGap', label: '底部三元素垂直间距', min: 2, max: 20, step: 1, def: 6, unit: 'px' },
+              { key: 'shelfHintOpacity', label: '「轻触罐子重温」透明度', min: 0.25, max: 1.0, step: 0.04, def: 0.58, unit: '' },
+              { key: 'shelfCloudW', label: '「回到星星罐」云朵大小', min: 136, max: 230, step: 2, def: 186, unit: 'px' }
+            ]
+          }
+        ]
+      };
+
+      const DEFAULTS = {};
+      const META_BY_KEY = {};
+      Object.keys(CONTROL_SCHEMA).forEach((pageKey) => {
+        CONTROL_SCHEMA[pageKey].forEach((grp) => {
+          grp.items.forEach((it) => {
+            DEFAULTS[it.key] = it.def;
+            META_BY_KEY[it.key] = { page: pageKey, group: grp.group, ...it };
+          });
+        });
+      });
+
+      function loadState() {
+        const out = { ...DEFAULTS };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            Object.keys(DEFAULTS).forEach((k) => {
+              if (parsed[k] !== undefined && Number.isFinite(Number(parsed[k]))) {
+                out[k] = Number(parsed[k]);
+              }
+            });
+          }
+        } catch (_) {}
+        return out;
+      }
+
+      const tuneState = loadState();
+      let currentPage = 'shelf';
+      let pageOpts = {
+        popover: { feathers: 319, stars: 4, big: 1 },
+        sanctuary: { stars: 4, big: 1 },
+        shelf: { jars: 2 }
+      };
+      let frameReady = false;
+
+      const iframe = document.getElementById('preview-frame');
+      const phoneFrame = document.getElementById('phone-frame');
+      const controlsPane = document.getElementById('controls-pane');
+      const slidersHost = document.getElementById('sliders-host');
+      const presetBar = document.getElementById('preset-bar');
+      const changedBadge = document.getElementById('changed-badge');
+      const btnMobileDrawer = document.getElementById('btn-mobile-drawer');
+      const btnMobileReopen = document.getElementById('btn-mobile-reopen');
+      const toastTip = document.getElementById('toast-tip');
+      const exportModal = document.getElementById('export-modal');
+      const exportTextarea = document.getElementById('export-textarea');
+
+      function showToast(msg) {
+        toastTip.textContent = msg;
+        toastTip.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastTip.classList.remove('show'), 2200);
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tuneState)); } catch (_) {}
+      }
+
+      function fmtVal(val, step, unit) {
+        const decimals = String(step).includes('.') ? String(step).split('.')[1].length : 0;
+        const txt = Number(val).toFixed(decimals);
+        return txt + (unit || '');
+      }
+
+      function isModified(key) {
+        return Math.abs(Number(tuneState[key]) - Number(DEFAULTS[key])) > 1e-4;
+      }
+
+      function updateChangedBadge() {
+        const cnt = Object.keys(DEFAULTS).filter(isModified).length;
+        changedBadge.textContent = '已改动 ' + cnt + ' 项';
+      }
+
+      function pushToIframe() {
+        if (!frameReady) return;
+        try {
+          const api = iframe.contentWindow && iframe.contentWindow.__pfTuner;
+          if (api) api.apply(tuneState);
+        } catch (err) {
+          console.error('[pfTuner] apply error:', err);
+        }
+      }
+
+      function syncIframePage() {
+        if (!frameReady) return;
+        try {
+          const api = iframe.contentWindow && iframe.contentWindow.__pfTuner;
+          if (api) {
+            api.openPage(currentPage, pageOpts[currentPage]);
+            api.apply(tuneState);
+          }
+        } catch (err) {
+          console.error('[pfTuner] openPage error:', err);
+        }
+      }
+
+      const startGhost = () => controlsPane.classList.add('dragging-ghost');
+      const endGhost = () => controlsPane.classList.remove('dragging-ghost');
+      window.addEventListener('pointerup', endGhost);
+      window.addEventListener('pointercancel', endGhost);
+      window.addEventListener('touchend', endGhost);
+      window.addEventListener('touchcancel', endGhost);
+
+      function renderPresetBar() {
+        presetBar.replaceChildren();
+        const lbl = document.createElement('span');
+        lbl.className = 'preset-label';
+        lbl.textContent = '场景预览：';
+        presetBar.appendChild(lbl);
+
+        const defs = currentPage === 'shelf'
+          ? [
+              { label: '1 罐', active: pageOpts.shelf.jars === 1, fn: () => { pageOpts.shelf.jars = 1; } },
+              { label: '2 罐（当前）', active: pageOpts.shelf.jars === 2, fn: () => { pageOpts.shelf.jars = 2; } },
+              { label: '3 罐', active: pageOpts.shelf.jars === 3, fn: () => { pageOpts.shelf.jars = 3; } }
+            ]
+          : currentPage === 'sanctuary'
+          ? [
+              { label: '4 颗星（当前）', active: pageOpts.sanctuary.stars === 4, fn: () => { pageOpts.sanctuary = { stars: 4, big: 1 }; } },
+              { label: '19 颗满星海', active: pageOpts.sanctuary.stars === 19, fn: () => { pageOpts.sanctuary = { stars: 19, big: 3 }; } }
+            ]
+          : [
+              { label: '319 羽毛 · 4星', active: pageOpts.popover.feathers === 319, fn: () => { pageOpts.popover = { feathers: 319, stars: 4, big: 1 }; } },
+              { label: '1500 羽毛满额', active: pageOpts.popover.feathers === 1500, fn: () => { pageOpts.popover = { feathers: 1500, stars: 4, big: 1 }; } }
+            ];
+
+        defs.forEach((d) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'preset-btn' + (d.active ? ' active' : '');
+          b.textContent = d.label;
+          b.addEventListener('click', () => {
+            d.fn();
+            renderPresetBar();
+            syncIframePage();
+          });
+          presetBar.appendChild(b);
+        });
+      }
+
+      function renderControls() {
+        slidersHost.replaceChildren();
+        const groups = CONTROL_SCHEMA[currentPage] || [];
+        const frag = document.createDocumentFragment();
+
+        groups.forEach((grp) => {
+          const card = document.createElement('div');
+          card.className = 'group-card';
+
+          const head = document.createElement('div');
+          head.className = 'group-head';
+
+          const title = document.createElement('span');
+          title.className = 'group-name';
+          title.textContent = grp.group;
+
+          const resetBtn = document.createElement('button');
+          resetBtn.type = 'button';
+          resetBtn.className = 'group-reset';
+          resetBtn.textContent = '重置本组';
+          resetBtn.addEventListener('click', () => {
+            grp.items.forEach((it) => { tuneState[it.key] = it.def; });
+            saveState();
+            updateChangedBadge();
+            renderControls();
+            pushToIframe();
+          });
+
+          head.appendChild(title);
+          head.appendChild(resetBtn);
+          card.appendChild(head);
+
+          grp.items.forEach((it) => {
+            const row = document.createElement('div');
+            row.className = 'ctrl-row';
+
+            const top = document.createElement('div');
+            top.className = 'ctrl-top';
+
+            const label = document.createElement('span');
+            label.className = 'ctrl-label';
+            label.textContent = it.label;
+
+            const valGrp = document.createElement('div');
+            valGrp.className = 'ctrl-val-group';
+
+            const minusBtn = document.createElement('button');
+            minusBtn.type = 'button';
+            minusBtn.className = 'nudge-btn';
+            minusBtn.textContent = '−';
+            minusBtn.setAttribute('aria-label', it.label + '减小');
+
+            const valSpan = document.createElement('span');
+            valSpan.className = 'ctrl-val' + (isModified(it.key) ? ' modified' : '');
+            valSpan.textContent = fmtVal(tuneState[it.key], it.step, it.unit);
+            valSpan.title = '双击恢复默认';
+
+            const plusBtn = document.createElement('button');
+            plusBtn.type = 'button';
+            plusBtn.className = 'nudge-btn';
+            plusBtn.textContent = '+';
+            plusBtn.setAttribute('aria-label', it.label + '增大');
+
+            const slider = document.createElement('input');
+            slider.type = 'range';
+            slider.className = 'tune-slider';
+            slider.min = String(it.min);
+            slider.max = String(it.max);
+            slider.step = String(it.step);
+            slider.value = String(tuneState[it.key]);
+
+            const setVal = (raw) => {
+              const clamped = Math.max(it.min, Math.min(it.max, Number(raw)));
+              const decimals = String(it.step).includes('.') ? String(it.step).split('.')[1].length : 0;
+              const fixed = Number(clamped.toFixed(decimals));
+              tuneState[it.key] = fixed;
+              slider.value = String(fixed);
+              valSpan.textContent = fmtVal(fixed, it.step, it.unit);
+              valSpan.classList.toggle('modified', isModified(it.key));
+              saveState();
+              updateChangedBadge();
+              pushToIframe();
+            };
+
+            slider.addEventListener('input', () => setVal(slider.value));
+            // Mobile ghost preview while dragging slider!
+            slider.addEventListener('pointerdown', startGhost);
+            slider.addEventListener('touchstart', startGhost, { passive: true });
+
+            minusBtn.addEventListener('click', () => setVal(tuneState[it.key] - it.step));
+            plusBtn.addEventListener('click', () => setVal(tuneState[it.key] + it.step));
+            valSpan.addEventListener('dblclick', () => setVal(it.def));
+
+            valGrp.appendChild(minusBtn);
+            valGrp.appendChild(valSpan);
+            valGrp.appendChild(plusBtn);
+            top.appendChild(label);
+            top.appendChild(valGrp);
+            row.appendChild(top);
+            row.appendChild(slider);
+            card.appendChild(row);
+          });
+
+          frag.appendChild(card);
+        });
+
+        slidersHost.appendChild(frag);
+      }
+
+      function switchPage(page) {
+        currentPage = page;
+        document.querySelectorAll('.page-tab').forEach((el) => {
+          el.classList.toggle('active', el.getAttribute('data-page') === page);
+        });
+        renderPresetBar();
+        renderControls();
+        syncIframePage();
+      }
+
+      document.querySelectorAll('.page-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchPage(btn.getAttribute('data-page')));
+      });
+
+      document.querySelectorAll('.vp-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.vp-chip').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          phoneFrame.style.width = btn.getAttribute('data-w') + 'px';
+          phoneFrame.style.height = btn.getAttribute('data-h') + 'px';
+          setTimeout(pushToIframe, 240);
+        });
+      });
+
+      function setMobileCollapsed(collapsed) {
+        controlsPane.classList.toggle('collapsed', collapsed);
+        btnMobileReopen.classList.toggle('visible', collapsed);
+      }
+
+      btnMobileDrawer.addEventListener('click', () => setMobileCollapsed(true));
+      btnMobileReopen.addEventListener('click', () => setMobileCollapsed(false));
+
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        Object.keys(DEFAULTS).forEach((k) => { tuneState[k] = DEFAULTS[k]; });
+        saveState();
+        updateChangedBadge();
+        renderControls();
+        pushToIframe();
+        showToast('已全部恢复默认参数');
+      });
+
+      function buildExportText() {
+        const pageNames = { popover: '① 星星球弹窗', sanctuary: '② 我的星星罐', shelf: '③ 我的回忆架' };
+        const diffObj = {};
+        const lines = ['【软绵绵枕头大战 · UI 微调确认参数】'];
+        ['popover', 'sanctuary', 'shelf'].forEach((pk) => {
+          const changedInPage = [];
+          CONTROL_SCHEMA[pk].forEach((grp) => {
+            grp.items.forEach((it) => {
+              if (isModified(it.key)) {
+                diffObj[it.key] = tuneState[it.key];
+                changedInPage.push(
+                  '  - ' + it.label + ' (' + it.key + '): ' +
+                  fmtVal(it.def, it.step, it.unit) + ' → ' +
+                  fmtVal(tuneState[it.key], it.step, it.unit)
+                );
+              }
+            });
+          });
+          if (changedInPage.length > 0) {
+            lines.push('\n' + pageNames[pk] + '：');
+            changedInPage.forEach((l) => lines.push(l));
+          }
+        });
+        if (Object.keys(diffObj).length === 0) {
+          lines.push('\n（目前所有参数均为默认值，还没有拖动改动哦～）');
+        } else {
+          lines.push('\nJSON 参数：');
+          lines.push(JSON.stringify(diffObj));
+        }
+        return lines.join('\n');
+      }
+
+      async function doExport() {
+        const txt = buildExportText();
+        exportTextarea.value = txt;
+        exportModal.classList.add('open');
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast('已复制到剪贴板，直接粘贴发给我即可');
+        } catch (_) {
+          exportTextarea.select();
+          showToast('请点击下方框内全选复制～');
+        }
+      }
+
+      document.getElementById('btn-export').addEventListener('click', doExport);
+      document.getElementById('btn-close-export').addEventListener('click', () => exportModal.classList.remove('open'));
+      document.getElementById('btn-copy-modal').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(exportTextarea.value);
+          showToast('复制成功');
+        } catch (_) {
+          exportTextarea.select();
+          document.execCommand('copy');
+          showToast('已复制');
+        }
+      });
+
+      iframe.addEventListener('load', () => {
+        frameReady = true;
+        setTimeout(() => {
+          syncIframePage();
+          pushToIframe();
+        }, 280);
+      });
+
+      updateChangedBadge();
+      renderPresetBar();
+      renderControls();
+    })();
+  </script>
+</body>
+</html>

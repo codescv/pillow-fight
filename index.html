@@ -4980,16 +4980,29 @@
         });
       }
 
+      // Live UI Tuner visual overrides (100% no-op defaults during normal play!)
+      const PF_TUNE = {
+        sancPlankY: null,
+        sancPlankH: null,
+        sancBellyScale: 1.0,
+        sancGlassOutline: 0.58,
+        shelfShadowAlpha: 0.56
+      };
+
       // Oversized Plump Spherical Glass Belly sitting firmly on the Full-Width Cream-Honey Wood Plank!
       function getSanctuaryInteriorGeom(w, h) {
         const isLandscape = w > h;
         const cx = w * 0.5;
-        const plankTopY = isLandscape ? h * 0.675 : h * 0.668;
-        const plankH = isLandscape ? Math.max(30, h * 0.082) : Math.max(38, Math.min(52, h * 0.062));
+        const plankFrac = (PF_TUNE.sancPlankY !== null) ? (PF_TUNE.sancPlankY / 100) : (isLandscape ? 0.675 : 0.668);
+        const plankTopY = h * plankFrac;
+        const plankH = (PF_TUNE.sancPlankH !== null)
+          ? PF_TUNE.sancPlankH
+          : (isLandscape ? Math.max(30, h * 0.082) : Math.max(38, Math.min(52, h * 0.062)));
         const bellyBottomY = plankTopY + Math.round(plankH * 0.44);
-        const bellyR = isLandscape
+        const baseBellyR = isLandscape
           ? Math.min(w * 0.30, (bellyBottomY + 4) * 0.51)
           : Math.min(w * 0.72, (bellyBottomY + 6) * 0.50);
+        const bellyR = baseBellyR * (PF_TUNE.sancBellyScale || 1.0);
         const bellyCy = bellyBottomY - bellyR;
         const ceilY = Math.max(isLandscape ? h * 0.14 : h * 0.135, bellyCy - bellyR * 0.78);
         const maxHalfW = Math.min(w * 0.5 - 8, bellyR - 4);
@@ -6480,7 +6493,7 @@
         g.stroke();
 
         traceRoundJarBelly();
-        g.strokeStyle = 'rgba(136, 98, 92, 0.58)';
+        g.strokeStyle = 'rgba(136, 98, 92, ' + PF_TUNE.sancGlassOutline + ')';
         g.lineWidth = 2.1;
         g.stroke();
 
@@ -6974,9 +6987,10 @@
           svgEl('stop', { offset: '100%', 'stop-color': '#FFE18A', 'stop-opacity': '0' }, glowGrad);
         }
 
+        const shA = PF_TUNE.shelfShadowAlpha;
         const aoGrad = svgEl('radialGradient', { id: idPrefix + '-ao', cx: '50%', cy: '50%', r: '50%' }, defs);
-        svgEl('stop', { offset: '0%', 'stop-color': '#7A4B2A', 'stop-opacity': style === 'add' ? '0.34' : '0.56' }, aoGrad);
-        svgEl('stop', { offset: '62%', 'stop-color': '#8B5934', 'stop-opacity': style === 'add' ? '0.16' : '0.28' }, aoGrad);
+        svgEl('stop', { offset: '0%', 'stop-color': '#7A4B2A', 'stop-opacity': style === 'add' ? (shA * 0.60).toFixed(2) : shA.toFixed(2) }, aoGrad);
+        svgEl('stop', { offset: '62%', 'stop-color': '#8B5934', 'stop-opacity': style === 'add' ? (shA * 0.28).toFixed(2) : (shA * 0.50).toFixed(2) }, aoGrad);
         svgEl('stop', { offset: '100%', 'stop-color': '#8B5934', 'stop-opacity': '0' }, aoGrad);
 
         // Soft warm golden starlight glow pool kissing the bright creamy-yellow top surface
@@ -8921,6 +8935,154 @@
           if (breathMic.active) breathMic.pause();
         }
       });
+      // Same-origin Interactive UI Tuner Bridge (used exclusively by tuner.html)
+      let pfTunerStyleEl = null;
+      function pfSafeNum(v, lo, hi, fb) {
+        const n = Number(v);
+        if (!Number.isFinite(n)) return fb;
+        return Math.max(lo, Math.min(hi, n));
+      }
+      window.__pfTuner = {
+        apply(cfg) {
+          if (!cfg || typeof cfg !== 'object') return;
+          if (!pfTunerStyleEl) {
+            pfTunerStyleEl = document.createElement('style');
+            pfTunerStyleEl.id = 'pf-tuner-style';
+            document.head.appendChild(pfTunerStyleEl);
+          }
+          const prevPlankY = PF_TUNE.sancPlankY;
+          const prevPlankH = PF_TUNE.sancPlankH;
+          const prevBelly = PF_TUNE.sancBellyScale;
+          const prevShadow = PF_TUNE.shelfShadowAlpha;
+          const N = (k, lo, hi, fb) => pfSafeNum(cfg[k], lo, hi, fb);
+          PF_TUNE.sancPlankY = N('sancPlankY', 52, 78, 66.8);
+          PF_TUNE.sancPlankH = N('sancPlankH', 24, 72, 46);
+          PF_TUNE.sancBellyScale = N('sancBellyScale', 0.78, 1.18, 1.0);
+          PF_TUNE.sancGlassOutline = N('sancGlassOutline', 0.1, 0.95, 0.58);
+          PF_TUNE.shelfShadowAlpha = N('shelfShadowAlpha', 0.1, 0.95, 0.56);
+
+          const rules = [
+            '#popover-backdrop { background: rgba(58, 42, 54, ' + N('backdropOpacity', 0, 0.75, 0.16) + ') !important; }',
+            '#starjar-popover { width: min(' + N('popoverWidth', 260, 380, 334) + 'px, calc(100% - 8px)) !important; transform: translateY(' + N('popoverOffsetY', -90, 90, 0) + 'px) !important; }',
+            '#starjar-popover .globe-dome.star-dome { margin-bottom: ' + N('domeOverlapPct', -18, 6, -6.2) + '% !important; }',
+            '#starjar-popover .dome-bottom-pills { bottom: ' + N('domePillsBottomPct', 2, 36, 11.5) + '% !important; gap: ' + N('domePillsGap', 0, 20, 6) + 'px !important; }',
+            '#starjar-popover .hero-eyebrow { font-size: ' + N('eyebrowFont', 9, 15, 11.2) + 'px !important; }',
+            '#starjar-popover .globe-enter-pill { font-size: ' + N('domeEnterFont', 9, 16, 11.8) + 'px !important; }',
+            '#starjar-popover .pillow-card-content { padding: ' + N('cardPadTop', 10, 44, 28) + 'px ' + N('cardPadX', 10, 38, 25) + 'px ' + N('cardPadBot', 10, 44, 26) + 'px !important; gap: ' + N('cardGap', 4, 26, 12) + 'px !important; }',
+            '#starjar-popover .yield-strip { padding: ' + N('yieldPadY', 6, 22, 12) + 'px ' + N('yieldPadX', 8, 24, 13) + 'px !important; }',
+            '#starjar-popover .primary-story-btn { min-height: ' + N('primaryBtnH', 40, 74, 58) + 'px !important; font-size: ' + N('primaryBtnFont', 11, 18, 14.5) + 'px !important; }',
+            '#starjar-popover .soft-secondary-btn { min-height: ' + N('secBtnH', 28, 56, 42) + 'px !important; font-size: ' + N('secBtnFont', 10, 17, 13.4) + 'px !important; opacity: ' + N('secBtnOpacity', 0.35, 1, 1) + ' !important; }',
+
+            '#sanctuary-hud { padding: ' + N('sancHudTop', 4, 38, 14) + 'px ' + N('sancHudPadX', 6, 30, 14) + 'px 2px !important; }',
+            '#btn-open-memory-shelf, #btn-sanctuary-back { height: ' + N('sancEntryH', 28, 48, 38) + 'px !important; }',
+            '#btn-open-memory-shelf { font-size: ' + N('sancEntryFont', 10, 15, 12.6) + 'px !important; }',
+            '#sanctuary-hero-header { margin-top: ' + N('sancHeroTop', -12, 54, 10) + 'px !important; gap: ' + N('sancHeroGap', 0, 18, 4) + 'px !important; }',
+            '#sanctuary-header-title { font-size: ' + N('sancTitleFont', 15, 28, 21) + 'px !important; }',
+            '#sanctuary-top-whisper { font-size: ' + N('sancWhisperFont', 9.5, 16, 12.2) + 'px !important; }',
+            '#sanctuary-bottom { height: ' + N('sancBottomH', 18, 38, 27.5) + '% !important; padding-top: ' + N('sancPillTopPad', 0, 42, 12) + 'px !important; padding-bottom: ' + N('sancBottomPad', 4, 42, 14) + 'px !important; }',
+            '#sanctuary-bottom .sanc-bottom-top { gap: ' + N('sancHintGap', 2, 26, 8) + 'px !important; }',
+            '#sanc-unified-stat-pill { background: rgba(255, 250, 240, ' + N('sancPillBgAlpha', 0.2, 0.96, 0.62) + ') !important; transform: scale(' + N('sancPillScale', 0.78, 1.28, 1.0) + ') !important; }',
+            '#sanctuary-hint { font-size: ' + N('sancHintFont', 9, 14.5, 11) + 'px !important; color: rgba(114, 80, 68, ' + N('sancHintOpacity', 0.25, 1, 0.62) + ') !important; }',
+            '#btn-sanctuary-shake { width: ' + N('sancCloudW', 130, 236, 186) + 'px !important; height: ' + Math.round(N('sancCloudW', 130, 236, 186) * 0.44) + 'px !important; }',
+
+            '#shelf-hud { padding: ' + N('shelfHudTop', 4, 34, 12) + 'px ' + N('shelfHudPadX', 6, 30, 14) + 'px 0 !important; }',
+            '#shelf-title-wrap { margin-top: ' + N('shelfPlaqueOffsetY', -26, 30, -4) + 'px !important; margin-bottom: ' + N('shelfPlaqueGap', -20, 36, 0) + 'px !important; }',
+            '#shelf-title-plaque-img { width: min(' + N('shelfPlaqueW', 150, 310, 236) + 'px, 84%) !important; }',
+            '#shelf-stage { gap: ' + N('shelfRowGap', -8, 56, 14) + 'px !important; }',
+            '.shelf-row-card { width: min(' + N('shelfRowW', 260, 386, 352) + 'px, 96%) !important; margin-bottom: ' + N('shelfRowMarginBot', 6, 46, 24) + 'px !important; }',
+            '.shelf-row-jars { bottom: ' + N('shelfJarBottomPct', 8, 34, 18.5) + '% !important; gap: ' + N('shelfJarColGap', 0, 38, 8) + 'px !important; }',
+            '.shelf-jar-slot, .shelf-slot-empty-space { width: ' + N('shelfJarW', 80, 152, 118) + 'px !important; }',
+            '.shelf-row-stickers { top: ' + N('shelfTagTopPct', 66, 98, 79.5) + '% !important; gap: ' + N('shelfJarColGap', 0, 38, 8) + 'px !important; }',
+            '.jar-paper-tag, .jar-tag-placeholder { width: ' + N('shelfTagW', 100, 162, 134) + 'px !important; min-height: ' + N('shelfTagH', 32, 62, 45) + 'px !important; }',
+            '.jar-tag-num { font-size: ' + N('shelfTagNumFont', 15, 32, 23) + 'px !important; }',
+            '.jar-tag-title { font-size: ' + N('shelfTagTitleFont', 9, 14.5, 11) + 'px !important; }',
+            '.jar-tag-date { font-size: ' + N('shelfTagDateFont', 8, 13.5, 9.8) + 'px !important; }',
+            '#shelf-bottom { padding-bottom: ' + N('shelfBottomPad', 4, 38, 12) + 'px !important; gap: ' + N('shelfBottomGap', 2, 22, 6) + 'px !important; }',
+            '#shelf-hint { color: rgba(110, 78, 68, ' + N('shelfHintOpacity', 0.25, 1, 0.58) + ') !important; }',
+            '#btn-shelf-to-jar { width: ' + N('shelfCloudW', 130, 236, 186) + 'px !important; height: ' + Math.round(N('shelfCloudW', 130, 236, 186) * 0.44) + 'px !important; }'
+          ];
+          pfTunerStyleEl.textContent = rules.join('\n');
+
+          if (state.memoryShelfOpen && prevShadow !== PF_TUNE.shelfShadowAlpha) {
+            renderMemoryShelf();
+          }
+          if (state.sanctuaryOpen) {
+            if (prevPlankY !== PF_TUNE.sancPlankY || prevPlankH !== PF_TUNE.sancPlankH || prevBelly !== PF_TUNE.sancBellyScale) {
+              rebuildSanctuaryBodies(true);
+            }
+            renderSanctuary();
+          }
+        },
+        openPage(page, opts) {
+          const o = opts || {};
+          dismissBlowGuide();
+          setEasterPopoverOpen(false);
+          if (page === 'popover') {
+            closeMemoryShelf();
+            state.sanctuaryOpen = false;
+            jarSanctuaryEl.classList.remove('open');
+            state.feathersTotal = (o.feathers !== undefined) ? o.feathers : 319;
+            state.starCount = (o.stars !== undefined) ? o.stars : 4;
+            state.bigStarCount = (o.big !== undefined) ? o.big : 1;
+            updateFeatherUI(false);
+            syncStarJarUI();
+            setStarJarOpen(true);
+          } else if (page === 'sanctuary') {
+            closeMemoryShelf();
+            setStarJarOpen(false);
+            state.sealedJars = [
+              { id: 't1', style: 'round', title: '往日温柔夜晚', date: '2027.01', total: 20, big: 3, memories: [] }
+            ];
+            state.starCount = (o.stars !== undefined) ? o.stars : 4;
+            state.bigStarCount = (o.big !== undefined) ? o.big : 1;
+            state.starMemories = loadStarMemories(state.starCount, state.bigStarCount);
+            state.viewingArchiveIdx = -1;
+            state.sanctuaryOpen = true;
+            sanctuary.tiltBound = true;
+            jarSanctuaryEl.classList.add('open');
+            sanctuary.transition.mode = 'idle';
+            sanctuary.transition.t = 99;
+            sancHudEl.style.opacity = '1';
+            sancHeroHeaderEl.style.opacity = '1';
+            sancBottomEl.style.opacity = '1';
+            syncSanctuaryUI();
+            if (typeof btnSancTilt !== 'undefined' && btnSancTilt) {
+              btnSancTilt.classList.add('hidden');
+            }
+            resizeSanctuaryCanvas();
+            rebuildSanctuaryBodies(true);
+            renderSanctuary();
+          } else if (page === 'shelf') {
+            setStarJarOpen(false);
+            state.sanctuaryOpen = true;
+            jarSanctuaryEl.classList.add('open');
+            const jarMode = o.jars || 2;
+            if (jarMode === 1) {
+              state.sealedJars = [
+                { id: 't1', style: 'round', title: '往日温柔夜晚', date: '2027.01', total: 20, big: 3, memories: [] }
+              ];
+              state.starCount = 0;
+              state.bigStarCount = 0;
+            } else if (jarMode === 3) {
+              state.sealedJars = [
+                { id: 't1', style: 'round', title: '往日温柔夜晚', date: '2027.01', total: 20, big: 3, memories: [] },
+                { id: 't2', style: 'crescent', title: '星河听雨眠', date: '2027.01', total: 20, big: 3, memories: [] },
+                { id: 't3', style: 'hex', title: '岁末祈愿夜', date: '2027.02', total: 20, big: 3, memories: [] }
+              ];
+              state.starCount = 0;
+              state.bigStarCount = 0;
+            } else {
+              state.sealedJars = [
+                { id: 't1', style: 'round', title: '往日温柔夜晚', date: '2027.01', total: 20, big: 3, memories: [] }
+              ];
+              state.starCount = 4;
+              state.bigStarCount = 1;
+            }
+            openMemoryShelf();
+          }
+        }
+      };
+
       window.__pfSanctuaryDebug = () => ({
         melodyIndex: sanctuary.melodyIndex,
         noteParticles: sanctuary.noteParticles.length,

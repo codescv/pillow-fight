@@ -851,8 +851,8 @@
       const tuneState = loadState();
       let currentPage = 'home';
       let pageOpts = {
-        home: { worryOpen: true, splash: false, feathers: 552, stars: 7, big: 2 },
-        popover: { feathers: 319, stars: 4, big: 1 },
+        home: { worryOpen: true, splash: false, theme: 'day', feathers: 552, stars: 7, big: 2 },
+        popover: { feathers: 319, stars: 4, big: 1, easterPop: false },
         sanctuary: { stars: 4, big: 1 },
         shelf: { jars: 2 }
       };
@@ -968,9 +968,15 @@
 
         const defs = currentPage === 'home'
           ? [
-              { label: '默认收起态', active: !pageOpts.home.worryOpen && !pageOpts.home.splash, fn: () => { pageOpts.home = { ...pageOpts.home, worryOpen: false, splash: false }; } },
-              { label: '展开小烦恼面板', active: pageOpts.home.worryOpen && !pageOpts.home.splash, fn: () => { pageOpts.home = { ...pageOpts.home, worryOpen: true, splash: false }; } },
-              { label: '开场标题卡', active: Boolean(pageOpts.home.splash), fn: () => { pageOpts.home = { ...pageOpts.home, worryOpen: false, splash: true }; } }
+              { label: '收起态', active: !pageOpts.home.worryOpen && !pageOpts.home.splash, fn: () => { pageOpts.home = { ...pageOpts.home, worryOpen: false, splash: false }; } },
+              { label: '小烦恼', active: pageOpts.home.worryOpen && !pageOpts.home.splash, fn: () => { pageOpts.home = { ...pageOpts.home, worryOpen: true, splash: false }; } },
+              { label: '开场弹窗', active: Boolean(pageOpts.home.splash), fn: () => { pageOpts.home = { ...pageOpts.home, worryOpen: false, splash: true }; } },
+              { label: '晴日', active: pageOpts.home.theme === 'day' && !pageOpts.home.splash, fn: () => { pageOpts.home = { ...pageOpts.home, theme: 'day', splash: false }; } },
+              { label: '夜灯', active: pageOpts.home.theme === 'night' && !pageOpts.home.splash, fn: () => { pageOpts.home = { ...pageOpts.home, theme: 'night', splash: false }; } },
+              { label: '暖冬', active: pageOpts.home.theme === 'winter' && !pageOpts.home.splash, fn: () => { pageOpts.home = { ...pageOpts.home, theme: 'winter', splash: false }; } },
+              { label: '雨夜', active: pageOpts.home.theme === 'rain' && !pageOpts.home.splash, fn: () => { pageOpts.home = { ...pageOpts.home, theme: 'rain', splash: false }; } },
+              { label: '樱花', active: pageOpts.home.theme === 'sakura' && !pageOpts.home.splash, fn: () => { pageOpts.home = { ...pageOpts.home, theme: 'sakura', splash: false }; } },
+              { label: '海滩', active: pageOpts.home.theme === 'beach' && !pageOpts.home.splash, fn: () => { pageOpts.home = { ...pageOpts.home, theme: 'beach', splash: false }; } }
             ]
           : currentPage === 'shelf'
           ? [
@@ -984,8 +990,9 @@
               { label: '19 颗满星海', active: pageOpts.sanctuary.stars === 19, fn: () => { pageOpts.sanctuary = { stars: 19, big: 3 }; } }
             ]
           : [
-              { label: '319 羽毛 · 4星', active: pageOpts.popover.feathers === 319, fn: () => { pageOpts.popover = { feathers: 319, stars: 4, big: 1 }; } },
-              { label: '1500 羽毛满额', active: pageOpts.popover.feathers === 1500, fn: () => { pageOpts.popover = { feathers: 1500, stars: 4, big: 1 }; } }
+              { label: '319 羽毛 · 4星', active: !pageOpts.popover.easterPop && pageOpts.popover.feathers === 319, fn: () => { pageOpts.popover = { feathers: 319, stars: 4, big: 1, easterPop: false }; } },
+              { label: '1500 羽毛满额', active: !pageOpts.popover.easterPop && pageOpts.popover.feathers === 1500, fn: () => { pageOpts.popover = { feathers: 1500, stars: 4, big: 1, easterPop: false }; } },
+              { label: '1500 彩蛋弹窗', active: Boolean(pageOpts.popover.easterPop), fn: () => { pageOpts.popover = { feathers: 1520, stars: 4, big: 1, easterPop: true }; } }
             ];
 
         defs.forEach((d) => {

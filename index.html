@@ -321,7 +321,7 @@
       display: none;
       overflow-y: auto;
       touch-action: manipulation;
-      background: rgba(54, 38, 48, 0.30);
+      background: rgba(54, 38, 48, 0.48);
     }
 
     #popover-backdrop.open {
@@ -348,6 +348,11 @@
       100% { opacity: 1; transform: translateY(8px) scale(1); }
     }
 
+    @keyframes splashPopoverBloom {
+      0% { opacity: 0; transform: translateY(14px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(4px) scale(1); }
+    }
+
     .story-popover {
       position: relative;
       margin: auto;
@@ -367,16 +372,23 @@
 
     /* v24/v27 User-Tuned Unified Popover Geometry & Spacing (Star Jar + Easter Egg + Opening Title) */
     #starjar-popover,
-    #easter-popover,
-    #splash-popover {
+    #easter-popover {
       width: min(332px, calc(100% - 8px));
       transform: translateY(8px);
     }
 
-    #starjar-popover.open,
-    #easter-popover.open,
     #splash-popover {
+      width: min(332px, calc(100% - 8px));
+      transform: translateY(4px);
+    }
+
+    #starjar-popover.open,
+    #easter-popover.open {
       animation: starPopoverBloom 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #splash-popover {
+      animation: splashPopoverBloom 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Authentic Sliced Watercolor Arched Crystal Dome (scales smoothly on every phone width!) */
@@ -403,9 +415,9 @@
     }
 
     .globe-dome.splash-dome {
-      width: 96%;
+      width: 94%;
       aspect-ratio: 540 / 422;
-      margin: 0 auto -9.2%;
+      margin: 0 auto -11.6%;
     }
 
     .globe-dome .dome-art {
@@ -625,18 +637,18 @@
     }
 
     #starjar-popover .pillow-card-content {
-      padding: 42px 32px 38px;
+      padding: 42px 42px 38px;
       gap: 16px;
     }
 
     #easter-popover .pillow-card-content {
-      padding: 40px 30px 38px;
+      padding: 40px 34px 38px;
       gap: 15px;
     }
 
     #splash-popover .pillow-card-content {
-      padding: 34px 28px 30px;
-      gap: 13px;
+      padding: 32px 40px 44px;
+      gap: 12px;
     }
 
     .popover-title {
@@ -674,7 +686,7 @@
 
     .yield-strip {
       width: 100%;
-      padding: 16px 13px;
+      padding: 16px 10px;
       border-radius: 15px;
       background: rgba(252, 241, 216, 0.62);
       border: 1.3px solid rgba(216, 180, 134, 0.52);
@@ -741,9 +753,9 @@
     }
 
     .yield-note {
-      font-size: 10.6px;
+      font-size: 10.1px;
       line-height: 1.48;
-      letter-spacing: -0.15px;
+      letter-spacing: -0.2px;
       color: #856659;
       margin: 0;
       text-align: center;
@@ -812,11 +824,10 @@
 
     /* Soft Warm Pill-Backed Secondary Button Tucked Cleanly INSIDE the Stitched Pillow Border */
     .soft-secondary-btn {
-      width: calc(100% - 24px);
-      max-width: 244px;
+      width: min(224px, 100%);
       margin: 0 auto;
       min-height: 40px;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1.3px solid rgba(186, 156, 136, 0.46);
       background: rgba(244, 232, 214, 0.78);
@@ -844,8 +855,11 @@
       background: rgba(148, 128, 178, 0.16);
     }
 
+    /* Unified Highlighted Long Bolster CTA Width across ALL popovers (90% of splash 252px inner = 227px!) */
     #starjar-popover .primary-story-btn,
     #easter-popover .primary-story-btn {
+      width: min(227px, 100%);
+      margin: 0 auto;
       min-height: 48px;
       font-size: 13px;
     }
@@ -856,6 +870,8 @@
     }
 
     #splash-popover .primary-story-btn {
+      width: 90%;
+      margin: 0 auto;
       min-height: 50px;
       font-size: 13.8px;
     }
@@ -1245,7 +1261,7 @@
 
     #btn-sanctuary-seal {
       pointer-events: auto;
-      width: min(258px, calc(100% - 28px));
+      width: min(227px, calc(100% - 28px));
       min-height: 40px;
       padding: 7px 34px 9px 22px;
       font-size: 12.2px;
@@ -1365,7 +1381,7 @@
     }
 
     #shelf-title-plaque-img {
-      width: min(234px, 84%);
+      width: min(244px, 84%);
       aspect-ratio: 900 / 378;
       height: auto;
       display: block;
@@ -1599,11 +1615,16 @@
       position: relative;
       z-index: 6;
       flex-shrink: 0;
-      padding: 4px 16px 36px;
+      padding: 4px 16px 45px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 34px;
+    }
+
+    #btn-shelf-to-jar {
+      width: 188px;
+      height: 83px;
     }
 
     #shelf-hint {
@@ -2938,13 +2959,13 @@
     }
 
     #shelf-title-wrap {
-      margin-top: calc(14px + env(safe-area-inset-top));
-      margin-bottom: clamp(4px, 1.5vh, 18px);
-      padding: 0 56px 0;
+      margin-top: calc(20px + env(safe-area-inset-top));
+      margin-bottom: clamp(8px, 2.6vh, 26px);
+      padding: 0 42px 0;
     }
 
     #shelf-title-plaque-img {
-      width: min(216px, 60%);
+      width: min(244px, 84%);
     }
 
     #shelf-stage {
@@ -2961,8 +2982,8 @@
     }
 
     #shelf-bottom {
-      padding: 4px 16px calc(16px + env(safe-area-inset-bottom));
-      gap: clamp(8px, 1.6vh, 14px);
+      padding: 4px 16px calc(45px + env(safe-area-inset-bottom));
+      gap: 34px;
     }
 
     /* Real iPhone Safari/Chrome visible height (~630px-730px with top URL bar + bottom nav bar!) */
@@ -3028,7 +3049,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px 12px;
-      background: rgba(54, 38, 48, 0.30);
+      background: rgba(54, 38, 48, 0.48);
       cursor: pointer;
       touch-action: manipulation;
       opacity: 1;
@@ -3055,7 +3076,7 @@
 
     .splash-dome-eyebrow {
       position: absolute;
-      top: 30.5%;
+      top: 34%;
       left: 50%;
       transform: translateX(-50%);
       z-index: 2;
@@ -3067,7 +3088,7 @@
       background: rgba(255, 250, 240, 0.54);
       border: 1px solid rgba(255, 248, 236, 0.80);
       color: #6F5368;
-      font-size: 10.2px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.6px;
       white-space: nowrap;
@@ -3093,7 +3114,7 @@
 
     .splash-clean-sub {
       margin: 0 0 4px;
-      font-size: 12.6px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.5;
       letter-spacing: 0.3px;
@@ -10307,22 +10328,22 @@
             '#worry-picker-panel { width: min(' + N('worryPanelW', 228, 356, 300) + 'px, calc(100% - 12px)) !important; padding: ' + N('worryPanelPad', 6, 26, 18) + 'px ' + (N('worryPanelPad', 6, 26, 18) + 1) + 'px !important; }',
             '.mood-chip { height: ' + N('worryChipH', 22, 44, 36) + 'px !important; font-size: ' + N('worryChipFont', 9, 15, 11.2) + 'px !important; }',
             '#worry-custom-input, #btn-worry-submit { height: ' + N('worryInputH', 22, 44, 36) + 'px !important; }',
-            '#popover-backdrop { background: rgba(54, 38, 48, ' + N('backdropOpacity', 0, 0.75, 0.30) + ') !important; }',
-            '#title-splash { background: rgba(54, 38, 48, ' + N('splashBackdrop', 0, 0.75, 0.30) + ') !important; }',
-            '#splash-popover { width: min(' + N('splashWidth', 260, 380, 332) + 'px, calc(100% - 8px)) !important; transform: translateY(' + N('splashOffsetY', -90, 90, 8) + 'px) !important; }',
-            '#splash-popover .globe-dome.splash-dome { width: ' + N('splashDomeW', 72, 100, 96) + '% !important; margin-bottom: ' + N('splashDomeOverlap', -18, 6, -9.2) + '% !important; }',
-            '.splash-dome-eyebrow { top: ' + N('splashEyebrowTop', 8, 56, 30.5) + '% !important; font-size: ' + N('splashEyebrowFont', 8, 15, 10.2) + 'px !important; }',
-            '#splash-popover .pillow-card-content { padding: ' + N('splashCardPadTop', 10, 60, 34) + 'px ' + N('splashCardPadX', 10, 48, 28) + 'px ' + N('splashCardPadBot', 10, 60, 30) + 'px !important; gap: ' + N('splashCardGap', 2, 28, 13) + 'px !important; }',
+            '#popover-backdrop { background: rgba(54, 38, 48, ' + N('backdropOpacity', 0, 0.75, 0.48) + ') !important; }',
+            '#title-splash { background: rgba(54, 38, 48, ' + N('splashBackdrop', 0, 0.75, 0.48) + ') !important; }',
+            '#splash-popover { width: min(' + N('splashWidth', 260, 380, 332) + 'px, calc(100% - 8px)) !important; transform: translateY(' + N('splashOffsetY', -90, 90, 4) + 'px) !important; }',
+            '#splash-popover .globe-dome.splash-dome { width: ' + N('splashDomeW', 72, 100, 94) + '% !important; margin-bottom: ' + N('splashDomeOverlap', -18, 6, -11.6) + '% !important; }',
+            '.splash-dome-eyebrow { top: ' + N('splashEyebrowTop', 8, 56, 34.0) + '% !important; font-size: ' + N('splashEyebrowFont', 8, 15, 10.0) + 'px !important; }',
+            '#splash-popover .pillow-card-content { padding: ' + N('splashCardPadTop', 10, 60, 32) + 'px ' + N('splashCardPadX', 10, 52, 40) + 'px ' + N('splashCardPadBot', 10, 64, 44) + 'px !important; gap: ' + N('splashCardGap', 2, 28, 12) + 'px !important; }',
             '.splash-logo-img { width: min(' + N('splashLogoW', 140, 296, 262) + 'px, 100%) !important; }',
-            '.splash-clean-sub { font-size: ' + N('splashSubFont', 9, 17, 12.6) + 'px !important; margin-bottom: ' + N('splashSubGap', 0, 24, 4) + 'px !important; }',
-            '#btn-splash-start { width: ' + N('splashBtnWidthPct', 50, 100, 100) + '% !important; min-height: ' + N('splashBtnH', 36, 74, 50) + 'px !important; font-size: ' + N('splashBtnFont', 10, 18, 13.8) + 'px !important; padding-left: ' + N('splashBtnPadLeft', 8, 44, 20) + 'px !important; padding-right: ' + N('splashBtnPadRight', 10, 52, 28) + 'px !important; }',
+            '.splash-clean-sub { font-size: ' + N('splashSubFont', 9, 17, 12.0) + 'px !important; margin-bottom: ' + N('splashSubGap', 0, 24, 4) + 'px !important; }',
+            '#btn-splash-start { width: ' + N('splashBtnWidthPct', 50, 100, 90) + '% !important; min-height: ' + N('splashBtnH', 36, 74, 50) + 'px !important; font-size: ' + N('splashBtnFont', 10, 18, 13.8) + 'px !important; padding-left: ' + N('splashBtnPadLeft', 8, 44, 20) + 'px !important; padding-right: ' + N('splashBtnPadRight', 10, 52, 28) + 'px !important; }',
             '#starjar-popover { width: min(' + N('popoverWidth', 260, 380, 332) + 'px, calc(100% - 8px)) !important; transform: translateY(' + N('popoverOffsetY', -90, 90, 8) + 'px) !important; }',
             '#starjar-popover .globe-dome.star-dome { margin-bottom: ' + N('domeOverlapPct', -18, 6, -7.2) + '% !important; }',
             '#starjar-popover .dome-bottom-pills { bottom: ' + N('domePillsBottomPct', 2, 36, 8.5) + '% !important; gap: ' + N('domePillsGap', 0, 24, 12) + 'px !important; }',
             '#starjar-popover .hero-eyebrow { font-size: ' + N('eyebrowFont', 8.5, 15, 10.0) + 'px !important; }',
             '#starjar-popover .globe-enter-pill { font-size: ' + N('domeEnterFont', 9, 16, 13.6) + 'px !important; }',
-            '#starjar-popover .pillow-card-content { padding: ' + N('cardPadTop', 10, 60, 42) + 'px ' + N('cardPadX', 10, 44, 32) + 'px ' + N('cardPadBot', 10, 56, 38) + 'px !important; gap: ' + N('cardGap', 4, 28, 16) + 'px !important; }',
-            '#starjar-popover .yield-strip { padding: ' + N('yieldPadY', 6, 26, 16) + 'px ' + N('yieldPadX', 8, 24, 13) + 'px !important; }',
+            '#starjar-popover .pillow-card-content { padding: ' + N('cardPadTop', 10, 60, 42) + 'px ' + N('cardPadX', 10, 52, 42) + 'px ' + N('cardPadBot', 10, 56, 38) + 'px !important; gap: ' + N('cardGap', 4, 28, 16) + 'px !important; }',
+            '#starjar-popover .yield-strip { padding: ' + N('yieldPadY', 6, 26, 16) + 'px ' + N('yieldPadX', 6, 24, 10) + 'px !important; }',
             '#starjar-popover .primary-story-btn { min-height: ' + N('primaryBtnH', 36, 74, 48) + 'px !important; font-size: ' + N('primaryBtnFont', 10.5, 18, 13.0) + 'px !important; }',
             '#starjar-popover .soft-secondary-btn { min-height: ' + N('secBtnH', 28, 56, 42) + 'px !important; font-size: ' + N('secBtnFont', 10, 17, 13.0) + 'px !important; opacity: ' + N('secBtnOpacity', 0.35, 1, 1) + ' !important; }',
 
@@ -10340,7 +10361,7 @@
 
             '#shelf-hud { padding: ' + N('shelfHudTop', 4, 34, 12) + 'px ' + N('shelfHudPadX', 6, 30, 14) + 'px 0 !important; }',
             '#shelf-title-wrap { margin-top: ' + N('shelfPlaqueOffsetY', -26, 48, 20) + 'px !important; margin-bottom: ' + N('shelfPlaqueGap', -20, 56, 36) + 'px !important; }',
-            '#shelf-title-plaque-img { width: min(' + N('shelfPlaqueW', 150, 310, 234) + 'px, 84%) !important; }',
+            '#shelf-title-plaque-img { width: min(' + N('shelfPlaqueW', 150, 310, 244) + 'px, 84%) !important; }',
             '#shelf-stage { gap: ' + N('shelfRowGap', -8, 56, 24) + 'px !important; }',
             '.shelf-row-card { width: min(' + N('shelfRowW', 260, 386, 340) + 'px, 96%) !important; margin-bottom: ' + N('shelfRowMarginBot', 6, 46, 24) + 'px !important; }',
             '.shelf-row-jars { bottom: ' + N('shelfJarBottomPct', 8, 34, 16.0) + '% !important; gap: ' + N('shelfJarColGap', 0, 38, 12) + 'px !important; }',
@@ -10350,9 +10371,9 @@
             '.jar-tag-num { font-size: ' + N('shelfTagNumFont', 15, 34, 28.0) + 'px !important; }',
             '.jar-tag-title { font-size: ' + N('shelfTagTitleFont', 9, 14.5, 11.8) + 'px !important; }',
             '.jar-tag-date { font-size: ' + N('shelfTagDateFont', 8, 13.5, 9.4) + 'px !important; }',
-            '#shelf-bottom { padding-bottom: ' + N('shelfBottomPad', 4, 56, 36) + 'px !important; gap: ' + N('shelfBottomGap', 2, 36, 20) + 'px !important; }',
+            '#shelf-bottom { padding-bottom: ' + N('shelfBottomPad', 4, 60, 45) + 'px !important; gap: ' + N('shelfBottomGap', 2, 46, 34) + 'px !important; }',
             '#shelf-hint { color: rgba(110, 78, 68, ' + N('shelfHintOpacity', 0.2, 1, 0.58) + ') !important; }',
-            '#btn-shelf-to-jar { width: ' + N('shelfCloudW', 130, 236, 186) + 'px !important; height: ' + Math.round(N('shelfCloudW', 130, 236, 186) * 0.44) + 'px !important; }'
+            '#btn-shelf-to-jar { width: ' + N('shelfCloudW', 130, 236, 188) + 'px !important; height: ' + Math.round(N('shelfCloudW', 130, 236, 188) * 0.44) + 'px !important; }'
           ];
           pfTunerStyleEl.textContent = rules.join('\n');
 

@@ -232,17 +232,17 @@
 
     .page-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
     }
 
     .page-tab {
       border: 1.4px solid var(--line);
       background: #FFFDF8;
       color: var(--ink-soft);
-      font-size: 11.2px;
+      font-size: 10.6px;
       font-weight: 800;
-      padding: 6px 4px;
+      padding: 6px 2px;
       border-radius: 11px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -605,7 +605,8 @@
           <span class="changed-pill" id="changed-badge">已改动 0 项</span>
         </div>
         <div class="page-tabs">
-          <button type="button" class="page-tab active" data-page="home">首页与烦恼</button>
+          <button type="button" class="page-tab active" data-page="splash">开场弹窗</button>
+          <button type="button" class="page-tab" data-page="home">首页</button>
           <button type="button" class="page-tab" data-page="popover">星星弹窗</button>
           <button type="button" class="page-tab" data-page="sanctuary">星星罐</button>
           <button type="button" class="page-tab" data-page="shelf">回忆架</button>
@@ -638,7 +639,7 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = 'pf_ui_tuner_v6';
+      const STORAGE_KEY = 'pf_ui_tuner_v7';
 
       const COLOR_SWATCHES = [
         { hex: '#B59886', name: '浅奶咖（默认）' },
@@ -650,6 +651,42 @@
       ];
 
       const CONTROL_SCHEMA = {
+        splash: [
+          {
+            group: '「轻轻开始 · 丢个枕头」按钮',
+            items: [
+              { key: 'splashBtnWidthPct', label: '按钮宽度（占比）', min: 55, max: 100, step: 1, def: 100, unit: '%' },
+              { key: 'splashBtnH', label: '按钮高度', min: 38, max: 70, step: 1, def: 50, unit: 'px' },
+              { key: 'splashBtnFont', label: '按钮文字字号', min: 10.5, max: 17, step: 0.2, def: 13.8, unit: 'px' },
+              { key: 'splashBtnPadLeft', label: '按钮文字左边距', min: 8, max: 40, step: 1, def: 20, unit: 'px' },
+              { key: 'splashBtnPadRight', label: '按钮文字右边距（避开星芒）', min: 10, max: 48, step: 1, def: 28, unit: 'px' }
+            ]
+          },
+          {
+            group: '下半部枕头卡片与标题文案',
+            items: [
+              { key: 'splashLogoW', label: '「软绵绵枕头大战」主图宽度', min: 160, max: 290, step: 2, def: 262, unit: 'px' },
+              { key: 'splashSubFont', label: '副标题字号', min: 9.5, max: 16, step: 0.2, def: 12.6, unit: 'px' },
+              { key: 'splashSubGap', label: '副标题与按钮间距', min: 0, max: 22, step: 1, def: 4, unit: 'px' },
+              { key: 'splashCardPadTop', label: '卡片顶部内边距', min: 12, max: 56, step: 1, def: 34, unit: 'px' },
+              { key: 'splashCardPadBot', label: '卡片底部内边距', min: 12, max: 56, step: 1, def: 30, unit: 'px' },
+              { key: 'splashCardPadX', label: '卡片左右内边距', min: 12, max: 44, step: 1, def: 28, unit: 'px' },
+              { key: 'splashCardGap', label: '卡片内各元素间距', min: 4, max: 26, step: 1, def: 13, unit: 'px' }
+            ]
+          },
+          {
+            group: '上半部水晶球与整体位置',
+            items: [
+              { key: 'splashWidth', label: '弹窗整体宽度', min: 276, max: 372, step: 2, def: 332, unit: 'px' },
+              { key: 'splashOffsetY', label: '弹窗整体上下偏移', min: -80, max: 80, step: 1, def: 8, unit: 'px' },
+              { key: 'splashBackdrop', label: '背景遮罩暗度', min: 0.0, max: 0.65, step: 0.02, def: 0.30, unit: '' },
+              { key: 'splashDomeW', label: '水晶球宽度占比', min: 76, max: 100, step: 1, def: 96, unit: '%' },
+              { key: 'splashDomeOverlap', label: '球体与下卡重叠度', min: -16, max: 4, step: 0.4, def: -9.2, unit: '%' },
+              { key: 'splashEyebrowTop', label: '「睡前·摸鱼解压小铺」上下位置', min: 10, max: 50, step: 0.5, def: 30.5, unit: '%' },
+              { key: 'splashEyebrowFont', label: '小标签字号', min: 8.5, max: 14, step: 0.2, def: 10.2, unit: 'px' }
+            ]
+          }
+        ],
         home: [
           {
             group: '全局手绘边框颜色与粗细（同步首页/子页）',
@@ -849,8 +886,9 @@
       }
 
       const tuneState = loadState();
-      let currentPage = 'home';
+      let currentPage = 'splash';
       let pageOpts = {
+        splash: { theme: 'day', feathers: 319, stars: 11, big: 2 },
         home: { worryOpen: true, splash: false, theme: 'day', feathers: 552, stars: 7, big: 2 },
         popover: { feathers: 319, stars: 4, big: 1, easterPop: false },
         sanctuary: { stars: 4, big: 1 },
@@ -966,7 +1004,16 @@
         lbl.textContent = '场景预览：';
         presetBar.appendChild(lbl);
 
-        const defs = currentPage === 'home'
+        const defs = currentPage === 'splash'
+          ? [
+              { label: '晴日背景', active: pageOpts.splash.theme === 'day', fn: () => { pageOpts.splash = { ...pageOpts.splash, theme: 'day' }; } },
+              { label: '夜灯背景', active: pageOpts.splash.theme === 'night', fn: () => { pageOpts.splash = { ...pageOpts.splash, theme: 'night' }; } },
+              { label: '暖冬背景', active: pageOpts.splash.theme === 'winter', fn: () => { pageOpts.splash = { ...pageOpts.splash, theme: 'winter' }; } },
+              { label: '雨夜背景', active: pageOpts.splash.theme === 'rain', fn: () => { pageOpts.splash = { ...pageOpts.splash, theme: 'rain' }; } },
+              { label: '樱花背景', active: pageOpts.splash.theme === 'sakura', fn: () => { pageOpts.splash = { ...pageOpts.splash, theme: 'sakura' }; } },
+              { label: '海滩背景', active: pageOpts.splash.theme === 'beach', fn: () => { pageOpts.splash = { ...pageOpts.splash, theme: 'beach' }; } }
+            ]
+          : currentPage === 'home'
           ? [
               { label: '收起态', active: !pageOpts.home.worryOpen && !pageOpts.home.splash, fn: () => { pageOpts.home = { ...pageOpts.home, worryOpen: false, splash: false }; } },
               { label: '小烦恼', active: pageOpts.home.worryOpen && !pageOpts.home.splash, fn: () => { pageOpts.home = { ...pageOpts.home, worryOpen: true, splash: false }; } },
@@ -1233,10 +1280,10 @@
       });
 
       function buildExportText() {
-        const pageNames = { home: '⓪ 首页与小烦恼', popover: '① 星星球弹窗', sanctuary: '② 我的星星罐', shelf: '③ 我的回忆架' };
+        const pageNames = { splash: '★ 开场弹窗', home: '⓪ 首页与小烦恼', popover: '① 星星球弹窗', sanctuary: '② 我的星星罐', shelf: '③ 我的回忆架' };
         const diffObj = {};
         const lines = ['【软绵绵枕头大战 · UI 微调确认参数】'];
-        ['home', 'popover', 'sanctuary', 'shelf'].forEach((pk) => {
+        ['splash', 'home', 'popover', 'sanctuary', 'shelf'].forEach((pk) => {
           const changedInPage = [];
           CONTROL_SCHEMA[pk].forEach((grp) => {
             grp.items.forEach((it) => {

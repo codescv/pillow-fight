@@ -1221,10 +1221,10 @@
 
     #btn-sanctuary-seal {
       pointer-events: auto;
-      width: min(268px, calc(100% - 24px));
-      min-height: 44px;
-      padding: 8px 22px 10px 16px;
-      font-size: 12.4px;
+      width: min(258px, calc(100% - 28px));
+      min-height: 40px;
+      padding: 7px 34px 9px 22px;
+      font-size: 12.2px;
     }
 
     .sanc-cta-stack {
@@ -3011,7 +3011,7 @@
 
     .splash-dome-eyebrow {
       position: absolute;
-      top: 17.5%;
+      top: 30.5%;
       left: 50%;
       transform: translateX(-50%);
       z-index: 2;
@@ -5365,7 +5365,7 @@
             { key: 'pileRPlaid',     nx: 0.500, ny: 0.494, relW: 0.39, baseRot:  0.01, hitR: 0.17, k: 122, d: 8.8 },
             { key: 'pileRMoon',      nx: 0.225, ny: 0.526, relW: 0.35, baseRot: -0.08, hitR: 0.16, k: 142, d: 9.0 },
             { key: 'pileRDrop',      nx: 0.775, ny: 0.526, relW: 0.35, baseRot:  0.08, hitR: 0.16, k: 138, d: 9.0 },
-            { key: 'pileRKnit',      nx: 0.185, ny: 0.584, relW: 0.39, baseRot: -0.04, hitR: 0.19, k: 115, d: 8.2 },
+            { key: 'pileRKnit',      nx: 0.185, ny: 0.584, relW: 0.40, baseRot: -0.04, baseSy: 0.84, seatCrease: 0.65, hitR: 0.19, k: 115, d: 8.2 },
             { key: 'pileRPlaid',     nx: 0.815, ny: 0.584, relW: 0.40, baseRot:  0.04, hitR: 0.20, k: 108, d: 8.0 },
             { key: 'pileRainCloud',  nx: 0.500, ny: 0.518, relW: 0.41, baseRot:  0.00, hitR: 0.19, k: 154, d: 8.2 }
           ];
@@ -5389,9 +5389,9 @@
             { key: 'pileBLavStripe', nx: 0.855, ny: 0.432, relW: 0.35, baseRot:  0.09, hitR: 0.16, k: 138, d: 9.0 },
             { key: 'pileBStripe',    nx: 0.250, ny: 0.490, relW: 0.37, baseRot: -0.08, hitR: 0.16, k: 132, d: 8.8 },
             { key: 'pileBStarfish',  nx: 0.750, ny: 0.490, relW: 0.36, baseRot:  0.08, hitR: 0.16, k: 138, d: 8.9 },
-            { key: 'pileBCoral',     nx: 0.195, ny: 0.558, relW: 0.40, baseRot: -0.05, hitR: 0.19, k: 115, d: 8.2 },
-            { key: 'pileBLavRuffle', nx: 0.805, ny: 0.558, relW: 0.40, baseRot:  0.05, hitR: 0.19, k: 110, d: 8.1 },
-            { key: 'pileBeachShell', nx: 0.500, ny: 0.504, relW: 0.41, baseRot:  0.00, hitR: 0.19, k: 152, d: 8.2 }
+            { key: 'pileBCoral',     nx: 0.205, ny: 0.556, relW: 0.44, baseRot: -0.06, baseSy: 0.72, seatCrease: 1.0, hitR: 0.19, k: 115, d: 8.2 },
+            { key: 'pileBLavRuffle', nx: 0.795, ny: 0.556, relW: 0.44, baseRot:  0.06, baseSy: 0.72, seatCrease: 1.0, hitR: 0.19, k: 110, d: 8.1 },
+            { key: 'pileBeachShell', nx: 0.500, ny: 0.504, relW: 0.41, baseRot:  0.00, seatCrease: 0.70, hitR: 0.19, k: 152, d: 8.2 }
           ];
         }
         // Day / Night full 8-pillow headboard stack with Smiling Yellow Cloud Pillow in Hero C-Spot!
@@ -6255,7 +6255,7 @@
             btnSancShakeSub.classList.remove('show');
             const y = calcStarYield(state.feathersTotal);
             if (y.total >= 1) {
-              btnSancSeal.textContent = '此刻有 ' + state.feathersTotal + ' 羽毛 · 封存 ' + y.total + ' 颗星';
+              btnSancSeal.textContent = '化作流星 · 封存 ' + y.total + ' 颗星';
               btnSancSeal.classList.remove('hidden');
             } else {
               btnSancSeal.classList.add('hidden');
@@ -11306,8 +11306,27 @@
           const x = px + pp.sx.v;
           const y = py + pp.sy.v;
           const rot = pp.baseRot + Math.max(-0.28, Math.min(0.28, pp.sr.v));
+          const baseSy = pp.baseSy || 1;
           const sx = Math.max(0.82, Math.min(1.26, pp.sqX.v));
-          const sy = Math.max(0.70, Math.min(1.18, pp.sqY.v));
+          const sy = Math.max(0.70, Math.min(1.18, pp.sqY.v)) * baseSy;
+
+          if (pp.seatCrease) {
+            const natW = sp.naturalWidth || sp.width || 1;
+            const natH = sp.naturalHeight || sp.height || 1;
+            const bh = bw * (natH / natW) * baseSy;
+            ctx.save();
+            ctx.translate(x, y + bh * 0.41);
+            ctx.rotate(rot * 0.4);
+            const cg = ctx.createRadialGradient(0, 0, bw * 0.06, 0, 0, bw * 0.44);
+            cg.addColorStop(0, 'rgba(136, 112, 96, ' + (0.26 * pp.seatCrease) + ')');
+            cg.addColorStop(0.65, 'rgba(154, 130, 114, ' + (0.13 * pp.seatCrease) + ')');
+            cg.addColorStop(1, 'rgba(154, 130, 114, 0)');
+            ctx.fillStyle = cg;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, bw * 0.44, bh * 0.19, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
 
           drawImgCentered(sp, x, y, bw, rot, sx, sy, 1);
         }

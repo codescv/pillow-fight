@@ -2305,31 +2305,611 @@
         font-size: 13px;
       }
     }
+
+    /* =========================================================================
+       v25 Global Flat Hand-Drawn Colored-Pencil UI System (ZERO shadows, organic
+       human-drawn pebble circles & slightly imperfect capsules, Xiaohongshu safe-area ready)
+       ========================================================================= */
+    :root {
+      --sketch-fill: rgba(255, 249, 238, 0.94);
+      --sketch-ink: #8D6C5E;
+      --sketch-text: #725144;
+    }
+
+    body.night {
+      --sketch-fill: rgba(252, 238, 222, 0.88);
+      --sketch-ink: #7F5F54;
+      --sketch-text: #6B4A3E;
+    }
+
+    body.winter {
+      --sketch-fill: rgba(255, 246, 232, 0.92);
+      --sketch-ink: #8A6552;
+      --sketch-text: #6E4A39;
+    }
+
+    /* Shared inline hand-drawn organic SVG outline behind buttons & pills (ZERO drop-shadow!) */
+    .sketch-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: visible;
+    }
+
+    .sketch-fg {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Unified Home Top HUD (safe-area aware for Xiaohongshu Mini Tool + iPhone Safari) */
+    #top-hud {
+      top: calc(8px + env(safe-area-inset-top));
+      left: 14px;
+      right: 14px;
+      height: 38px;
+      gap: 6px;
+    }
+
+    .hud-left {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      height: 36px;
+      padding: 0 13px;
+      pointer-events: auto;
+    }
+
+    #meter-pill {
+      position: relative;
+      z-index: 1;
+      background-image: none !important;
+      background: transparent;
+      height: 34px;
+      padding: 0 9px 0 0;
+      gap: 6px;
+      filter: none;
+      box-shadow: none;
+      color: var(--sketch-text);
+      font-size: 11.8px;
+      font-weight: 800;
+      border-right: 1.3px dashed rgba(141, 108, 94, 0.42);
+    }
+
+    body.night #meter-pill {
+      filter: none;
+    }
+
+    #meter-pill.glow {
+      transform: scale(1.04);
+      filter: none;
+    }
+
+    .meter-track {
+      width: 44px;
+      height: 7px;
+      border-radius: 999px;
+      background: #F3E5D2;
+      border: 1.2px solid rgba(141, 108, 94, 0.56);
+    }
+
+    .meter-fill {
+      background: linear-gradient(90deg, #F5B8C6, #F7D98C);
+    }
+
+    #feather-pill {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      height: 34px;
+      min-width: auto;
+      margin-left: 0;
+      padding: 0 0 0 9px;
+      gap: 4px;
+      border-radius: 0;
+      font-size: 12.2px;
+      color: var(--sketch-text);
+      animation: none;
+    }
+
+    #feather-pill.near-easter {
+      animation: none;
+    }
+
+    #feather-icon-img {
+      display: none !important;
+    }
+
+    .sketch-feather-svg {
+      width: 15px;
+      height: 15px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* 3 Hand-Drawn Organic Pebble Icon Buttons (NOT compass circles, ZERO shadows!) */
+    .hud-right {
+      gap: 6px;
+    }
+
+    .art-icon-btn {
+      position: relative;
+      width: 37px;
+      height: 37px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      filter: none;
+    }
+
+    .art-icon-btn img {
+      position: relative;
+      z-index: 1;
+      width: 21px;
+      height: 21px;
+      object-fit: contain;
+      filter: none;
+    }
+
+    #btn-starjar.star-ready img {
+      animation: none;
+      transform: scale(1.06);
+    }
+
+    #btn-starjar.jar-receiving img {
+      filter: none;
+    }
+
+    #starjar-badge {
+      z-index: 2;
+      bottom: -3px;
+      right: -3px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      font-size: 9.8px;
+      font-weight: 900;
+      background: #F9DC98;
+      color: #6B462C;
+      border: 1.5px solid var(--sketch-ink);
+      box-shadow: none;
+      border-radius: 9px 10px 8px 11px / 10px 8px 11px 9px;
+    }
+
+    .art-icon-btn.muted::after {
+      z-index: 2;
+      width: 20px;
+      height: 2px;
+      box-shadow: none;
+      background: var(--sketch-ink);
+    }
+
+    /* Global Back Button (Pure Hand-Drawn Curved Arrow '<' inside Organic Pebble, ZERO shadow!) */
+    #sanctuary-hud {
+      padding: calc(10px + env(safe-area-inset-top)) 14px 2px;
+    }
+
+    .sanc-pill-btn,
+    #btn-sanctuary-back,
+    #btn-shelf-back {
+      position: relative;
+      background-image: none !important;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      filter: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      width: 39px;
+      min-width: 39px;
+      height: 39px;
+      padding: 0;
+      color: var(--sketch-text);
+    }
+
+    .sanc-pill-btn:active,
+    #btn-sanctuary-back:active,
+    #btn-shelf-back:active,
+    #btn-open-memory-shelf:active {
+      transform: scale(0.93);
+    }
+
+    /* Sanctuary Top-Right Memory Shelf Pill (Flat Organic Hand-Drawn Capsule, ZERO shadow!) */
+    #btn-open-memory-shelf {
+      position: relative;
+      background-image: none !important;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      filter: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      height: 38px;
+      padding: 0 14px;
+      gap: 5px;
+      color: var(--sketch-text);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    #btn-open-memory-shelf > svg:not(.sketch-bg),
+    #btn-open-memory-shelf > span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Unified Flat Hand-Drawn Stat Capsule on Sanctuary & Memory Shelf (ZERO shadow/blur!) */
+    .unified-stat-pill {
+      position: relative;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      min-height: 36px;
+      padding: 5px 18px;
+      color: var(--sketch-text);
+    }
+
+    #sanc-unified-stat-pill {
+      background: transparent;
+    }
+
+    #sanc-unified-stat-pill .sketch-bg path {
+      fill: rgba(255, 250, 240, 0.72);
+    }
+
+    .unified-stat-pill > span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       Worry Picker Option B: Ultra-Clean Wall Trigger ("放个小烦恼") + Expandable
+       Hand-Drawn Picker Bubble (3 Presets + Custom Typed Worry Cloud!)
+       ========================================================================= */
+    #mood-strip {
+      top: calc(64px + env(safe-area-inset-top));
+      left: 16px;
+      right: 16px;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 18;
+    }
+
+    #mood-strip::before,
+    #mood-strip::after {
+      display: none !important;
+    }
+
+    #btn-worry-trigger {
+      pointer-events: auto;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 15px;
+      border: none;
+      background: transparent;
+      color: var(--sketch-text);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.16s ease;
+    }
+
+    #btn-worry-trigger:active {
+      transform: scale(0.94);
+    }
+
+    #btn-worry-trigger > svg:not(.sketch-bg),
+    #btn-worry-trigger > span {
+      position: relative;
+      z-index: 1;
+    }
+
+    #worry-picker-panel {
+      pointer-events: auto;
+      position: relative;
+      width: min(300px, calc(100% - 12px));
+      padding: 12px 13px 13px;
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      transform-origin: top center;
+    }
+
+    #worry-picker-panel.open {
+      display: flex;
+      animation: popoverBloom 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .worry-preset-row {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .mood-chip {
+      pointer-events: auto;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 31px;
+      padding: 0 6px;
+      border-radius: 15px 17px 14px 16px / 16px 14px 17px 15px;
+      border: 1.5px solid var(--sketch-ink);
+      color: var(--sketch-text);
+      font-size: 11.2px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: none;
+      animation: none;
+      margin-top: 0 !important;
+      transition: transform 0.14s ease;
+    }
+
+    .mood-chip:active {
+      transform: scale(0.94);
+    }
+
+    .mood-chip[data-mood-key="messy"] {
+      background: #F2E9FB;
+      border-color: #937AA8;
+    }
+
+    .mood-chip[data-mood-key="sad"] {
+      background: #E7F1FA;
+      border-color: #7D9AB5;
+    }
+
+    .mood-chip[data-mood-key="tired"] {
+      background: #FDF0CE;
+      border-color: #AF9062;
+    }
+
+    body.night .mood-chip[data-mood-key="messy"] {
+      background: #E8DCFA;
+      border-color: #846B98;
+      color: #5E435A;
+    }
+
+    body.night .mood-chip[data-mood-key="sad"] {
+      background: #DFECF8;
+      border-color: #6E8BA6;
+      color: #4A5A6E;
+    }
+
+    body.night .mood-chip[data-mood-key="tired"] {
+      background: #F9E9C2;
+      border-color: #9E7E52;
+      color: #644A34;
+    }
+
+    .mood-chip .mood-sticker {
+      position: static;
+      transform: none;
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      filter: none;
+    }
+
+    .worry-custom-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #worry-custom-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 31px;
+      padding: 0 11px;
+      border-radius: 15px 16px 14px 17px / 16px 14px 16px 15px;
+      border: 1.4px solid rgba(141, 108, 94, 0.62);
+      background: #FAF1E2;
+      color: var(--sketch-text);
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+      font-family: inherit;
+    }
+
+    #worry-custom-input::placeholder {
+      color: #A58778;
+      font-weight: 600;
+    }
+
+    #worry-custom-input:focus {
+      border-color: var(--sketch-ink);
+      background: #FFFBF4;
+    }
+
+    #btn-worry-submit {
+      flex-shrink: 0;
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 14px 16px 15px 13px / 15px 13px 16px 14px;
+      border: 1.5px solid var(--sketch-ink);
+      background: #F8DC96;
+      color: #69452A;
+      font-size: 11.6px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+
+    #btn-worry-submit:active {
+      transform: scale(0.94);
+    }
+
+    /* =========================================================================
+       Expanded Memory Shelf Layout (ZERO Row-2 Clipping on Real iPhone 390x664!)
+       ========================================================================= */
+    #shelf-hud {
+      position: absolute;
+      top: calc(10px + env(safe-area-inset-top));
+      left: 14px;
+      padding: 0;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    #shelf-title-wrap {
+      margin-top: calc(14px + env(safe-area-inset-top));
+      margin-bottom: clamp(4px, 1.5vh, 18px);
+      padding: 0 56px 0;
+    }
+
+    #shelf-title-plaque-img {
+      width: min(216px, 60%);
+    }
+
+    #shelf-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      justify-content: flex-start;
+      padding: 6px 10px 12px;
+      gap: clamp(10px, 2vh, 22px);
+    }
+
+    .shelf-row-card {
+      width: min(334px, 92%);
+      margin-bottom: 18px;
+    }
+
+    #shelf-bottom {
+      padding: 4px 16px calc(16px + env(safe-area-inset-bottom));
+      gap: clamp(8px, 1.6vh, 14px);
+    }
+
+    /* Real iPhone Safari/Chrome visible height (~630px-730px with top URL bar + bottom nav bar!) */
+    @media (max-height: 735px) and (orientation: portrait) {
+      #shelf-title-wrap {
+        margin-top: calc(10px + env(safe-area-inset-top));
+        margin-bottom: 6px;
+      }
+      #shelf-title-plaque-img {
+        width: min(192px, 54%);
+      }
+      #shelf-stage {
+        padding: 2px 10px 8px;
+        gap: 10px;
+      }
+      .shelf-row-card {
+        width: min(304px, 86%);
+        margin-bottom: 14px;
+      }
+      .shelf-jar-slot,
+      .shelf-slot-empty-space {
+        width: 102px;
+      }
+      .jar-paper-tag,
+      .jar-tag-placeholder {
+        width: 114px;
+        min-height: 39px;
+        padding: 4px 7px 5px 8px;
+      }
+      .jar-tag-num {
+        font-size: 24px;
+      }
+      .jar-tag-title {
+        font-size: 11px;
+      }
+      .jar-tag-date {
+        font-size: 9px;
+      }
+      #shelf-bottom {
+        padding: 2px 16px calc(10px + env(safe-area-inset-bottom));
+        gap: 6px;
+      }
+      #btn-shelf-to-jar {
+        width: 162px;
+        height: 71px;
+        padding-top: 15px;
+        font-size: 14px;
+      }
+    }
+
   </style>
 </head>
 <body>
   <div id="app">
     <div id="book-stage">
+      <!-- Shared subtle organic hand-drawn colored-pencil wobble filter (zero shadows!) -->
+      <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+        <defs>
+          <filter id="pf-pencil-line" x="-6%" y="-10%" width="112%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="2" seed="7" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.25" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+      </svg>
+
       <header id="top-hud" aria-label="状态与控制">
         <div class="hud-left">
+          <svg class="sketch-bg" viewBox="0 0 190 38" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 19 2.6 C 64 1.6, 128 3.2, 171 2.4 C 182.8 2.2, 188.2 9.4, 187.8 19.2 C 187.4 29.0, 181.6 35.8, 170.2 35.6 C 126 34.9, 62 36.4, 19.4 35.4 C 7.8 35.2, 2.0 28.4, 2.3 18.8 C 2.6 9.4, 8.2 2.9, 19 2.6 Z" fill="var(--sketch-fill)" stroke="var(--sketch-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" filter="url(#pf-pencil-line)"/>
+          </svg>
           <div id="meter-pill" title="软绵绵放松度（只会温柔流转，永不倒计时）">
             <span id="mood-label">软绵绵</span>
             <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
           </div>
           <button type="button" id="feather-pill" title="已收集的软羽毛（点开星星罐，满1500可把烦恼化作流星封存）">
             <img id="feather-icon-img" alt="" />
+            <svg class="sketch-feather-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M19.5 4.5C15 4.5 9.5 7.5 6.8 12.2c-1.1 1.9-1.6 3.7-1.8 5.3 1.6-.2 3.4-.7 5.3-1.8C15 13 18 8.5 19.5 4.5z" fill="#FCE6B8" stroke="#8D6C5E" stroke-width="1.75" stroke-linejoin="round"/>
+              <path d="M4.5 19.5L14.5 9.5" stroke="#8D6C5E" stroke-width="1.55" stroke-linecap="round"/>
+            </svg>
             <span id="feather-count">0</span>
           </button>
         </div>
         <div class="hud-right">
           <button type="button" class="art-icon-btn" id="btn-starjar" aria-label="打开星星罐，封存星光或重置新一轮" title="星星罐 · 把1500羽毛与烦恼化作星光">
+            <svg class="sketch-bg" viewBox="0 0 44 44" aria-hidden="true">
+              <path d="M 21.2 3.4 C 31.8 2.2, 39.8 8.6, 40.5 19.6 C 41.2 31.2, 34.0 39.8, 22.8 40.4 C 11.4 41.0, 3.4 34.4, 3.1 22.8 C 2.8 11.8, 10.6 4.6, 21.2 3.4 Z" fill="var(--sketch-fill)" stroke="var(--sketch-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" filter="url(#pf-pencil-line)"/>
+            </svg>
             <img id="img-starjar" alt="" />
             <span id="starjar-badge">0</span>
           </button>
           <button type="button" class="art-icon-btn" id="btn-theme" aria-label="切换场景灯光模式" title="切换日光 / 睡前夜灯">
+            <svg class="sketch-bg" viewBox="0 0 44 44" aria-hidden="true">
+              <path d="M 23.4 3.8 C 33.6 4.9, 40.6 11.8, 39.8 22.4 C 39.0 32.8, 31.2 40.6, 20.0 39.9 C 9.4 39.2, 3.2 31.6, 4.0 20.6 C 4.8 10.0, 12.8 2.7, 23.4 3.8 Z" fill="var(--sketch-fill)" stroke="var(--sketch-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" filter="url(#pf-pencil-line)"/>
+            </svg>
             <img id="img-theme" alt="" />
           </button>
           <button type="button" class="art-icon-btn" id="btn-sound" aria-label="切换音效或静音摸鱼" title="切换音效 / 静音摸鱼">
+            <svg class="sketch-bg" viewBox="0 0 44 44" aria-hidden="true">
+              <path d="M 20.0 4.0 C 30.2 2.9, 39.4 9.8, 40.3 20.8 C 41.2 31.4, 33.8 39.2, 22.4 40.2 C 11.0 41.2, 4.0 34.8, 3.3 23.6 C 2.6 12.8, 9.8 5.1, 20.0 4.0 Z" fill="var(--sketch-fill)" stroke="var(--sketch-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" filter="url(#pf-pencil-line)"/>
+            </svg>
             <img id="img-sound" alt="" />
           </button>
         </div>
@@ -2405,18 +2985,39 @@
       </div>
 
       <div id="mood-strip" aria-label="把今日烦恼放到床上打散">
-        <button type="button" class="mood-chip" data-mood="脑子好乱" data-mood-key="messy">
-          <img class="mood-sticker" id="img-mood-messy" alt="" />
-          <span>脑子好乱</span>
+        <button type="button" id="btn-worry-trigger" aria-expanded="false" aria-controls="worry-picker-panel">
+          <svg class="sketch-bg" viewBox="0 0 132 36" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 18 2.6 C 48 1.7, 86 3.2, 114 2.4 C 124.8 2.2, 130.0 9.0, 129.6 18.2 C 129.2 27.6, 123.6 33.8, 113.4 33.6 C 84 32.9, 46 34.2, 18.4 33.4 C 7.6 33.2, 2.2 26.8, 2.5 17.8 C 2.8 9.0, 8.0 2.9, 18 2.6 Z" fill="var(--sketch-fill)" stroke="var(--sketch-ink)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" filter="url(#pf-pencil-line)"/>
+          </svg>
+          <svg width="17" height="14" viewBox="0 0 26 20" fill="none" aria-hidden="true">
+            <path d="M7 16.5h12.5a4.2 4.2 0 0 0 .6-8.3A5.8 5.8 0 0 0 8.8 6.4 4.5 4.5 0 0 0 7 16.5z" fill="#EDE3F9" stroke="#8D6C5E" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <span>放个小烦恼</span>
         </button>
-        <button type="button" class="mood-chip" data-mood="有点委屈" data-mood-key="sad">
-          <img class="mood-sticker" id="img-mood-sad" alt="" />
-          <span>有点委屈</span>
-        </button>
-        <button type="button" class="mood-chip" data-mood="累麻了" data-mood-key="tired">
-          <img class="mood-sticker" id="img-mood-tired" alt="" />
-          <span>累麻了</span>
-        </button>
+
+        <div id="worry-picker-panel" role="region" aria-label="选择或写下今日小烦恼">
+          <svg class="sketch-bg" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 18 3.0 C 102 1.8, 202 3.6, 282 2.8 C 292.6 2.6, 297.8 9.6, 297.4 20.4 L 296.8 80.2 C 296.6 90.8, 290.8 97.4, 280.4 97.2 C 198 96.4, 98 98.0, 19.2 97.0 C 8.4 96.8, 2.6 90.2, 2.8 79.4 L 3.4 19.6 C 3.6 9.2, 8.8 3.2, 18 3.0 Z" fill="var(--sketch-fill)" stroke="var(--sketch-ink)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" filter="url(#pf-pencil-line)"/>
+          </svg>
+          <div class="worry-preset-row">
+            <button type="button" class="mood-chip" data-mood="脑子好乱" data-mood-key="messy">
+              <img class="mood-sticker" id="img-mood-messy" alt="" />
+              <span>脑子好乱</span>
+            </button>
+            <button type="button" class="mood-chip" data-mood="有点委屈" data-mood-key="sad">
+              <img class="mood-sticker" id="img-mood-sad" alt="" />
+              <span>有点委屈</span>
+            </button>
+            <button type="button" class="mood-chip" data-mood="累麻了" data-mood-key="tired">
+              <img class="mood-sticker" id="img-mood-tired" alt="" />
+              <span>累麻了</span>
+            </button>
+          </div>
+          <form class="worry-custom-row" id="worry-custom-form">
+            <input type="text" id="worry-custom-input" maxlength="12" placeholder="或写一句今天的烦心事…" autocomplete="off" />
+            <button type="submit" id="btn-worry-submit">丢上床</button>
+          </form>
+        </div>
       </div>
 
       <canvas id="game-canvas" aria-label="软绵绵枕头大战绘本画布"></canvas>
@@ -2446,16 +3047,26 @@
         <canvas id="sanctuary-canvas" aria-label="玻璃星星罐内部重力星海"></canvas>
         <header id="sanctuary-hud">
           <div class="sanc-hud-left">
-            <button type="button" class="sanc-pill-btn" id="btn-sanctuary-back">← 返回</button>
+            <button type="button" class="sanc-pill-btn" id="btn-sanctuary-back" aria-label="返回首页">
+              <svg class="sketch-bg" viewBox="0 0 44 44" aria-hidden="true">
+                <path d="M 21.4 3.5 C 32.0 2.3, 39.8 8.8, 40.4 19.8 C 41.0 31.4, 33.8 39.8, 22.6 40.4 C 11.2 41.0, 3.4 34.2, 3.1 22.6 C 2.8 11.6, 10.8 4.7, 21.4 3.5 Z" fill="var(--sketch-fill)" stroke="var(--sketch-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" filter="url(#pf-pencil-line)"/>
+              </svg>
+              <svg class="sketch-fg" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true" filter="url(#pf-pencil-line)">
+                <path d="M 14.8 6.4 C 12.6 8.6, 10.2 10.5, 8.6 12.0 C 10.4 13.7, 12.8 15.8, 14.6 17.8" stroke="#7B594B" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
           </div>
           <div class="sanc-hud-right">
             <button type="button" id="btn-open-memory-shelf" aria-label="打开我的回忆架">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M8.5 4h7v3.2c1.8 1.3 3 3.4 3 6.2 0 4-2.2 6.6-6.5 6.6S5.5 17.4 5.5 13.4c0-2.8 1.2-4.9 3-6.2V4z" fill="#FFF3D2" stroke="#8A5D3C" stroke-width="1.6" stroke-linejoin="round"/>
-                <rect x="8" y="2.6" width="8" height="2.4" rx="1" fill="#C99260" stroke="#8A5D3C" stroke-width="1.3"/>
-                <line x1="4" y1="21" x2="20" y2="21" stroke="#8A5D3C" stroke-width="1.8" stroke-linecap="round"/>
+              <svg class="sketch-bg" viewBox="0 0 116 38" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 19 2.6 C 46 1.7, 74 3.2, 97 2.4 C 108.4 2.2, 113.8 9.4, 113.4 19.2 C 113.0 29.0, 107.4 35.8, 96.4 35.6 C 72 34.9, 44 36.2, 19.4 35.4 C 7.8 35.2, 2.2 28.4, 2.5 18.8 C 2.8 9.4, 8.2 2.9, 19 2.6 Z" fill="var(--sketch-fill)" stroke="var(--sketch-ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" filter="url(#pf-pencil-line)"/>
               </svg>
-              <span id="shelf-entry-label">回忆架 ›</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8.5 4h7v3.2c1.8 1.3 3 3.4 3 6.2 0 4-2.2 6.6-6.5 6.6S5.5 17.4 5.5 13.4c0-2.8 1.2-4.9 3-6.2V4z" fill="#FFF3D2" stroke="#8D6C5E" stroke-width="1.7" stroke-linejoin="round"/>
+                <rect x="8" y="2.6" width="8" height="2.4" rx="1" fill="#C99260" stroke="#8D6C5E" stroke-width="1.35"/>
+                <line x1="4" y1="21" x2="20" y2="21" stroke="#8D6C5E" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span id="shelf-entry-label">回忆架</span>
             </button>
           </div>
         </header>
@@ -2472,6 +3083,9 @@
           <div class="sanc-bottom-top">
             <div class="sanc-bottom-pills-row">
               <div class="unified-stat-pill" id="sanc-unified-stat-pill" aria-label="星星统计">
+                <svg class="sketch-bg" viewBox="0 0 132 38" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M 19 2.6 C 52 1.7, 84 3.2, 113 2.4 C 124.6 2.2, 129.8 9.4, 129.4 19.2 C 129.0 29.0, 123.4 35.8, 112.4 35.6 C 82 34.9, 50 36.2, 19.4 35.4 C 7.8 35.2, 2.2 28.4, 2.5 18.8 C 2.8 9.4, 8.2 2.9, 19 2.6 Z" fill="rgba(255, 250, 240, 0.72)" stroke="var(--sketch-ink)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" filter="url(#pf-pencil-line)"/>
+                </svg>
                 <span class="unified-stat-item">
                   <svg class="sanc-legend-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4 C13.5 2.4 14.3 6.8 15.6 7.7 C16.9 8.6 21.3 8.1 21.8 9.6 C22.3 11.1 18.4 13.4 17.9 14.9 C17.4 16.4 19.3 20.5 18 21.4 C16.7 22.3 13.5 19.3 12 19.3 C10.5 19.3 7.3 22.3 6 21.4 C4.7 20.5 6.6 16.4 6.1 14.9 C5.6 13.4 1.7 11.1 2.2 9.6 C2.7 8.1 7.1 8.6 8.4 7.7 C9.7 6.8 10.5 2.4 12 2.4 Z" fill="#E3CEFF" stroke="#8C6AB2" stroke-width="1.6"/></svg>
                   <strong id="sanctuary-small-count">0</strong>
@@ -2500,7 +3114,14 @@
       <!-- Full-Screen 「我的回忆架」 Page (Option A: Empty Carved Title Plaque + Dynamic Sliced Cloud Wooden Shelves!) -->
       <section id="memory-shelf" role="dialog" aria-label="我的回忆架">
         <header id="shelf-hud">
-          <button type="button" class="sanc-pill-btn" id="btn-shelf-back">← 返回</button>
+          <button type="button" class="sanc-pill-btn" id="btn-shelf-back" aria-label="返回我的星星罐">
+            <svg class="sketch-bg" viewBox="0 0 44 44" aria-hidden="true">
+              <path d="M 22.8 3.6 C 33.2 4.6, 40.4 11.4, 39.8 22.2 C 39.2 32.8, 31.4 40.4, 20.2 39.8 C 9.4 39.2, 3.2 31.8, 3.8 20.8 C 4.4 10.2, 12.4 2.6, 22.8 3.6 Z" fill="var(--sketch-fill)" stroke="var(--sketch-ink)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" filter="url(#pf-pencil-line)"/>
+            </svg>
+            <svg class="sketch-fg" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true" filter="url(#pf-pencil-line)">
+              <path d="M 14.8 6.4 C 12.6 8.6, 10.2 10.5, 8.6 12.0 C 10.4 13.7, 12.8 15.8, 14.6 17.8" stroke="#7B594B" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </header>
 
         <div id="shelf-title-wrap">
@@ -2513,6 +3134,9 @@
 
         <footer id="shelf-bottom">
           <div class="unified-stat-pill" id="shelf-stat-pill" aria-label="回忆架星光统计">
+            <svg class="sketch-bg" viewBox="0 0 184 38" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 19 2.6 C 64 1.7, 122 3.2, 165 2.4 C 176.6 2.2, 181.8 9.4, 181.4 19.2 C 181.0 29.0, 175.4 35.8, 164.4 35.6 C 120 34.9, 62 36.2, 19.4 35.4 C 7.8 35.2, 2.2 28.4, 2.5 18.8 C 2.8 9.4, 8.2 2.9, 19 2.6 Z" fill="rgba(255, 250, 240, 0.80)" stroke="var(--sketch-ink)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" filter="url(#pf-pencil-line)"/>
+            </svg>
             <span class="unified-stat-item">
               <svg class="sanc-legend-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4h7v3.2c1.8 1.3 3 3.4 3 6.2 0 4-2.2 6.6-6.5 6.6S5.5 17.4 5.5 13.4c0-2.8 1.2-4.9 3-6.2V4z" fill="#FFF3D2" stroke="#8F6242" stroke-width="1.6" stroke-linejoin="round"/><rect x="8" y="2.6" width="8" height="2.4" rx="1" fill="#C48F5E" stroke="#8F6242" stroke-width="1.3"/></svg>
               <strong id="shelf-jar-count">3</strong>
@@ -2632,8 +3256,7 @@
         return imgs[key];
       }
 
-      // Hydrate hand-illustrated UI sticker assets cleanly
-      document.getElementById('meter-pill').style.backgroundImage = 'url("' + ASSET_URIS.pillBanner + '")';
+      // Hydrate hand-illustrated UI sticker assets cleanly (v25 HUD uses flat hand-drawn organic SVGs!)
       document.getElementById('feather-icon-img').src = ASSET_URIS.feather;
       document.getElementById('img-theme').src = ASSET_URIS.uiSun;
       document.getElementById('img-sound').src = ASSET_URIS.uiSound;
@@ -2661,10 +3284,7 @@
         el.style.backgroundImage = 'url("' + ASSET_URIS.uiBtnWishCloud + '")';
       });
       document.getElementById('star-memory-card').style.backgroundImage = 'url("' + ASSET_URIS.uiNoteSlip + '")';
-      document.querySelectorAll('.sanc-pill-btn').forEach((el) => {
-        el.style.backgroundImage = 'url("' + ASSET_URIS.uiSancNavPill + '")';
-      });
-      document.getElementById('btn-open-memory-shelf').style.backgroundImage = 'url("' + ASSET_URIS.uiSancChipPill + '")';
+      // v25 back pebbles & shelf pill use inline hand-drawn organic SVG frames (zero bitmap stretch!)
       document.getElementById('memory-shelf').style.backgroundImage = 'url("' + ASSET_URIS.uiShelfSkyV21 + '")';
       document.getElementById('shelf-title-plaque-img').src = ASSET_URIS.uiShelfTitlePlaque;
 
@@ -4496,7 +5116,7 @@
         const starsToEarn = y.total;
 
         if (state.starCount > 0) {
-          starJarBadgeEl.textContent = '★' + state.starCount;
+          starJarBadgeEl.textContent = String(state.starCount);
           starJarBadgeEl.classList.add('show');
         } else {
           starJarBadgeEl.classList.remove('show');
@@ -5172,7 +5792,7 @@
         sancBigCountEl.textContent = String(cur.big);
 
         if (cur.isArchived) {
-          btnSancBack.textContent = '← 回忆架';
+          btnSancBack.setAttribute('aria-label', '返回我的回忆架');
           btnOpenMemoryShelf.classList.add('hidden');
           sancArchivedBadgeEl.textContent = '已封存 · ' + cur.date + ' · ' + cur.total + ' 颗星';
           sancArchivedBadgeEl.classList.add('show');
@@ -5181,10 +5801,10 @@
           btnSancShake.classList.remove('archive-ready');
           btnSancShakeSub.classList.remove('show');
         } else {
-          btnSancBack.textContent = '← 返回';
+          btnSancBack.setAttribute('aria-label', '返回首页');
           btnOpenMemoryShelf.classList.remove('hidden');
           const unlockedJars = state.sealedJars.length + (state.starCount > 0 ? 1 : 0);
-          shelfEntryLabelEl.textContent = unlockedJars > 0 ? ('回忆架 (' + unlockedJars + ') ›') : '回忆架 ›';
+          shelfEntryLabelEl.textContent = unlockedJars > 0 ? ('回忆架 ' + unlockedJars) : '回忆架';
           sancArchivedBadgeEl.classList.remove('show');
 
           const isFull = cur.total >= JAR_CAPACITY;
@@ -8067,21 +8687,72 @@
         });
       });
 
+      const btnWorryTrigger = document.getElementById('btn-worry-trigger');
+      const worryPickerPanel = document.getElementById('worry-picker-panel');
+      const worryCustomForm = document.getElementById('worry-custom-form');
+      const worryCustomInput = document.getElementById('worry-custom-input');
+
+      function setWorryPickerOpen(open) {
+        if (!worryPickerPanel || !btnWorryTrigger) return;
+        const next = Boolean(open);
+        worryPickerPanel.classList.toggle('open', next);
+        btnWorryTrigger.setAttribute('aria-expanded', next ? 'true' : 'false');
+      }
+
+      if (btnWorryTrigger) {
+        btnWorryTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          audio.ensure();
+          setWorryPickerOpen(!worryPickerPanel.classList.contains('open'));
+          haptic(6);
+        });
+      }
+
+      if (worryPickerPanel) {
+        worryPickerPanel.addEventListener('pointerdown', (e) => e.stopPropagation());
+        worryPickerPanel.addEventListener('click', (e) => e.stopPropagation());
+      }
+
+      document.addEventListener('pointerdown', (e) => {
+        if (worryPickerPanel && worryPickerPanel.classList.contains('open')) {
+          if (!worryPickerPanel.contains(e.target) && e.target !== btnWorryTrigger && !btnWorryTrigger.contains(e.target)) {
+            setWorryPickerOpen(false);
+          }
+        }
+      });
+
+      function launchSelectedWorry(moodText, moodKey) {
+        const clean = String(moodText || '').trim().slice(0, 12) || '小烦恼';
+        audio.ensure();
+        spawnWorryCloud(clean, undefined, undefined, moodKey || 'messy');
+        cheerCompanions('来啦！一起打散「' + clean + '」', true);
+        audio.playWhoosh('feather', 0.35);
+        haptic(10);
+        markActive();
+        setWorryPickerOpen(false);
+      }
+
       document.querySelectorAll('.mood-chip').forEach((chip) => {
         chip.addEventListener('click', () => {
           const moodText = chip.getAttribute('data-mood') || '小烦恼';
-          const moodKey = chip.getAttribute('data-mood-key') || '';
-          chip.classList.remove('popping');
-          void chip.offsetWidth;
-          chip.classList.add('popping');
-          audio.ensure();
-          spawnWorryCloud(moodText, undefined, undefined, moodKey);
-          cheerCompanions('来啦！一起打散「' + moodText + '」', true);
-          audio.playWhoosh('feather', 0.35);
-          haptic(10);
-          markActive();
+          const moodKey = chip.getAttribute('data-mood-key') || 'messy';
+          launchSelectedWorry(moodText, moodKey);
         });
       });
+
+      if (worryCustomForm && worryCustomInput) {
+        worryCustomForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = worryCustomInput.value.trim();
+          if (!val) {
+            worryCustomInput.focus();
+            return;
+          }
+          worryCustomInput.value = '';
+          worryCustomInput.blur();
+          launchSelectedWorry(val, 'messy');
+        });
+      }
 
       btnBlow.addEventListener('click', () => {
         audio.ensure();
